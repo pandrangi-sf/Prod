@@ -530,6 +530,10 @@
         <enabled>true</enabled>
     </classAccesses>
     <custom>false</custom>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Create_Agile_Work_Items</name>
+    </customPermissions>
     <externalDataSourceAccesses>
         <enabled>false</enabled>
         <externalDataSource>PRM_Teams</externalDataSource>
