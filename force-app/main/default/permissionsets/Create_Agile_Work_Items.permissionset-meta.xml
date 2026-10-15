@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Create_Agile_Work_Items</name>
+    </customPermissions>
+    <description>Lets Salesforce admins create Agile Accelerator work items. Everyone else submits new work through Workfront.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Create Agile Work Items</label>
+</PermissionSet>

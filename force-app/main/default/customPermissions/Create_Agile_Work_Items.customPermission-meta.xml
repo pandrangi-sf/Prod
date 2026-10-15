@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Exempts the holder from the Block_New_Work_Items validation rule on agf__ADM_Work__c. New work requests go through Workfront (Contact Salesforce Team in the PRM utility bar), so only Salesforce admins create work items directly.</description>
+    <isLicensed>false</isLicensed>
+    <label>Create Agile Work Items</label>
+</CustomPermission>
