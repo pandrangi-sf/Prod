@@ -173,6 +173,12 @@
                 <identifier>RecordSubMarket__cField</identifier>
             </fieldInstance>
         </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldItem>Record.Zip_Code__c</fieldItem>
+                <identifier>RecordZip_Code__cField</identifier>
+            </fieldInstance>
+        </itemInstances>
         <name>Facet-452484b8-4fc6-49df-b631-52727f4193ff</name>
         <type>Facet</type>
     </flexiPageRegions>

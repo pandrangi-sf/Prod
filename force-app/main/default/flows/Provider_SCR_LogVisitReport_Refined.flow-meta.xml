@@ -189,7 +189,7 @@
         </connector>
     </assignments>
     <assignments>
-        <description>Record type, origin, status, owner (the liaison), region (from the provider), provider, practice, facility and visit report.</description>
+        <description>Record type, origin, status, owner (the liaison), region (from the provider), market region, submarket and zip code (from the visit location&apos;s zip), provider, practice, facility and visit report.</description>
         <name>Assign_Objection_Case_Visit_Fields</name>
         <label>Assign Objection Case Visit Fields</label>
         <locationX>0</locationX>
@@ -234,6 +234,27 @@
             <operator>Assign</operator>
             <value>
                 <elementReference>Get_Provider_Record.Region__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vR_ObjectionCaseToSave.Market_Region__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Visit_Zip_Code.Region__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vR_ObjectionCaseToSave.SubMarket__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Visit_Zip_Code.SubMarket__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vR_ObjectionCaseToSave.Zip_Code__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Visit_Zip_Code.Id</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -1831,7 +1852,7 @@
             <label>Phone Call</label>
         </rules>
     </decisions>
-    <description>V7:: Dual form-factor version. Salesforce&apos;s Data Table screen component is not supported in the mobile app (its inner scroll region traps the touch gesture, so screens cannot scroll and visits cannot be submitted). This version keeps the Data Tables for desktop and adds a picklist (S03) and checkbox groups (S04, S06, S07 Services, S07 Collateral) for mobile. A new input variable vB_IsMobile drives component visibility and per-screen normalization; a wrapper flow launched by the mobile quick action sets it to true. Also re-applies the production V7 fix allowing blank Affiliation in Get Physician-to-Physician Providers. V8:: Objections are logged as Provider Objection Cases (one per category, owned by the liaison, Status New, Region from the provider) through the Case_AL_CreateObjectionCases subflow; Network Team users keep the legacy Visit Objection records. Category definitions come from Objection_Category__mdt. Adds a review screen before save, rolls the whole visit back on any save error, and lists the new Case numbers on the confirmation. V9:: Merges Brendan Murphy&apos;s UAT &quot;My facility isn&apos;t listed&quot; option (2026-10-21): same S08 fields and duplicate check, but the facility and its primary Location are created inside the all-or-nothing save, just before the objection Cases, instead of when S08 is submitted, so an abandoned or failed visit cannot leave an orphan facility. V10:: &quot;Change my objections&quot; brings back the facility, categories and G.A.I.N answers; the review screen checks a typed facility name before saving and says when it already exists; the review instructions only mention redoing objections when objections were picked. V11:: A typed facility name that matches an existing facility now shows and saves as that facility&apos;s own name (for example its capitalisation), as in the UAT version. V12:: Back is on again in the objection step: UAT tests (VR-32634 to VR-32645) showed Back keeps each note with its category. &quot;Change my objections&quot; and the answer pre-fill built around it are removed; the review screen uses Previous and Create Visit Report. V13:: Objection Cases store the category in the Objection Category lookup (Objection__c) instead of the Objection_Category__c picklist, now labelled &quot;Objection Category OLD&quot; (Eyad, 2026-10-28). The review and confirmation screens take the category name from the ticked Objection records.</description>
+    <description>V7:: Dual form-factor version. Salesforce&apos;s Data Table screen component is not supported in the mobile app (its inner scroll region traps the touch gesture, so screens cannot scroll and visits cannot be submitted). This version keeps the Data Tables for desktop and adds a picklist (S03) and checkbox groups (S04, S06, S07 Services, S07 Collateral) for mobile. A new input variable vB_IsMobile drives component visibility and per-screen normalization; a wrapper flow launched by the mobile quick action sets it to true. Also re-applies the production V7 fix allowing blank Affiliation in Get Physician-to-Physician Providers. V8:: Objections are logged as Provider Objection Cases (one per category, owned by the liaison, Status New, Region from the provider) through the Case_AL_CreateObjectionCases subflow; Network Team users keep the legacy Visit Objection records. Category definitions come from Objection_Category__mdt. Adds a review screen before save, rolls the whole visit back on any save error, and lists the new Case numbers on the confirmation. V9:: Merges Brendan Murphy&apos;s UAT &quot;My facility isn&apos;t listed&quot; option (2026-10-21): same S08 fields and duplicate check, but the facility and its primary Location are created inside the all-or-nothing save, just before the objection Cases, instead of when S08 is submitted, so an abandoned or failed visit cannot leave an orphan facility. V10:: &quot;Change my objections&quot; brings back the facility, categories and G.A.I.N answers; the review screen checks a typed facility name before saving and says when it already exists; the review instructions only mention redoing objections when objections were picked. V11:: A typed facility name that matches an existing facility now shows and saves as that facility&apos;s own name (for example its capitalisation), as in the UAT version. V12:: Back is on again in the objection step: UAT tests (VR-32634 to VR-32645) showed Back keeps each note with its category. &quot;Change my objections&quot; and the answer pre-fill built around it are removed; the review screen uses Previous and Create Visit Report. V13:: Objection Cases store the category in the Objection Category lookup (Objection__c) instead of the Objection_Category__c picklist, now labelled &quot;Objection Category OLD&quot; (Eyad, 2026-10-28). The review and confirmation screens take the category name from the ticked Objection records. V14:: Objection Cases get Market Region, SubMarket and the Zip Code lookup from the zip code of the location picked on S03, copied as text at creation (Eyad/Brendan, 2026-10-28).</description>
     <dynamicChoiceSets>
         <description>Mobile choices for S03. Same Location records as the S03 Data Table, shown as a picklist when vB_IsMobile is true.</description>
         <name>ccs_S03_Locations</name>
@@ -1911,6 +1932,12 @@
         <valueField>Id</valueField>
     </dynamicChoiceSets>
     <environments>Default</environments>
+    <formulas>
+        <description>First five digits of the zip code of the location picked on S03, to match a Zip Code record.</description>
+        <name>fT_VisitLocationZip</name>
+        <dataType>String</dataType>
+        <expression>LEFT(TRIM({!S03_DT01_Locations.firstSelectedRow.Address__PostalCode__s}), 5)</expression>
+    </formulas>
     <formulas>
         <description>Marks a typed facility on the review screen: created when the visit is saved, or already existing and reused.</description>
         <name>fT_NewFacilityMarker</name>
@@ -2499,6 +2526,34 @@
         <inputReference>vR_Task</inputReference>
     </recordCreates>
     <recordLookups>
+        <description>Zip Code record for the location the visit is logged at, for the Case&apos;s Market Region, SubMarket and Zip Code. No match (or an error) leaves those fields blank and the visit still saves.</description>
+        <name>Get_Visit_Zip_Code</name>
+        <label>Get Visit Zip Code</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Stamp_Objection_Cases</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Stamp_Objection_Cases</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>fT_VisitLocationZip</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ZipCode__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Region__c</queriedFields>
+        <queriedFields>SubMarket__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <description>Read-only preview of the save-time duplicate check, so the review screen can say whether a typed facility already exists. Nothing is created here; Get Existing Facility at save still decides.</description>
         <name>Preview_Existing_Facility</name>
         <label>Preview Existing Facility</label>
@@ -2625,7 +2680,7 @@
         <locationY>0</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Stamp_Objection_Cases</targetReference>
+            <targetReference>Get_Visit_Zip_Code</targetReference>
         </connector>
         <faultConnector>
             <targetReference>Roll_Back_Visit</targetReference>
