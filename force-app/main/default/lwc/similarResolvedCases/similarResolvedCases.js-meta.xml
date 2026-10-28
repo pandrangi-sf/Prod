@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Similar Resolved Cases</masterLabel>
+    <description>Resolved objection Cases with the same Objection Category and Region, closed in the last six months; same facility first, then same sub-market.</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <objects>
+                <object>Case</object>
+            </objects>
+            <property name="rowLimit" type="Integer" default="5"
+                      label="Cases to show"
+                      description="How many similar resolved cases to list. Capped at 50."/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>
