@@ -4721,6 +4721,7 @@
                 </width>
             </styleProperties>
         </fields>
+        <nextOrFinishButtonLabel>Create Visit Report</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
@@ -4734,7 +4735,7 @@
         <allowPause>true</allowPause>
         <fields>
             <name>S11_DTXT01_ErrorMessage</name>
-            <fieldText>&lt;p&gt;&lt;strong&gt;This visit could not be saved. Nothing was saved.&lt;/strong&gt; Your entries are kept: select Previous to return to the review screen and try again. If it fails again, copy your notes below before closing this screen.&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage} {!fT_ObjectionCaseErrorMessage}&lt;/p&gt;&lt;p&gt;{!vT_VisitDetailsHTML}&lt;/p&gt;</fieldText>
+            <fieldText>&lt;p&gt;&lt;strong&gt;This visit could not be saved. Nothing was saved.&lt;/strong&gt; Your entries are kept: select Previous to return to the Comments screen and try again. If it fails again, copy your notes below before closing this screen.&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage} {!fT_ObjectionCaseErrorMessage}&lt;/p&gt;&lt;p&gt;{!vT_VisitDetailsHTML}&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
             <styleProperties>
                 <verticalAlignment>
