@@ -61,23 +61,6 @@
         </connector>
     </assignments>
     <assignments>
-        <description>Category name for the review line.</description>
-        <name>Assign_Review_Category_Name</name>
-        <label>Assign Review Category Name</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignmentItems>
-            <assignToReference>vT_CategoryName</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>Loop_Review_Category.Name</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Loop_Review_Category</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
         <name>Set_Facility_Selected</name>
         <label>Set Facility (Selected)</label>
         <locationX>0</locationX>
@@ -294,41 +277,6 @@
         </assignmentItems>
         <connector>
             <targetReference>Stamp_Objection_Cases</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <description>Adds one category and note to the review list.</description>
-        <name>Append_Objection_Review_Item</name>
-        <label>Append Objection Review Item</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignmentItems>
-            <assignToReference>vT_ObjectionReviewHTML</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <elementReference>tt_ObjectionReviewItem</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>vT_CategoryName</assignToReference>
-            <operator>Assign</operator>
-        </assignmentItems>
-        <connector>
-            <targetReference>Build_Objection_Review</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <description>Rebuilds the review list from the deduplicated drafts every time the note loop finishes.</description>
-        <name>Clear_Objection_Review</name>
-        <label>Clear Objection Review</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignmentItems>
-            <assignToReference>vT_ObjectionReviewHTML</assignToReference>
-            <operator>Assign</operator>
-        </assignmentItems>
-        <connector>
-            <targetReference>Build_Objection_Review</targetReference>
         </connector>
     </assignments>
     <assignments>
@@ -1296,28 +1244,6 @@
         </connector>
     </collectionProcessors>
     <collectionProcessors>
-        <description>The ticked Objection record for this review line, for its name (the Case stores only the Objection lookup).</description>
-        <name>Find_Review_Category</name>
-        <elementSubtype>FilterCollectionProcessor</elementSubtype>
-        <label>Find Review Category</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <assignNextValueToReference>currentItem_Find_Review_Category</assignNextValueToReference>
-        <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
-        <collectionReference>S08_DT01_ObjectionsRaised.selectedRows</collectionReference>
-        <conditionLogic>and</conditionLogic>
-        <conditions>
-            <leftValueReference>currentItem_Find_Review_Category.Id</leftValueReference>
-            <operator>EqualTo</operator>
-            <rightValue>
-                <elementReference>Build_Objection_Review.Objection__c</elementReference>
-            </rightValue>
-        </conditions>
-        <connector>
-            <targetReference>Loop_Review_Category</targetReference>
-        </connector>
-    </collectionProcessors>
-    <collectionProcessors>
         <description>Drops any earlier draft for this category (left by Back from S10 into S09) so the latest note wins and no category gets two Cases.</description>
         <name>Remove_Current_Category_Draft</name>
         <elementSubtype>FilterCollectionProcessor</elementSubtype>
@@ -1852,7 +1778,7 @@
             <label>Phone Call</label>
         </rules>
     </decisions>
-    <description>V7:: Dual form-factor version. Salesforce&apos;s Data Table screen component is not supported in the mobile app (its inner scroll region traps the touch gesture, so screens cannot scroll and visits cannot be submitted). This version keeps the Data Tables for desktop and adds a picklist (S03) and checkbox groups (S04, S06, S07 Services, S07 Collateral) for mobile. A new input variable vB_IsMobile drives component visibility and per-screen normalization; a wrapper flow launched by the mobile quick action sets it to true. Also re-applies the production V7 fix allowing blank Affiliation in Get Physician-to-Physician Providers. V8:: Objections are logged as Provider Objection Cases (one per category, owned by the liaison, Status New, Region from the provider) through the Case_AL_CreateObjectionCases subflow; Network Team users keep the legacy Visit Objection records. Category definitions come from Objection_Category__mdt. Adds a review screen before save, rolls the whole visit back on any save error, and lists the new Case numbers on the confirmation. V9:: Merges Brendan Murphy&apos;s UAT &quot;My facility isn&apos;t listed&quot; option (2026-10-21): same S08 fields and duplicate check, but the facility and its primary Location are created inside the all-or-nothing save, just before the objection Cases, instead of when S08 is submitted, so an abandoned or failed visit cannot leave an orphan facility. V10:: &quot;Change my objections&quot; brings back the facility, categories and G.A.I.N answers; the review screen checks a typed facility name before saving and says when it already exists; the review instructions only mention redoing objections when objections were picked. V11:: A typed facility name that matches an existing facility now shows and saves as that facility&apos;s own name (for example its capitalisation), as in the UAT version. V12:: Back is on again in the objection step: UAT tests (VR-32634 to VR-32645) showed Back keeps each note with its category. &quot;Change my objections&quot; and the answer pre-fill built around it are removed; the review screen uses Previous and Create Visit Report. V13:: Objection Cases store the category in the Objection Category lookup (Objection__c) instead of the Objection_Category__c picklist, now labelled &quot;Objection Category OLD&quot; (Eyad, 2026-10-28). The review and confirmation screens take the category name from the ticked Objection records. V14:: Objection Cases get Market Region, SubMarket and the Zip Code lookup from the zip code of the location picked on S03, copied as text at creation (Eyad/Brendan, 2026-10-28).</description>
+    <description>V7:: Dual form-factor version. Salesforce&apos;s Data Table screen component is not supported in the mobile app (its inner scroll region traps the touch gesture, so screens cannot scroll and visits cannot be submitted). This version keeps the Data Tables for desktop and adds a picklist (S03) and checkbox groups (S04, S06, S07 Services, S07 Collateral) for mobile. A new input variable vB_IsMobile drives component visibility and per-screen normalization; a wrapper flow launched by the mobile quick action sets it to true. Also re-applies the production V7 fix allowing blank Affiliation in Get Physician-to-Physician Providers. V8:: Objections are logged as Provider Objection Cases (one per category, owned by the liaison, Status New, Region from the provider) through the Case_AL_CreateObjectionCases subflow; Network Team users keep the legacy Visit Objection records. Category definitions come from Objection_Category__mdt. Adds a review screen before save, rolls the whole visit back on any save error, and lists the new Case numbers on the confirmation. V9:: Merges Brendan Murphy&apos;s UAT &quot;My facility isn&apos;t listed&quot; option (2026-10-21): same S08 fields and duplicate check, but the facility and its primary Location are created inside the all-or-nothing save, just before the objection Cases, instead of when S08 is submitted, so an abandoned or failed visit cannot leave an orphan facility. V10:: &quot;Change my objections&quot; brings back the facility, categories and G.A.I.N answers; the review screen checks a typed facility name before saving and says when it already exists; the review instructions only mention redoing objections when objections were picked. V11:: A typed facility name that matches an existing facility now shows and saves as that facility&apos;s own name (for example its capitalisation), as in the UAT version. V12:: Back is on again in the objection step: UAT tests (VR-32634 to VR-32645) showed Back keeps each note with its category. &quot;Change my objections&quot; and the answer pre-fill built around it are removed; the review screen uses Previous and Create Visit Report. V13:: Objection Cases store the category in the Objection Category lookup (Objection__c) instead of the Objection_Category__c picklist, now labelled &quot;Objection Category OLD&quot; (Eyad, 2026-10-28). The review and confirmation screens take the category name from the ticked Objection records. V14:: Objection Cases get Market Region, SubMarket and the Zip Code lookup from the zip code of the location picked on S03, copied as text at creation (Eyad/Brendan, 2026-10-28). V15:: The S10b review screen is removed (PRM team feedback, 2026-10-28); S10 Comments saves the visit, as in prod.</description>
     <dynamicChoiceSets>
         <description>Mobile choices for S03. Same Location records as the S03 Data Table, shown as a picklist when vB_IsMobile is true.</description>
         <name>ccs_S03_Locations</name>
@@ -1937,12 +1863,6 @@
         <name>fT_VisitLocationZip</name>
         <dataType>String</dataType>
         <expression>LEFT(TRIM({!S03_DT01_Locations.firstSelectedRow.Address__PostalCode__s}), 5)</expression>
-    </formulas>
-    <formulas>
-        <description>Marks a typed facility on the review screen: created when the visit is saved, or already existing and reused.</description>
-        <name>fT_NewFacilityMarker</name>
-        <dataType>String</dataType>
-        <expression>IF({!S08_CB01_FacilityNotListed}, IF(ISBLANK({!Preview_Existing_Facility.Id}), &quot; (new facility, created when you save)&quot;, &quot; (already exists, so no new facility will be created)&quot;), &quot;&quot;)</expression>
     </formulas>
     <formulas>
         <description>Facility the objections are logged against: the one picked from the list; for a facility that is not listed, the existing facility&apos;s own name when the typed name matches one (save-time check first, then the review preview), otherwise the typed name (created at save).</description>
@@ -2099,21 +2019,6 @@
         </noMoreValuesConnector>
     </loops>
     <loops>
-        <description>One match per Case; takes the category name.</description>
-        <name>Loop_Review_Category</name>
-        <label>Loop Review Category</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <collectionReference>Find_Review_Category</collectionReference>
-        <iterationOrder>Asc</iterationOrder>
-        <nextValueConnector>
-            <targetReference>Assign_Review_Category_Name</targetReference>
-        </nextValueConnector>
-        <noMoreValuesConnector>
-            <targetReference>Append_Objection_Review_Item</targetReference>
-        </noMoreValuesConnector>
-    </loops>
-    <loops>
         <description>One link per new objection Case.</description>
         <name>Build_Case_Links</name>
         <label>Build Case Links</label>
@@ -2144,21 +2049,6 @@
         </noMoreValuesConnector>
     </loops>
     <loops>
-        <description>Lists each category and its note for the review screen.</description>
-        <name>Build_Objection_Review</name>
-        <label>Build Objection Review</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <collectionReference>vC_ObjectionCaseDrafts</collectionReference>
-        <iterationOrder>Asc</iterationOrder>
-        <nextValueConnector>
-            <targetReference>Find_Review_Category</targetReference>
-        </nextValueConnector>
-        <noMoreValuesConnector>
-            <targetReference>S10_Comments</targetReference>
-        </noMoreValuesConnector>
-    </loops>
-    <loops>
         <description>Copies each catalog row and puts its one-line definition from Objection_Category__mdt in Description__c for the S08 Definition column.</description>
         <name>Loop_Objections_Add_Definitions</name>
         <label>Loop Objections Add Definitions</label>
@@ -2185,7 +2075,7 @@
             <targetReference>Get_Full_Category_Definition</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
-            <targetReference>Clear_Objection_Review</targetReference>
+            <targetReference>S10_Comments</targetReference>
         </noMoreValuesConnector>
     </loops>
     <loops>
@@ -3243,71 +3133,6 @@
             <targetReference>Reset_Save_Variables</targetReference>
         </connector>
     </recordRollbacks>
-    <screens>
-        <description>Last check before anything is saved. Liaisons cannot delete objection Cases, so mistakes are caught here.</description>
-        <name>S10b_Review_Visit</name>
-        <label>S10b Review Visit</label>
-        <locationX>0</locationX>
-        <locationY>0</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
-        <connector>
-            <targetReference>Assign_Comments_to_Visit_Task</targetReference>
-        </connector>
-        <fields>
-            <name>S10b_DTXT01_ReviewHeader</name>
-            <fieldText>&lt;p&gt;&lt;strong style="font-size: 14px; color: rgb(207, 75, 8);"&gt;REVIEW YOUR VISIT&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Check the details below. Use Previous to change anything, then select Create Visit Report.&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
-        </fields>
-        <fields>
-            <name>S10b_DTXT02_VisitDetails</name>
-            <fieldText>&lt;p&gt;{!vT_VisitDetailsHTML}&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
-        </fields>
-        <fields>
-            <name>S10b_DTXT03_Objections</name>
-            <fieldText>&lt;p&gt;&lt;strong style="font-size: 14px; color: rgb(207, 75, 8);"&gt;OBJECTION CASES TO CREATE&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;b&gt;Facility:&lt;/b&gt; {!fT_ObjectionFacilityName}{!fT_NewFacilityMarker}&lt;/p&gt;{!vT_ObjectionReviewHTML}&lt;p&gt;&lt;b&gt;Owner:&lt;/b&gt; {!$User.FirstName} {!$User.LastName} &amp;nbsp; &lt;b&gt;Status:&lt;/b&gt; New&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
-            <visibilityRule>
-                <conditionLogic>and</conditionLogic>
-                <conditions>
-                    <leftValueReference>S08_RB01_ObjectionsRaised</leftValueReference>
-                    <operator>EqualTo</operator>
-                    <rightValue>
-                        <elementReference>Yes</elementReference>
-                    </rightValue>
-                </conditions>
-            </visibilityRule>
-        </fields>
-        <nextOrFinishButtonLabel>Create Visit Report</nextOrFinishButtonLabel>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
     <screens>
         <name>S01_Inactive_Provider</name>
         <label>S01 Inactive Provider</label>
@@ -4782,7 +4607,7 @@
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
         <connector>
-            <targetReference>S10b_Review_Visit</targetReference>
+            <targetReference>Assign_Comments_to_Visit_Task</targetReference>
         </connector>
         <fields>
             <name>S10_DTXT01_DisplayVisitInfo</name>
@@ -5055,11 +4880,6 @@
         <text>&lt;p&gt;&lt;a href=&quot;/{!Build_Case_Links.Id}&quot; target=&quot;_blank&quot;&gt;{!Build_Case_Links.CaseNumber}&lt;/a&gt; - {!vT_CategoryName}&lt;/p&gt;</text>
     </textTemplates>
     <textTemplates>
-        <name>tt_ObjectionReviewItem</name>
-        <isViewedAsPlainText>true</isViewedAsPlainText>
-        <text>&lt;p&gt;&lt;b&gt;{!vT_CategoryName}:&lt;/b&gt; {!Build_Objection_Review.Description}&lt;/p&gt;</text>
-    </textTemplates>
-    <textTemplates>
         <name>tt_AdditionalProviders</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
         <text>&lt;b&gt;Additional Providers:&lt;/b&gt; {!fT_FormattedAdditionalProviders}&lt;br/&gt;</text>
@@ -5315,15 +5135,6 @@ N: {!S10_LT04_Next_Steps}</text>
         <objectType>Objection__c</objectType>
     </variables>
     <variables>
-        <description>Iterator for Find Review Category.</description>
-        <name>currentItem_Find_Review_Category</name>
-        <dataType>SObject</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-        <objectType>Objection__c</objectType>
-    </variables>
-    <variables>
         <description>Id of the facility tied to the objections: picked from the list, matched by name, or created at save.</description>
         <name>vT_ObjectionFacilityId</name>
         <dataType>String</dataType>
@@ -5342,14 +5153,6 @@ N: {!S10_LT04_Next_Steps}</text>
     <variables>
         <description>Links to the new objection Cases shown on the confirmation screen.</description>
         <name>vT_CaseLinksHTML</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <description>Category and note list shown on the review screen.</description>
-        <name>vT_ObjectionReviewHTML</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
