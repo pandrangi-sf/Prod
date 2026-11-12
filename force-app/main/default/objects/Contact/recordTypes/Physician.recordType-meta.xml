@@ -182,7 +182,27 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>BH Credentialed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BH Employed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BH Network</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BH Partnered Practice</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>BayCare</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cleveland Clinic</fullName>
             <default>false</default>
         </values>
         <values>
@@ -206,11 +226,11 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>Nemours Hospital</fullName>
+            <fullName>Mayo Clinic</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>OH Contracted</fullName>
+            <fullName>Nemours Hospital</fullName>
             <default>false</default>
         </values>
         <values>
@@ -218,23 +238,7 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>OH Owned Facility</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>OH Partnered Facility</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>OHN Affiliate - PPA</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>OHN Affiliate - PPA %28PP%29</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>OHN Affiliate - SPA</fullName>
+            <fullName>OH Network</fullName>
             <default>false</default>
         </values>
         <values>
@@ -246,31 +250,11 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>The Villages Regional</fullName>
+            <fullName>UF Health</fullName>
             <default>false</default>
         </values>
         <values>
             <fullName>VA Hospital</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>OH Network</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>BH Employed</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>BH Partnered Practice</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>BH Network</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>BH Credentialed</fullName>
             <default>false</default>
         </values>
     </picklistValues>

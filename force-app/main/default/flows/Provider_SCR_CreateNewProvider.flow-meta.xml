@@ -49,7 +49,6 @@
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>61.0</apiVersion>
-    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
         <name>Assign_Clinical_Extender_Record_Type</name>
         <label>Assign Clinical Extender Record Type</label>
@@ -75,7 +74,7 @@
             <assignToReference>vR_Provider.Credentials__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>S05b_PL01_Credentials</elementReference>
+                <elementReference>fT_Credentials</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -281,78 +280,6 @@
         </connector>
     </assignments>
     <choices>
-        <name>choice_AffGroup_BH_Employed</name>
-        <choiceText>BH Employed</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>BH Employed</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>choice_AffGroup_BH_Partnered_Practice</name>
-        <choiceText>BH Partnered Practice</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>BH Partnered Practice</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>choice_AffGroup_BH_Network</name>
-        <choiceText>BH Network</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>BH Network</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>choice_AffGroup_BH_Credentialed</name>
-        <choiceText>BH Credentialed</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>BH Credentialed</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>choice_AffGroup_Independent</name>
-        <choiceText>Independent</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>Independent</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>choice_AffGroup_OH_Employed</name>
-        <choiceText>OH Employed</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>OH Employed</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>choice_AffGroup_OH_Contracted</name>
-        <choiceText>OH Contracted</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>OH Contracted</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>choice_AffGroup_OH_Partnered_Facility</name>
-        <choiceText>OH Partnered Facility</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>OH Partnered Facility</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>choice_AffGroup_OH_Network</name>
-        <choiceText>OH Network</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>OH Network</stringValue>
-        </value>
-    </choices>
-    <choices>
         <name>choice_AffGroup_Advent_Health</name>
         <choiceText>Advent Health</choiceText>
         <dataType>String</dataType>
@@ -366,6 +293,46 @@
         <dataType>String</dataType>
         <value>
             <stringValue>BayCare</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_BH_Credentialed</name>
+        <choiceText>BH Credentialed</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>BH Credentialed</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_BH_Employed</name>
+        <choiceText>BH Employed</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>BH Employed</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_BH_Network</name>
+        <choiceText>BH Network</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>BH Network</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_BH_Partnered_Practice</name>
+        <choiceText>BH Partnered Practice</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>BH Partnered Practice</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_Cleveland_Clinic</name>
+        <choiceText>Cleveland Clinic</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Cleveland Clinic</stringValue>
         </value>
     </choices>
     <choices>
@@ -385,6 +352,14 @@
         </value>
     </choices>
     <choices>
+        <name>choice_AffGroup_Independent</name>
+        <choiceText>Independent</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Independent</stringValue>
+        </value>
+    </choices>
+    <choices>
         <name>choice_AffGroup_Lakeland_Regional_Health</name>
         <choiceText>Lakeland Regional Health</choiceText>
         <dataType>String</dataType>
@@ -401,11 +376,35 @@
         </value>
     </choices>
     <choices>
+        <name>choice_AffGroup_Mayo_Clinic</name>
+        <choiceText>Mayo Clinic</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Mayo Clinic</stringValue>
+        </value>
+    </choices>
+    <choices>
         <name>choice_AffGroup_Nemours_Hospital</name>
         <choiceText>Nemours Hospital</choiceText>
         <dataType>String</dataType>
         <value>
             <stringValue>Nemours Hospital</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_OH_Employed</name>
+        <choiceText>OH Employed</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>OH Employed</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_OH_Network</name>
+        <choiceText>OH Network</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>OH Network</stringValue>
         </value>
     </choices>
     <choices>
@@ -425,11 +424,11 @@
         </value>
     </choices>
     <choices>
-        <name>choice_AffGroup_The_Villages_Regional</name>
-        <choiceText>The Villages Regional</choiceText>
+        <name>choice_AffGroup_UF_Health</name>
+        <choiceText>UF Health</choiceText>
         <dataType>String</dataType>
         <value>
-            <stringValue>The Villages Regional</stringValue>
+            <stringValue>UF Health</stringValue>
         </value>
     </choices>
     <choices>
@@ -856,7 +855,13 @@
         <description>Affiliation Group chosen on S05b. Each Region/Status pair has its own dropdown listing only the groups the affiliation matrix allows; this returns the one that applies.</description>
         <name>fT_AffiliationGroup</name>
         <dataType>String</dataType>
-        <expression>CASE({!fT_Region} &amp; &quot;|&quot; &amp; {!S05b_PL02_Affiliation}, &quot;Alabama|Owned&quot;, {!S05b_PL03_Affiliation_Group_AL_Employed}, &quot;Alabama|Affiliated&quot;, {!S05b_PL03_Affiliation_Group_AL_Affiliated}, &quot;Alabama|Unaffiliated&quot;, {!S05b_PL03_Affiliation_Group_AL_Unaffiliated}, &quot;Florida|Owned&quot;, {!S05b_PL03_Affiliation_Group_FL_Employed}, &quot;Florida|Affiliated&quot;, {!S05b_PL03_Affiliation_Group_FL_Affiliated}, &quot;Florida|Unaffiliated&quot;, {!S05b_PL03_Affiliation_Group_FL_Unaffiliated}, &quot;&quot;)</expression>
+        <expression>IF({!fT_Region} = &quot;Alabama&quot;, BLANKVALUE({!S05b_PL03_Affiliation_Group_AL_Employed}, BLANKVALUE({!S05b_PL03_Affiliation_Group_AL_Affiliated}, {!S05b_PL03_Affiliation_Group_AL_Unaffiliated})), BLANKVALUE({!S05b_PL03_Affiliation_Group_FL_Employed}, BLANKVALUE({!S05b_PL03_Affiliation_Group_FL_Affiliated}, {!S05b_PL03_Affiliation_Group_FL_Unaffiliated})))</expression>
+    </formulas>
+    <formulas>
+        <description>Credential picked on S05b: the Alabama list for Alabama users, the Florida list otherwise.</description>
+        <name>fT_Credentials</name>
+        <dataType>String</dataType>
+        <expression>IF({!fT_Region} = &quot;Alabama&quot;, {!S05b_PL01_Credentials_AL}, {!S05b_PL01_Credentials_FL})</expression>
     </formulas>
     <formulas>
         <description>Calculates the Primary Location Id depending on if one was provided to the flow, or if it was created as part of the flow.</description>
@@ -912,6 +917,9 @@
         <connector>
             <targetReference>Assign_Provider_Location_Info</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_On_Error</targetReference>
+        </faultConnector>
         <inputReference>vR_Provider</inputReference>
     </recordCreates>
     <recordCreates>
@@ -922,6 +930,9 @@
         <connector>
             <targetReference>Create_Provider_Specialty_Record</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_On_Error</targetReference>
+        </faultConnector>
         <inputReference>vR_ProviderLocation</inputReference>
     </recordCreates>
     <recordCreates>
@@ -932,6 +943,9 @@
         <connector>
             <targetReference>S08_Provider_Created</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_On_Error</targetReference>
+        </faultConnector>
         <inputReference>vR_ProviderSpecialty</inputReference>
     </recordCreates>
     <recordLookups>
@@ -943,6 +957,9 @@
         <connector>
             <targetReference>Assign_Clinical_Extender_Record_Type</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_On_Error</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>DeveloperName</field>
@@ -964,6 +981,9 @@
         <connector>
             <targetReference>Assign_Physician_Record_Type</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_On_Error</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>DeveloperName</field>
@@ -986,6 +1006,9 @@
         <connector>
             <targetReference>Found_Matching_Provider_Name</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_On_Error</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>FirstName</field>
@@ -1015,6 +1038,9 @@
         <connector>
             <targetReference>Assign_Matching_Provider_to_Collection</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_On_Error</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>NPI__c</field>
@@ -1027,6 +1053,16 @@
         <object>Contact</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordRollbacks>
+        <description>Undoes any records already created in this transaction so a failed save doesn&apos;t leave a partial provider.</description>
+        <name>Roll_Back_On_Error</name>
+        <label>Roll Back On Error</label>
+        <locationX>1500</locationX>
+        <locationY>3038</locationY>
+        <connector>
+            <targetReference>S99_Error</targetReference>
+        </connector>
+    </recordRollbacks>
     <screens>
         <description>Enter the Provider National Provider Identifier (NPI) number.</description>
         <name>S01_Enter_Provider_NPI</name>
@@ -1060,14 +1096,6 @@
                     <name>Enter_NPI_Display_Text</name>
                     <fieldText>&lt;p&gt;Enter the provider&apos;s NPI number. &lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <fields>
                     <name>S01_TAP01_NPI</name>
@@ -1118,14 +1146,6 @@
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                     <validationRule>
                         <errorMessage>&lt;p&gt;Please enter a 10-digit NPI&lt;/p&gt;</errorMessage>
                         <formulaExpression>AND(LEN({!S01_TAP01_NPI.value}) = 10, (ISNUMBER({!S01_TAP01_NPI.value})))</formulaExpression>
@@ -1152,14 +1172,6 @@
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <helpText>&lt;p&gt;Enter the providers NPI number.&lt;/p&gt;</helpText>
         <showFooter>true</showFooter>
@@ -1181,14 +1193,6 @@
             <name>NPI_Matching_Provider_Text</name>
             <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(255, 0, 0); font-size: 14px;&quot;&gt;We&apos;ve found an existing provider with the NPI that you entered.  &lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>Matching_NPI_Provider</name>
@@ -1243,14 +1247,6 @@
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Open Record</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
@@ -1289,14 +1285,6 @@
                     <name>S03_DT01_Provider_Name_Description</name>
                     <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;Provider Name&lt;/strong&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <fields>
                     <name>S03_T01_First_Name</name>
@@ -1308,14 +1296,6 @@
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <fields>
                     <name>S03_T02_Middle_Name</name>
@@ -1324,14 +1304,6 @@
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <fields>
                     <name>S03_T03_Last_Name</name>
@@ -1343,14 +1315,6 @@
                     <fieldType>InputField</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <fields>
                     <name>S03_T04_Suffix</name>
@@ -1360,14 +1324,6 @@
                     <helpText>&lt;p&gt;Jr, Sr, II, etc.&lt;/p&gt;</helpText>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>false</isRequired>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1390,14 +1346,6 @@
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
@@ -1417,14 +1365,6 @@
             <name>MatchingProviderNameDisplayText</name>
             <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(255, 0, 0); font-size: 14px;&quot;&gt;We found the following providers with the same name.  Please verify you&apos;re not entering a duplicate. &lt;/strong&gt;&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>S04_DT01_Matching_Name_Providers</name>
@@ -1479,14 +1419,6 @@
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <fields>
             <name>S04_FBB01_FlowButtonBar</name>
@@ -1525,14 +1457,6 @@
             <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
             <storeOutputAutomatically>true</storeOutputAutomatically>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <showFooter>false</showFooter>
         <showHeader>false</showHeader>
@@ -1569,17 +1493,40 @@
                     <name>S05_DT01_EnterProviderDetails</name>
                     <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;Provider Details&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;Please enter the provider details.&lt;/span&gt;&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <fields>
-                    <name>S05b_PL01_Credentials</name>
+                    <name>S05b_PL01_Credentials_AL</name>
+                    <choiceReferences>choice_Credential_APRN</choiceReferences>
+                    <choiceReferences>choice_Credential_ARNP</choiceReferences>
+                    <choiceReferences>choice_Credential_CNM</choiceReferences>
+                    <choiceReferences>choice_Credential_CRNP</choiceReferences>
+                    <choiceReferences>choice_Credential_DC</choiceReferences>
+                    <choiceReferences>choice_Credential_DDS</choiceReferences>
+                    <choiceReferences>choice_Credential_DMD</choiceReferences>
+                    <choiceReferences>choice_Credential_DO</choiceReferences>
+                    <choiceReferences>choice_Credential_DPM</choiceReferences>
+                    <choiceReferences>choice_Credential_MD</choiceReferences>
+                    <choiceReferences>choice_Credential_NP</choiceReferences>
+                    <choiceReferences>choice_Credential_OD</choiceReferences>
+                    <choiceReferences>choice_Credential_PA</choiceReferences>
+                    <dataType>String</dataType>
+                    <fieldText>Credentials</fieldText>
+                    <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>vR_Provider.Region__c</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <stringValue>Alabama</stringValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>S05b_PL01_Credentials_FL</name>
                     <choiceReferences>choice_Credential_APRN</choiceReferences>
                     <choiceReferences>choice_Credential_CNM</choiceReferences>
                     <choiceReferences>choice_Credential_DC</choiceReferences>
@@ -1596,14 +1543,16 @@
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>vR_Provider.Region__c</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <stringValue>Florida</stringValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
                 </fields>
                 <fields>
                     <name>S05b_PL02_Affiliation</name>
@@ -1613,32 +1562,15 @@
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <fields>
                     <name>S05b_PL03_Affiliation_Group_AL_Employed</name>
                     <choiceReferences>choice_AffGroup_BH_Employed</choiceReferences>
-                    <choiceReferences>choice_AffGroup_BH_Partnered_Practice</choiceReferences>
                     <dataType>String</dataType>
                     <fieldText>Affiliation Group</fieldText>
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -1659,6 +1591,7 @@
                 </fields>
                 <fields>
                     <name>S05b_PL03_Affiliation_Group_AL_Affiliated</name>
+                    <choiceReferences>choice_AffGroup_BH_Partnered_Practice</choiceReferences>
                     <choiceReferences>choice_AffGroup_BH_Network</choiceReferences>
                     <choiceReferences>choice_AffGroup_BH_Credentialed</choiceReferences>
                     <dataType>String</dataType>
@@ -1666,14 +1599,6 @@
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -1700,14 +1625,6 @@
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -1734,14 +1651,6 @@
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -1762,22 +1671,12 @@
                 </fields>
                 <fields>
                     <name>S05b_PL03_Affiliation_Group_FL_Affiliated</name>
-                    <choiceReferences>choice_AffGroup_OH_Contracted</choiceReferences>
-                    <choiceReferences>choice_AffGroup_OH_Partnered_Facility</choiceReferences>
                     <choiceReferences>choice_AffGroup_OH_Network</choiceReferences>
                     <dataType>String</dataType>
                     <fieldText>Affiliation Group</fieldText>
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -1800,29 +1699,23 @@
                     <name>S05b_PL03_Affiliation_Group_FL_Unaffiliated</name>
                     <choiceReferences>choice_AffGroup_Advent_Health</choiceReferences>
                     <choiceReferences>choice_AffGroup_BayCare</choiceReferences>
+                    <choiceReferences>choice_AffGroup_Cleveland_Clinic</choiceReferences>
                     <choiceReferences>choice_AffGroup_HCA_Hospitals</choiceReferences>
                     <choiceReferences>choice_AffGroup_Health_First</choiceReferences>
                     <choiceReferences>choice_AffGroup_Independent</choiceReferences>
                     <choiceReferences>choice_AffGroup_Lakeland_Regional_Health</choiceReferences>
                     <choiceReferences>choice_AffGroup_LH_Employed</choiceReferences>
+                    <choiceReferences>choice_AffGroup_Mayo_Clinic</choiceReferences>
                     <choiceReferences>choice_AffGroup_Nemours_Hospital</choiceReferences>
                     <choiceReferences>choice_AffGroup_Steward_Health_Care</choiceReferences>
                     <choiceReferences>choice_AffGroup_Tampa_General</choiceReferences>
-                    <choiceReferences>choice_AffGroup_The_Villages_Regional</choiceReferences>
+                    <choiceReferences>choice_AffGroup_UF_Health</choiceReferences>
                     <choiceReferences>choice_AffGroup_VA_Hospital</choiceReferences>
                     <dataType>String</dataType>
                     <fieldText>Affiliation Group</fieldText>
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                     <visibilityRule>
                         <conditionLogic>and</conditionLogic>
                         <conditions>
@@ -1849,14 +1742,6 @@
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <fields>
                     <name>S05b_RB01_Gender</name>
@@ -1866,14 +1751,6 @@
                     <fieldType>RadioButtons</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -1896,14 +1773,6 @@
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
@@ -1940,14 +1809,6 @@
                     <name>S06_DT01_SelectPrimaryLocationDisplayText</name>
                     <fieldText>&lt;p&gt;Select the provider&apos;s primary location. &lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <fields>
                     <name>S06_LU01_PrimaryLocation</name>
@@ -1992,14 +1853,6 @@
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -2022,14 +1875,6 @@
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
@@ -2067,14 +1912,6 @@
                     <name>S07_DT01_SelectPrimarySpecialtyDisplayText</name>
                     <fieldText>&lt;p&gt;Select the providers primary specialty.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://npiregistry.cms.hhs.gov/provider-view/{!vR_Provider.NPI__c}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Launch NPI Registry&lt;/a&gt; page for provider to view their taxonomy.&lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <fields>
                     <name>S07_LU01_SelectPrimarySpecialty</name>
@@ -2119,14 +1956,6 @@
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -2149,14 +1978,6 @@
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
@@ -2193,14 +2014,6 @@
                     <name>S08_DT01_ProviderCreatedDisplayText</name>
                     <fieldText>&lt;p&gt;Your provider record has been created.  Click the button below if you&apos;d like to make this provider a Target, or click Finish if you&apos;re done. &lt;/p&gt;</fieldText>
                     <fieldType>DisplayText</fieldType>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <fields>
                     <name>S08_FBB01_CreateTargetButtons</name>
@@ -2239,14 +2052,6 @@
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
                     <isRequired>true</isRequired>
                     <storeOutputAutomatically>true</storeOutputAutomatically>
-                    <styleProperties>
-                        <verticalAlignment>
-                            <stringValue>top</stringValue>
-                        </verticalAlignment>
-                        <width>
-                            <stringValue>12</stringValue>
-                        </width>
-                    </styleProperties>
                 </fields>
                 <inputParameters>
                     <name>width</name>
@@ -2269,16 +2074,24 @@
             </fields>
             <isRequired>false</isRequired>
             <regionContainerType>SectionWithoutHeader</regionContainerType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Finish</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>S99_Error</name>
+        <label>S99 Error</label>
+        <locationX>1500</locationX>
+        <locationY>3146</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>S99_DT01_ErrorMessage</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 16px; color: rgb(194, 57, 52);&quot;&gt;Something went wrong&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;The last step was not saved. Please take a screenshot of this message and send it to the PRM Salesforce support team.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Error details:&lt;/strong&gt; {!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
