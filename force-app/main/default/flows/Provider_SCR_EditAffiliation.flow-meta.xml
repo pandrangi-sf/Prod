@@ -1,0 +1,586 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <apiVersion>61.0</apiVersion>
+    <assignments>
+        <name>Set_Region</name>
+        <label>Set Region</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <assignmentItems>
+            <assignToReference>vT_Region</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>vR_Provider.Region__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Has_Region</targetReference>
+        </connector>
+    </assignments>
+    <choices>
+        <name>choice_AffGroup_Advent_Health</name>
+        <choiceText>Advent Health</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Advent Health</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_BH_Credentialed</name>
+        <choiceText>BH Credentialed</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>BH Credentialed</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_BH_Employed</name>
+        <choiceText>BH Employed</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>BH Employed</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_BH_Network</name>
+        <choiceText>BH Network</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>BH Network</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_BH_Partnered_Practice</name>
+        <choiceText>BH Partnered Practice</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>BH Partnered Practice</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_BayCare</name>
+        <choiceText>BayCare</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>BayCare</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_Cleveland_Clinic</name>
+        <choiceText>Cleveland Clinic</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Cleveland Clinic</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_HCA_Hospitals</name>
+        <choiceText>HCA Hospitals</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>HCA Hospitals</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_Health_First</name>
+        <choiceText>Health First</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Health First</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_Independent</name>
+        <choiceText>Independent</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Independent</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_LH_Employed</name>
+        <choiceText>LH Employed</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>LH Employed</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_Lakeland_Regional_Health</name>
+        <choiceText>Lakeland Regional Health</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Lakeland Regional Health</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_Mayo_Clinic</name>
+        <choiceText>Mayo Clinic</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Mayo Clinic</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_Nemours_Hospital</name>
+        <choiceText>Nemours Hospital</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Nemours Hospital</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_OH_Employed</name>
+        <choiceText>OH Employed</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>OH Employed</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_OH_Network</name>
+        <choiceText>OH Network</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>OH Network</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_Steward_Health_Care</name>
+        <choiceText>Steward Health Care</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Steward Health Care</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_Tampa_General</name>
+        <choiceText>Tampa General</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Tampa General</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_UF_Health</name>
+        <choiceText>UF Health</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>UF Health</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_VA_Hospital</name>
+        <choiceText>VA Hospital</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>VA Hospital</stringValue>
+        </value>
+    </choices>
+    <decisions>
+        <name>Has_Region</name>
+        <label>Has Region</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <defaultConnector>
+            <targetReference>S98_No_Region</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Region</defaultConnectorLabel>
+        <rules>
+            <name>Alabama_or_Florida</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>vT_Region</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Alabama</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>vT_Region</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Florida</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>S01_Edit_Affiliation</targetReference>
+            </connector>
+            <label>Alabama or Florida</label>
+        </rules>
+    </decisions>
+    <description>Edits a provider&apos;s Affiliation and Affiliation Group together. Each Region/Affiliation pair has its own Group dropdown listing only the groups the affiliation matrix allows. Launched by the Contact.Edit_Affiliation action.</description>
+    <dynamicChoiceSets>
+        <name>pcs_Affiliation</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>Affiliation__c</picklistField>
+        <picklistObject>Contact</picklistObject>
+    </dynamicChoiceSets>
+    <environments>Default</environments>
+    <formulas>
+        <description>Affiliation Group chosen on S01: the dropdown for the provider&apos;s Region and the chosen Affiliation. Matches both the value Owned and its label Employed, since a picklist choice can return either in a formula.</description>
+        <name>fT_AffiliationGroup</name>
+        <dataType>String</dataType>
+        <expression>IF({!vT_Region} = &quot;Alabama&quot;, CASE({!S01_PL01_Affiliation}, &quot;Owned&quot;, {!S01_PL02_Group_AL_Employed}, &quot;Employed&quot;, {!S01_PL02_Group_AL_Employed}, &quot;Affiliated&quot;, {!S01_PL02_Group_AL_Affiliated}, &quot;Unaffiliated&quot;, {!S01_PL02_Group_AL_Unaffiliated}, &quot;&quot;), CASE({!S01_PL01_Affiliation}, &quot;Owned&quot;, {!S01_PL02_Group_FL_Employed}, &quot;Employed&quot;, {!S01_PL02_Group_FL_Employed}, &quot;Affiliated&quot;, {!S01_PL02_Group_FL_Affiliated}, &quot;Unaffiliated&quot;, {!S01_PL02_Group_FL_Unaffiliated}, &quot;&quot;))</expression>
+    </formulas>
+    <interviewLabel>Provider_SCR_EditAffiliation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Provider_SCR_EditAffiliation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordLookups>
+        <name>Get_Provider</name>
+        <label>Get Provider</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Set_Region</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <outputReference>vR_Provider</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Region__c</queriedFields>
+        <queriedFields>Affiliation__c</queriedFields>
+        <queriedFields>Affiliation_Group__c</queriedFields>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Provider</name>
+        <label>Update Provider</label>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
+        <faultConnector>
+            <targetReference>S99_Error</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Affiliation_Group__c</field>
+            <value>
+                <elementReference>fT_AffiliationGroup</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Affiliation__c</field>
+            <value>
+                <elementReference>S01_PL01_Affiliation</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Contact</object>
+    </recordUpdates>
+    <screens>
+        <name>S01_Edit_Affiliation</name>
+        <label>Edit Affiliation</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Update_Provider</targetReference>
+        </connector>
+            <fields>
+                <name>S01_DT01_Intro</name>
+                <fieldText>&lt;p&gt;&lt;strong&gt;Region:&lt;/strong&gt; {!vT_Region}&lt;/p&gt;&lt;p&gt;Choose the Affiliation, then the Affiliation Group. Only the groups allowed for that Affiliation in this Region are listed.&lt;/p&gt;</fieldText>
+                <fieldType>DisplayText</fieldType>
+            </fields>
+            <fields>
+                <name>S01_PL01_Affiliation</name>
+                <choiceReferences>pcs_Affiliation</choiceReferences>
+                <dataType>String</dataType>
+                <defaultValue>
+                    <elementReference>vR_Provider.Affiliation__c</elementReference>
+                </defaultValue>
+                <fieldText>Affiliation</fieldText>
+                <fieldType>DropdownBox</fieldType>
+                <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                <isRequired>true</isRequired>
+            </fields>
+            <fields>
+                <name>S01_PL02_Group_AL_Employed</name>
+                <choiceReferences>choice_AffGroup_BH_Employed</choiceReferences>
+                <dataType>String</dataType>
+                <defaultValue>
+                    <elementReference>vR_Provider.Affiliation_Group__c</elementReference>
+                </defaultValue>
+                <fieldText>Affiliation Group</fieldText>
+                <fieldType>DropdownBox</fieldType>
+                <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                <isRequired>true</isRequired>
+                <visibilityRule>
+                    <conditionLogic>and</conditionLogic>
+                    <conditions>
+                        <leftValueReference>vT_Region</leftValueReference>
+                        <operator>EqualTo</operator>
+                        <rightValue>
+                            <stringValue>Alabama</stringValue>
+                        </rightValue>
+                    </conditions>
+                    <conditions>
+                        <leftValueReference>S01_PL01_Affiliation</leftValueReference>
+                        <operator>EqualTo</operator>
+                        <rightValue>
+                            <stringValue>Owned</stringValue>
+                        </rightValue>
+                    </conditions>
+                </visibilityRule>
+            </fields>
+            <fields>
+                <name>S01_PL02_Group_AL_Affiliated</name>
+                <choiceReferences>choice_AffGroup_BH_Partnered_Practice</choiceReferences>
+                <choiceReferences>choice_AffGroup_BH_Network</choiceReferences>
+                <choiceReferences>choice_AffGroup_BH_Credentialed</choiceReferences>
+                <dataType>String</dataType>
+                <defaultValue>
+                    <elementReference>vR_Provider.Affiliation_Group__c</elementReference>
+                </defaultValue>
+                <fieldText>Affiliation Group</fieldText>
+                <fieldType>DropdownBox</fieldType>
+                <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                <isRequired>true</isRequired>
+                <visibilityRule>
+                    <conditionLogic>and</conditionLogic>
+                    <conditions>
+                        <leftValueReference>vT_Region</leftValueReference>
+                        <operator>EqualTo</operator>
+                        <rightValue>
+                            <stringValue>Alabama</stringValue>
+                        </rightValue>
+                    </conditions>
+                    <conditions>
+                        <leftValueReference>S01_PL01_Affiliation</leftValueReference>
+                        <operator>EqualTo</operator>
+                        <rightValue>
+                            <stringValue>Affiliated</stringValue>
+                        </rightValue>
+                    </conditions>
+                </visibilityRule>
+            </fields>
+            <fields>
+                <name>S01_PL02_Group_AL_Unaffiliated</name>
+                <choiceReferences>choice_AffGroup_Independent</choiceReferences>
+                <dataType>String</dataType>
+                <defaultValue>
+                    <elementReference>vR_Provider.Affiliation_Group__c</elementReference>
+                </defaultValue>
+                <fieldText>Affiliation Group</fieldText>
+                <fieldType>DropdownBox</fieldType>
+                <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                <isRequired>true</isRequired>
+                <visibilityRule>
+                    <conditionLogic>and</conditionLogic>
+                    <conditions>
+                        <leftValueReference>vT_Region</leftValueReference>
+                        <operator>EqualTo</operator>
+                        <rightValue>
+                            <stringValue>Alabama</stringValue>
+                        </rightValue>
+                    </conditions>
+                    <conditions>
+                        <leftValueReference>S01_PL01_Affiliation</leftValueReference>
+                        <operator>EqualTo</operator>
+                        <rightValue>
+                            <stringValue>Unaffiliated</stringValue>
+                        </rightValue>
+                    </conditions>
+                </visibilityRule>
+            </fields>
+            <fields>
+                <name>S01_PL02_Group_FL_Employed</name>
+                <choiceReferences>choice_AffGroup_OH_Employed</choiceReferences>
+                <dataType>String</dataType>
+                <defaultValue>
+                    <elementReference>vR_Provider.Affiliation_Group__c</elementReference>
+                </defaultValue>
+                <fieldText>Affiliation Group</fieldText>
+                <fieldType>DropdownBox</fieldType>
+                <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                <isRequired>true</isRequired>
+                <visibilityRule>
+                    <conditionLogic>and</conditionLogic>
+                    <conditions>
+                        <leftValueReference>vT_Region</leftValueReference>
+                        <operator>EqualTo</operator>
+                        <rightValue>
+                            <stringValue>Florida</stringValue>
+                        </rightValue>
+                    </conditions>
+                    <conditions>
+                        <leftValueReference>S01_PL01_Affiliation</leftValueReference>
+                        <operator>EqualTo</operator>
+                        <rightValue>
+                            <stringValue>Owned</stringValue>
+                        </rightValue>
+                    </conditions>
+                </visibilityRule>
+            </fields>
+            <fields>
+                <name>S01_PL02_Group_FL_Affiliated</name>
+                <choiceReferences>choice_AffGroup_OH_Network</choiceReferences>
+                <dataType>String</dataType>
+                <defaultValue>
+                    <elementReference>vR_Provider.Affiliation_Group__c</elementReference>
+                </defaultValue>
+                <fieldText>Affiliation Group</fieldText>
+                <fieldType>DropdownBox</fieldType>
+                <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                <isRequired>true</isRequired>
+                <visibilityRule>
+                    <conditionLogic>and</conditionLogic>
+                    <conditions>
+                        <leftValueReference>vT_Region</leftValueReference>
+                        <operator>EqualTo</operator>
+                        <rightValue>
+                            <stringValue>Florida</stringValue>
+                        </rightValue>
+                    </conditions>
+                    <conditions>
+                        <leftValueReference>S01_PL01_Affiliation</leftValueReference>
+                        <operator>EqualTo</operator>
+                        <rightValue>
+                            <stringValue>Affiliated</stringValue>
+                        </rightValue>
+                    </conditions>
+                </visibilityRule>
+            </fields>
+            <fields>
+                <name>S01_PL02_Group_FL_Unaffiliated</name>
+                <choiceReferences>choice_AffGroup_Advent_Health</choiceReferences>
+                <choiceReferences>choice_AffGroup_BayCare</choiceReferences>
+                <choiceReferences>choice_AffGroup_Cleveland_Clinic</choiceReferences>
+                <choiceReferences>choice_AffGroup_HCA_Hospitals</choiceReferences>
+                <choiceReferences>choice_AffGroup_Health_First</choiceReferences>
+                <choiceReferences>choice_AffGroup_Independent</choiceReferences>
+                <choiceReferences>choice_AffGroup_Lakeland_Regional_Health</choiceReferences>
+                <choiceReferences>choice_AffGroup_LH_Employed</choiceReferences>
+                <choiceReferences>choice_AffGroup_Mayo_Clinic</choiceReferences>
+                <choiceReferences>choice_AffGroup_Nemours_Hospital</choiceReferences>
+                <choiceReferences>choice_AffGroup_Steward_Health_Care</choiceReferences>
+                <choiceReferences>choice_AffGroup_Tampa_General</choiceReferences>
+                <choiceReferences>choice_AffGroup_UF_Health</choiceReferences>
+                <choiceReferences>choice_AffGroup_VA_Hospital</choiceReferences>
+                <dataType>String</dataType>
+                <defaultValue>
+                    <elementReference>vR_Provider.Affiliation_Group__c</elementReference>
+                </defaultValue>
+                <fieldText>Affiliation Group</fieldText>
+                <fieldType>DropdownBox</fieldType>
+                <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                <isRequired>true</isRequired>
+                <visibilityRule>
+                    <conditionLogic>and</conditionLogic>
+                    <conditions>
+                        <leftValueReference>vT_Region</leftValueReference>
+                        <operator>EqualTo</operator>
+                        <rightValue>
+                            <stringValue>Florida</stringValue>
+                        </rightValue>
+                    </conditions>
+                    <conditions>
+                        <leftValueReference>S01_PL01_Affiliation</leftValueReference>
+                        <operator>EqualTo</operator>
+                        <rightValue>
+                            <stringValue>Unaffiliated</stringValue>
+                        </rightValue>
+                    </conditions>
+                </visibilityRule>
+            </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>S98_No_Region</name>
+        <label>No Region</label>
+        <locationX>308</locationX>
+        <locationY>458</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+            <fields>
+                <name>S98_DT01_Message</name>
+                <fieldText>&lt;p&gt;This provider has no Region, so the affiliation choices can&apos;t be shown. Set the Region first, then try again.&lt;/p&gt;</fieldText>
+                <fieldType>DisplayText</fieldType>
+            </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>S99_Error</name>
+        <label>Error</label>
+        <locationX>50</locationX>
+        <locationY>674</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+            <fields>
+                <name>S99_DT01_Message</name>
+                <fieldText>&lt;p&gt;The affiliation couldn&apos;t be saved:&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
+                <fieldType>DisplayText</fieldType>
+            </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Provider</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>vR_Provider</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Contact</objectType>
+    </variables>
+    <variables>
+        <name>vT_Region</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Edits Affiliation and Affiliation Group together, offering only the groups the affiliation matrix allows for the provider&apos;s Region.</description>
+    <flowDefinition>Provider_SCR_EditAffiliation</flowDefinition>
+    <label>Edit Affiliation</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

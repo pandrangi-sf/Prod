@@ -10,6 +10,9 @@
                             <value>Edit</value>
                         </valueListItems>
                         <valueListItems>
+                            <value>Contact.Edit_Affiliation</value>
+                        </valueListItems>
+                        <valueListItems>
                             <value>CustomButton.Contact.Log_a_Visit_Report_Lightning</value>
                         </valueListItems>
                         <valueListItems>

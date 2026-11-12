@@ -11,6 +11,9 @@
                             <value>Edit</value>
                         </valueListItems>
                         <valueListItems>
+                            <value>Contact.Edit_Affiliation</value>
+                        </valueListItems>
+                        <valueListItems>
                             <value>Contact.Log_a_Visit_Flow</value>
                             <visibilityRule>
                                 <booleanFilter>1 AND 2</booleanFilter>
@@ -732,7 +735,7 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Affiliation__c</fieldItem>
                 <identifier>RecordAffiliation_cField</identifier>
@@ -742,7 +745,7 @@
             <fieldInstance>
                 <fieldInstanceProperties>
                     <name>uiBehavior</name>
-                    <value>none</value>
+                    <value>readonly</value>
                 </fieldInstanceProperties>
                 <fieldItem>Record.Affiliation_Group__c</fieldItem>
                 <identifier>RecordAffiliation_Group_cField</identifier>

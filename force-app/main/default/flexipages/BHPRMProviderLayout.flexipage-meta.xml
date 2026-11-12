@@ -11,6 +11,9 @@
                             <value>Edit</value>
                         </valueListItems>
                         <valueListItems>
+                            <value>Contact.Edit_Affiliation</value>
+                        </valueListItems>
+                        <valueListItems>
                             <value>Contact.Log_a_Visit_BH</value>
                             <visibilityRule>
                                 <criteria>
