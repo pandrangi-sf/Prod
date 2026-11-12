@@ -2,8 +2,12 @@
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Affiliation_Group_Required</fullName>
     <active>true</active>
-    <description>Requires the Affiliation Group when creating new records in the Florida region</description>
-    <errorConditionFormula>AND(ISNEW(), OR(ISPICKVAL(Region__c, &quot;Florida&quot;), ISPICKVAL(Region__c, &quot;Alabama&quot;)), ISBLANK(TEXT( Affiliation_Group__c )))</errorConditionFormula>
+    <description>Requires the Affiliation Group for Florida and Alabama providers when the record is created, or when Affiliation, Affiliation Group or Region is changed. Unrelated edits to providers that already have a blank group are not blocked.</description>
+    <errorConditionFormula>AND(
+    OR(ISPICKVAL(Region__c, &quot;Florida&quot;), ISPICKVAL(Region__c, &quot;Alabama&quot;)),
+    ISBLANK(TEXT(Affiliation_Group__c)),
+    OR(ISNEW(), ISCHANGED(Affiliation__c), ISCHANGED(Affiliation_Group__c), ISCHANGED(Region__c))
+)</errorConditionFormula>
     <errorDisplayField>Affiliation_Group__c</errorDisplayField>
-    <errorMessage>Affiliation Group is required for new records.</errorMessage>
+    <errorMessage>Affiliation Group is required. Choose the group that fits the provider&apos;s Affiliation and Region.</errorMessage>
 </ValidationRule>
