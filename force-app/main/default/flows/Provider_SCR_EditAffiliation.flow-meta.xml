@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <apiVersion>61.0</apiVersion>
-    <assignments>
-        <name>Set_Region</name>
-        <label>Set Region</label>
-        <locationX>176</locationX>
-        <locationY>242</locationY>
-        <assignmentItems>
-            <assignToReference>vT_Region</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>vR_Provider.Region__c</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Has_Region</targetReference>
-        </connector>
-    </assignments>
     <choices>
         <name>choice_AffGroup_Advent_Health</name>
         <choiceText>Advent Health</choiceText>
@@ -177,39 +161,7 @@
             <stringValue>VA Hospital</stringValue>
         </value>
     </choices>
-    <decisions>
-        <name>Has_Region</name>
-        <label>Has Region</label>
-        <locationX>176</locationX>
-        <locationY>350</locationY>
-        <defaultConnector>
-            <targetReference>S98_No_Region</targetReference>
-        </defaultConnector>
-        <defaultConnectorLabel>No Region</defaultConnectorLabel>
-        <rules>
-            <name>Alabama_or_Florida</name>
-            <conditionLogic>or</conditionLogic>
-            <conditions>
-                <leftValueReference>vT_Region</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Alabama</stringValue>
-                </rightValue>
-            </conditions>
-            <conditions>
-                <leftValueReference>vT_Region</leftValueReference>
-                <operator>EqualTo</operator>
-                <rightValue>
-                    <stringValue>Florida</stringValue>
-                </rightValue>
-            </conditions>
-            <connector>
-                <targetReference>S01_Edit_Affiliation</targetReference>
-            </connector>
-            <label>Alabama or Florida</label>
-        </rules>
-    </decisions>
-    <description>Edits a provider&apos;s Affiliation and Affiliation Group together. Each Region/Affiliation pair has its own Group dropdown listing only the groups the affiliation matrix allows. Launched by the Contact.Edit_Affiliation action.</description>
+    <description>Edits a provider&apos;s Region, Affiliation and Affiliation Group together. Each Region/Affiliation pair has its own Group dropdown listing only the groups the affiliation matrix allows, so a Region change always comes with a valid Group. Launched by the Contact.Edit_Affiliation action.</description>
     <dynamicChoiceSets>
         <name>pcs_Affiliation</name>
         <dataType>Picklist</dataType>
@@ -218,12 +170,20 @@
         <picklistField>Affiliation__c</picklistField>
         <picklistObject>Contact</picklistObject>
     </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <name>pcs_Region</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>Region__c</picklistField>
+        <picklistObject>Contact</picklistObject>
+    </dynamicChoiceSets>
     <environments>Default</environments>
     <formulas>
-        <description>Affiliation Group chosen on S01: the dropdown for the provider&apos;s Region and the chosen Affiliation. Matches both the value Owned and its label Employed, since a picklist choice can return either in a formula.</description>
+        <description>Affiliation Group chosen on S01: the dropdown for the chosen Region and Affiliation. Matches both the value Owned and its label Employed, since a picklist choice can return either in a formula.</description>
         <name>fT_AffiliationGroup</name>
         <dataType>String</dataType>
-        <expression>IF({!vT_Region} = &quot;Alabama&quot;, CASE({!S01_PL01_Affiliation}, &quot;Owned&quot;, {!S01_PL02_Group_AL_Employed}, &quot;Employed&quot;, {!S01_PL02_Group_AL_Employed}, &quot;Affiliated&quot;, {!S01_PL02_Group_AL_Affiliated}, &quot;Unaffiliated&quot;, {!S01_PL02_Group_AL_Unaffiliated}, &quot;&quot;), CASE({!S01_PL01_Affiliation}, &quot;Owned&quot;, {!S01_PL02_Group_FL_Employed}, &quot;Employed&quot;, {!S01_PL02_Group_FL_Employed}, &quot;Affiliated&quot;, {!S01_PL02_Group_FL_Affiliated}, &quot;Unaffiliated&quot;, {!S01_PL02_Group_FL_Unaffiliated}, &quot;&quot;))</expression>
+        <expression>IF({!S01_PL00_Region} = &quot;Alabama&quot;, CASE({!S01_PL01_Affiliation}, &quot;Owned&quot;, {!S01_PL02_Group_AL_Employed}, &quot;Employed&quot;, {!S01_PL02_Group_AL_Employed}, &quot;Affiliated&quot;, {!S01_PL02_Group_AL_Affiliated}, &quot;Unaffiliated&quot;, {!S01_PL02_Group_AL_Unaffiliated}, &quot;&quot;), CASE({!S01_PL01_Affiliation}, &quot;Owned&quot;, {!S01_PL02_Group_FL_Employed}, &quot;Employed&quot;, {!S01_PL02_Group_FL_Employed}, &quot;Affiliated&quot;, {!S01_PL02_Group_FL_Affiliated}, &quot;Unaffiliated&quot;, {!S01_PL02_Group_FL_Unaffiliated}, &quot;&quot;))</expression>
     </formulas>
     <interviewLabel>Provider_SCR_EditAffiliation {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Provider_SCR_EditAffiliation</label>
@@ -253,7 +213,7 @@
         <locationY>134</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Set_Region</targetReference>
+            <targetReference>S01_Edit_Affiliation</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -299,6 +259,12 @@
                 <elementReference>S01_PL01_Affiliation</elementReference>
             </value>
         </inputAssignments>
+        <inputAssignments>
+            <field>Region__c</field>
+            <value>
+                <elementReference>S01_PL00_Region</elementReference>
+            </value>
+        </inputAssignments>
         <object>Contact</object>
     </recordUpdates>
     <screens>
@@ -314,8 +280,20 @@
         </connector>
             <fields>
                 <name>S01_DT01_Intro</name>
-                <fieldText>&lt;p&gt;&lt;strong&gt;Region:&lt;/strong&gt; {!vT_Region}&lt;/p&gt;&lt;p&gt;Choose the Affiliation, then the Affiliation Group. Only the groups allowed for that Affiliation in this Region are listed.&lt;/p&gt;</fieldText>
+                <fieldText>&lt;p&gt;Choose the Region and Affiliation, then the Affiliation Group. Only the groups allowed for that Affiliation in that Region are listed.&lt;/p&gt;</fieldText>
                 <fieldType>DisplayText</fieldType>
+            </fields>
+            <fields>
+                <name>S01_PL00_Region</name>
+                <choiceReferences>pcs_Region</choiceReferences>
+                <dataType>String</dataType>
+                <defaultValue>
+                    <elementReference>vR_Provider.Region__c</elementReference>
+                </defaultValue>
+                <fieldText>Region</fieldText>
+                <fieldType>DropdownBox</fieldType>
+                <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                <isRequired>true</isRequired>
             </fields>
             <fields>
                 <name>S01_PL01_Affiliation</name>
@@ -343,7 +321,7 @@
                 <visibilityRule>
                     <conditionLogic>and</conditionLogic>
                     <conditions>
-                        <leftValueReference>vT_Region</leftValueReference>
+                        <leftValueReference>S01_PL00_Region</leftValueReference>
                         <operator>EqualTo</operator>
                         <rightValue>
                             <stringValue>Alabama</stringValue>
@@ -374,7 +352,7 @@
                 <visibilityRule>
                     <conditionLogic>and</conditionLogic>
                     <conditions>
-                        <leftValueReference>vT_Region</leftValueReference>
+                        <leftValueReference>S01_PL00_Region</leftValueReference>
                         <operator>EqualTo</operator>
                         <rightValue>
                             <stringValue>Alabama</stringValue>
@@ -403,7 +381,7 @@
                 <visibilityRule>
                     <conditionLogic>and</conditionLogic>
                     <conditions>
-                        <leftValueReference>vT_Region</leftValueReference>
+                        <leftValueReference>S01_PL00_Region</leftValueReference>
                         <operator>EqualTo</operator>
                         <rightValue>
                             <stringValue>Alabama</stringValue>
@@ -432,7 +410,7 @@
                 <visibilityRule>
                     <conditionLogic>and</conditionLogic>
                     <conditions>
-                        <leftValueReference>vT_Region</leftValueReference>
+                        <leftValueReference>S01_PL00_Region</leftValueReference>
                         <operator>EqualTo</operator>
                         <rightValue>
                             <stringValue>Florida</stringValue>
@@ -461,7 +439,7 @@
                 <visibilityRule>
                     <conditionLogic>and</conditionLogic>
                     <conditions>
-                        <leftValueReference>vT_Region</leftValueReference>
+                        <leftValueReference>S01_PL00_Region</leftValueReference>
                         <operator>EqualTo</operator>
                         <rightValue>
                             <stringValue>Florida</stringValue>
@@ -503,7 +481,7 @@
                 <visibilityRule>
                     <conditionLogic>and</conditionLogic>
                     <conditions>
-                        <leftValueReference>vT_Region</leftValueReference>
+                        <leftValueReference>S01_PL00_Region</leftValueReference>
                         <operator>EqualTo</operator>
                         <rightValue>
                             <stringValue>Florida</stringValue>
@@ -517,22 +495,6 @@
                         </rightValue>
                     </conditions>
                 </visibilityRule>
-            </fields>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
-        <name>S98_No_Region</name>
-        <label>No Region</label>
-        <locationX>308</locationX>
-        <locationY>458</locationY>
-        <allowBack>false</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-            <fields>
-                <name>S98_DT01_Message</name>
-                <fieldText>&lt;p&gt;This provider has no Region, so the affiliation choices can&apos;t be shown. Set the Region first, then try again.&lt;/p&gt;</fieldText>
-                <fieldType>DisplayText</fieldType>
             </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -575,12 +537,5 @@
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>Contact</objectType>
-    </variables>
-    <variables>
-        <name>vT_Region</name>
-        <dataType>String</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
     </variables>
 </Flow>

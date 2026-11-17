@@ -59,7 +59,7 @@
                 <field>DoNotUpdateFromExternalSource__c</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Edit</behavior>
+                <behavior>Readonly</behavior>
                 <field>Affiliation_Group__c</field>
             </layoutItems>
             <layoutItems>

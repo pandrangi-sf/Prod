@@ -42,7 +42,7 @@ private class CR_FactBatch_Test {
         Contact provider = new Contact(
             FirstName = 'Pat', LastName = 'Provider',
             npi__c = '1234567890',
-            Affiliation__c = 'Affiliated',
+            Affiliation__c = 'Unaffiliated',
             Affiliation_Group__c = 'Independent',
             Provider_Type__c = 'Hospital Based',
             Credentials__c = 'ARNP',
@@ -128,6 +128,41 @@ private class CR_FactBatch_Test {
             [SELECT COUNT() FROM Fact_VisitActivityService__c] >= 1,
             'Visit activity service batch should emit at least one fact.'
         );
+    }
+
+    @IsTest
+    static void visitActivityServiceBatchLinksProvider() {
+        Contact provider = [SELECT Id FROM Contact WHERE LastName = 'Provider' LIMIT 1];
+        Task visitTask = [SELECT Id FROM Task WHERE Subject = 'Coverage Visit' LIMIT 1];
+        visitTask.WhoId = provider.Id;
+        update visitTask;
+
+        Test.startTest();
+        Database.executeBatch(new CR_VisitActivityServiceFactBatch(TODAY, EARLIEST), 100);
+        Test.stopTest();
+
+        List<Fact_VisitActivityService__c> facts = [
+            SELECT Provider__c, Provider_Id__c FROM Fact_VisitActivityService__c WHERE Provider__c != null
+        ];
+        System.assert(!facts.isEmpty(), 'A visit with a provider should emit a fact linked to that provider.');
+        System.assertEquals(provider.Id, facts[0].Provider__c, 'Provider lookup should point at the visit contact.');
+        System.assertEquals(String.valueOf(provider.Id), facts[0].Provider_Id__c, 'Lookup and text Provider ID should match.');
+    }
+
+    @IsTest
+    static void visitActivityServiceBatchLinksVisitReport() {
+        Visit_Report__c vr = [SELECT Id, Name FROM Visit_Report__c LIMIT 1];
+
+        Test.startTest();
+        Database.executeBatch(new CR_VisitActivityServiceFactBatch(TODAY, EARLIEST), 100);
+        Test.stopTest();
+
+        List<Fact_VisitActivityService__c> facts = [
+            SELECT Visit_Report__c, Visit_Report_Number__c FROM Fact_VisitActivityService__c
+        ];
+        System.assert(!facts.isEmpty(), 'A visit with a service should emit a fact.');
+        System.assertEquals(vr.Id, facts[0].Visit_Report__c, 'Visit Report lookup should point at the visit report.');
+        System.assertEquals(vr.Name, facts[0].Visit_Report_Number__c, 'Lookup and Visit Report Number should name the same record.');
     }
 
     @IsTest

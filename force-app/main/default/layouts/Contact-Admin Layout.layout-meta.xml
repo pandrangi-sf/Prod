@@ -82,7 +82,7 @@
                 <field>Update_Provider_Target_Owners__c</field>
             </layoutItems>
             <layoutItems>
-                <behavior>Required</behavior>
+                <behavior>Readonly</behavior>
                 <field>Region__c</field>
             </layoutItems>
         </layoutColumns>
