@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <aggregateTypes>Unique</aggregateTypes>
+        <field>Fact_VisitActivityService__c.Visit_Report_Number__c</field>
+    </columns>
+    <columns>
+        <field>Fact_VisitActivityService__c.Date_Of_Meeting__c</field>
+    </columns>
+    <columns>
+        <field>Fact_VisitActivityService__c.Visit_Subject__c</field>
+    </columns>
+    <columns>
+        <field>Fact_VisitActivityService__c.Assigned_To__c</field>
+    </columns>
+    <columns>
+        <field>Fact_VisitActivityService__c.Region__c</field>
+    </columns>
+    <columns>
+        <field>Fact_VisitActivityService__c.Audience__c</field>
+    </columns>
+    <columns>
+        <field>Fact_VisitActivityService__c.Practice_Group_Name__c</field>
+    </columns>
+    <description>Number of FL and AL visits since 10/1/2025 by Visit Type, Network excluded. Each visit counts once (Unique Visit Report Number), however many services or providers it has. Details off: detail rows repeat per service/provider.</description>
+    <filter>
+        <criteriaItems>
+            <column>Fact_VisitActivityService__c.Record_Type__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>notContain</operator>
+            <value>Network</value>
+        </criteriaItems>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Fact_VisitActivityService__c.Visit_Type__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>PRM Visit Counts by Visit Type</name>
+    <params>
+        <name>co</name>
+        <value>0</value>
+    </params>
+    <reportType>CustomEntity$Fact_VisitActivityService__c@Fact_VisitActivityService__c.Provider__c</reportType>
+    <scope>organization</scope>
+    <showDetails>false</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Fact_VisitActivityService__c.Date_Of_Meeting__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+        <startDate>2025-10-01</startDate>
+    </timeFrameFilter>
+</Report>

@@ -2,6 +2,7 @@
 <RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>ClinicalExtender</fullName>
     <active>true</active>
+    <compactLayoutAssignment>OH_Provider_Compact_Layout</compactLayoutAssignment>
     <description>Record type to be used for clinical extenders (ex: APRNs, Nurse Practitioners and Physician Assistants).NOTE - Put RNs in Other  Clinical Provider Record Type.</description>
     <label>Clinical Extender</label>
     <picklistValues>
@@ -176,6 +177,29 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Affiliation_Group_AL__c</picklist>
+        <values>
+            <fullName>BH Credentialed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BH Employed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BH Network</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BH Partnered Practice</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Independent</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Affiliation_Group__c</picklist>
         <values>
             <fullName>Advent Health</fullName>
@@ -183,6 +207,10 @@
         </values>
         <values>
             <fullName>BayCare</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cleveland Clinic</fullName>
             <default>false</default>
         </values>
         <values>
@@ -206,11 +234,11 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>Nemours Hospital</fullName>
+            <fullName>Mayo Clinic</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>OH Contracted</fullName>
+            <fullName>Nemours Hospital</fullName>
             <default>false</default>
         </values>
         <values>
@@ -218,23 +246,7 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>OH Owned Facility</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>OH Partnered Facility</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>OHN Affiliate - PPA</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>OHN Affiliate - PPA %28PP%29</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>OHN Affiliate - SPA</fullName>
+            <fullName>OH Network</fullName>
             <default>false</default>
         </values>
         <values>
@@ -246,7 +258,7 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>The Villages Regional</fullName>
+            <fullName>UF Health</fullName>
             <default>false</default>
         </values>
         <values>
@@ -407,6 +419,10 @@
         </values>
         <values>
             <fullName>PA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PTA</fullName>
             <default>false</default>
         </values>
     </picklistValues>

@@ -2072,7 +2072,7 @@
             <targetReference>Provider_NPI</targetReference>
         </connector>
     </start>
-    <status>Active</status>
+    <status>Obsolete</status>
     <variables>
         <name>collectionMatchingNPIProvider</name>
         <dataType>SObject</dataType>

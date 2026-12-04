@@ -48,7 +48,7 @@
     </groupingsDown>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
-        <field>Contact.Affiliation_Group__c</field>
+        <field>Contact.Affiliation_Group_Combined__c</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <name>Owned &amp; Affiliated Providers</name>

@@ -7,8 +7,8 @@
         <translation><!-- Affiliated --></translation>
     </picklistValues>
     <picklistValues>
-        <masterLabel>Owned</masterLabel>
-        <translation><!-- Owned --></translation>
+        <masterLabel>Employed</masterLabel>
+        <translation><!-- Employed --></translation>
     </picklistValues>
     <picklistValues>
         <masterLabel>Unaffiliated</masterLabel>

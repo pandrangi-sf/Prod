@@ -15,10 +15,6 @@
             <section>Custom Links</section>
         </sections>
     </layouts>
-    <quickActions>
-        <label><!-- Initial Setup --></label>
-        <name>Initial_Setup</name>
-    </quickActions>
     <recordTypes>
         <description><!-- Network Team Territory --></description>
         <label><!-- Network Territory --></label>

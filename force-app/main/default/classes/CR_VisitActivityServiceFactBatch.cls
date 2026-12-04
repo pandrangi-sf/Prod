@@ -150,12 +150,14 @@ public with sharing class CR_VisitActivityServiceFactBatch implements Database.B
                     fact.Date_Of_Meeting__c = task.Date_Meeting_Call__c;
                     fact.Practice_Group_Name__c = practiceName;
                     fact.Visit_Report_Number__c = visitReportNumber;
+                    fact.Visit_Report__c = task.Visit_Report__c;
                     fact.Activity_Created_Date__c = task.CreatedDate;
                     fact.Activity_Created_By__c = createdByName;
                     fact.Service__c = serviceName;
                     fact.Snapshot_Date__c = snapshotDate;
                     if (twr != null) {
                         fact.Provider_Id__c = twr.RelationId;
+                        fact.Provider__c = twr.RelationId;
                         fact.Provider_NPI__c = npiByContactId.get(twr.RelationId);
                         if (twr.Relation != null) {
                             fact.Provider_First_Name__c = (String) twr.Relation.get('FirstName');

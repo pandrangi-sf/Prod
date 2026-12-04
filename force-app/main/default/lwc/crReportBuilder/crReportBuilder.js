@@ -6,8 +6,13 @@ import saveReport from '@salesforce/apex/CR_ReportDefinitionService.saveReport';
 import listReports from '@salesforce/apex/CR_ReportDefinitionService.listReports';
 import loadReport from '@salesforce/apex/CR_ReportDefinitionService.loadReport';
 import describeObject from '@salesforce/apex/CR_ObjectDescribeService.describeObject';
+import HAS_ADMIN_VIEW from '@salesforce/customPermission/Vital_Reports_Admin_View';
 import { TEMPLATES } from './templates';
 import { applyBrandTheme } from 'c/crBrandTheme';
+
+// Templates still being validated: only Vital Reports admins see them. Move a
+// template out of this set to release it to all users.
+const ADMIN_ONLY_TEMPLATES = new Set([]);
 
 const FALLBACK_DATASET = {
     datasetKey: 'Opportunity_Hybrid',
@@ -32,8 +37,9 @@ const TEMPLATE_DESCRIPTIONS = {
     al_activities_with_objections: 'Alabama PRM visits with objections raised — facility, type, notes.',
     fl_activities_with_objections: 'Florida PRM visits with objections raised — facility, type, notes.',
     al_target_report: 'Alabama Targets joined to active provider locations and address detail.',
-    fl_unzoned_targets: 'Florida targets with no active zoned coverage — gap analysis.',
-    al_unzoned_targets: 'Alabama targets with no active zoned coverage — gap analysis.',
+    fl_unzoned_targets: 'Florida targets not zoned in their own territory — gap analysis.',
+    al_unzoned_targets: 'Alabama targets not zoned in their own territory — gap analysis.',
+    unzoned_targets_by_territory: 'Count of Florida targets not zoned in their own territory, by territory.',
     zoned_location_gaps: 'Zoned locations the PRM has claimed but where no provider is targeted yet.'
 };
 
@@ -52,6 +58,7 @@ const TEMPLATE_ICONS = {
     al_target_report: 'utility:target',
     fl_unzoned_targets: 'utility:filter',
     al_unzoned_targets: 'utility:filter',
+    unzoned_targets_by_territory: 'utility:filter',
     zoned_location_gaps: 'utility:checkin'
 };
 
@@ -194,8 +201,12 @@ export default class CrReportBuilder extends NavigationMixin(LightningElement) {
         }
     }
 
+    get availableTemplates() {
+        return HAS_ADMIN_VIEW === true ? TEMPLATES : TEMPLATES.filter((t) => !ADMIN_ONLY_TEMPLATES.has(t.value));
+    }
+
     get templateOptions() {
-        return [{ label: '— Start blank —', value: '' }, ...TEMPLATES.map((t) => ({ label: t.label, value: t.value }))];
+        return [{ label: '— Start blank —', value: '' }, ...this.availableTemplates.map((t) => ({ label: t.label, value: t.value }))];
     }
 
     get cloneOptions() {
@@ -345,7 +356,7 @@ export default class CrReportBuilder extends NavigationMixin(LightningElement) {
         // Surface a couple of curated picks as "Recommended" — these are the templates
         // most likely to be useful out of the box. Tweak the set as the catalog grows.
         const recommendedSet = new Set(['activities_visits', 'al_activities_with_services', 'fl_activities_with_services']);
-        return TEMPLATES
+        return this.availableTemplates
             .filter((t) => this.matchesRegionFilter(t.value))
             .map((t) => {
                 const description = TEMPLATE_DESCRIPTIONS[t.value] || `Pre-configured ${t.label} report.`;
@@ -780,7 +791,7 @@ export default class CrReportBuilder extends NavigationMixin(LightningElement) {
         const value = event.detail.value;
         this.selectedTemplate = value;
         if (!value) return;
-        const template = TEMPLATES.find((t) => t.value === value);
+        const template = this.availableTemplates.find((t) => t.value === value);
         if (!template) return;
         this.applyTemplate(template);
     }
@@ -807,7 +818,7 @@ export default class CrReportBuilder extends NavigationMixin(LightningElement) {
         const value = event.currentTarget.dataset.value;
         if (!value) return;
         this.selectedTemplate = value;
-        const template = TEMPLATES.find((t) => t.value === value);
+        const template = this.availableTemplates.find((t) => t.value === value);
         if (!template) return;
         this.applyTemplate(template);
         // applyTemplate already honors template.startStep; if the template doesn't

@@ -79,7 +79,7 @@
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>richTextValue</name>
-                    <value>&lt;p&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;Custom Links&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://npiregistry.cms.hhs.gov/search&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;NPI Registry&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://pe.usps.com/text/pub28/28apc_002.htm&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;USPS Street Suffix Abbreviations&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;</value>
+                    <value>&lt;p&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;Custom Links&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://npiregistry.cms.hhs.gov/search&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;NPI Registry&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://pe.usps.com/text/pub28/28apc_002.htm&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;USPS Street Suffix Abbreviations&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://experience.adobe.com/#/@orlandohealth/so:orlandohealth-Production/workfront/requests/new?activeTab=tab-new-helpRequest&amp;amp;projectID=6a5ab5a2000303abb606428b1d9fb0d6&amp;amp;path=6a5ab63e000322b67e08fdd99d96b862&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Report an Issue&lt;/a&gt;&lt;/p&gt;</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:richText</componentName>
                 <identifier>flexipage_richText</identifier>

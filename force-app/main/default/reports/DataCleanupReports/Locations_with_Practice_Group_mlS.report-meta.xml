@@ -11,7 +11,7 @@
         <chartType>HorizontalBar</chartType>
         <enableHoverLabels>false</enableHoverLabels>
         <expandOthers>true</expandOthers>
-        <groupingColumn>Location__c.MailingCity__c</groupingColumn>
+        <groupingColumn>Location__c.Address__City__s</groupingColumn>
         <location>CHART_BOTTOM</location>
         <showAxisLabels>true</showAxisLabels>
         <showPercentage>false</showPercentage>
@@ -28,7 +28,7 @@
         <field>CUST_NAME</field>
     </columns>
     <columns>
-        <field>Location__c.MailingPostalCode__c</field>
+        <field>Location__c.Address__PostalCode__s</field>
     </columns>
     <columns>
         <field>CUST_LAST_ACTIVITY</field>
@@ -93,7 +93,7 @@
     <format>Summary</format>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
-        <field>Location__c.MailingCity__c</field>
+        <field>Location__c.Address__City__s</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <groupingsDown>

@@ -302,7 +302,7 @@
         <inputAssignments>
             <field>MailingCity</field>
             <value>
-                <elementReference>$Record.Location__r.MailingCity__c</elementReference>
+                <elementReference>$Record.Location__r.Address__City__s</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -314,7 +314,7 @@
         <inputAssignments>
             <field>MailingState</field>
             <value>
-                <elementReference>$Record.Location__r.MailingState__c</elementReference>
+                <elementReference>$Record.Location__r.Address__StateCode__s</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>

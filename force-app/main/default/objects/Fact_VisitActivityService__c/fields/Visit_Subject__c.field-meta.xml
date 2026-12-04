@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Visit_Subject__c</fullName>
+    <description>Subject the rep typed for the visit. Physician to Physician rows come from the companion task (fixed subject), so they read the Visit Report&apos;s Subject instead; all other rows use the task Subject, which keeps later task edits. Used by the PRM Consolidated Activity Report.</description>
+    <externalId>false</externalId>
+    <formula>IF(
+    Record_Type__c = &quot;Physician to Physician&quot;,
+    BLANKVALUE(Visit_Report__r.Subject__c, Subject__c),
+    Subject__c
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Subject the rep entered for this visit. Brought OH/BH physician rows show the visit&apos;s subject, not the P2P task&apos;s fixed one.</inlineHelpText>
+    <label>Visit Subject</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

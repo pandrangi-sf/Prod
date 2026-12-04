@@ -2,6 +2,7 @@
 <RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>BusinessContact</fullName>
     <active>true</active>
+    <compactLayoutAssignment>OH_Provider_Compact_Layout</compactLayoutAssignment>
     <description>Record type to be used for business contacts (ex: skilled nursing facility directors, administrators, pharmacy directors, etc.)</description>
     <label>Business Contact</label>
     <picklistValues>
@@ -176,6 +177,13 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Affiliation_Group_AL__c</picklist>
+        <values>
+            <fullName>Independent</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Affiliation_Group__c</picklist>
         <values>
             <fullName>Advent Health</fullName>
@@ -198,39 +206,11 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>OH Contracted</fullName>
-            <default>false</default>
-        </values>
-        <values>
             <fullName>OH Employed</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>OH Owned Facility</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>OH Partnered Facility</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>OHN Affiliate - PPA</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>OHN Affiliate - PPA %28PP%29</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>OHN Affiliate - SPA</fullName>
-            <default>false</default>
-        </values>
-        <values>
             <fullName>Steward Health Care</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>The Villages Regional</fullName>
             <default>false</default>
         </values>
         <values>

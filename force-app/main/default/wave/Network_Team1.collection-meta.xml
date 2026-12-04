@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WaveAnalyticAssetCollection xmlns="http://soap.sforce.com/2006/04/metadata">
+    <collectionType>static</collectionType>
+    <color>#1b96ff</color>
+    <folder>Network_Team1</folder>
+    <label>Network Team</label>
+    <masterLabel>Network Team</masterLabel>
+    <shares>
+        <accessLevel>Manage</accessLevel>
+        <sharedTo>prm.geetangelie.mansoor@orlandohealth.com</sharedTo>
+        <sharedToType>User</sharedToType>
+    </shares>
+</WaveAnalyticAssetCollection>

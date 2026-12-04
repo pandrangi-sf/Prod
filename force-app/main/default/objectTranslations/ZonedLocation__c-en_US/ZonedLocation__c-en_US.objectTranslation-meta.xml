@@ -27,14 +27,6 @@
             <section>Visit Information</section>
         </sections>
     </layouts>
-    <quickActions>
-        <label><!-- Update Last Visit Date --></label>
-        <name>Update_Last_Visit_Date</name>
-    </quickActions>
-    <quickActions>
-        <label><!-- Update Zones --></label>
-        <name>Update_Zones</name>
-    </quickActions>
     <startsWith>Consonant</startsWith>
     <webLinks>
         <label><!-- New_ZonedLocation --></label>

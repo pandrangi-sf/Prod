@@ -11,6 +11,14 @@
     <layouts>
         <layout>Admin Layout</layout>
         <sections>
+            <label><!-- Affiliation Group (Alabama providers) --></label>
+            <section>Affiliation Group (Alabama providers)</section>
+        </sections>
+        <sections>
+            <label><!-- Affiliation Group (Florida providers) --></label>
+            <section>Affiliation Group (Florida providers)</section>
+        </sections>
+        <sections>
             <label><!-- Custom Links --></label>
             <section>Custom Links</section>
         </sections>
@@ -48,6 +56,29 @@
         </sections>
     </layouts>
     <layouts>
+        <layout>BH Provider Layout</layout>
+        <sections>
+            <label><!-- Custom Links --></label>
+            <section>Custom Links</section>
+        </sections>
+        <sections>
+            <label><!-- Descriptions --></label>
+            <section>Descriptions</section>
+        </sections>
+        <sections>
+            <label><!-- Network Status --></label>
+            <section>Network Status</section>
+        </sections>
+        <sections>
+            <label><!-- Photo --></label>
+            <section>Photo</section>
+        </sections>
+        <sections>
+            <label><!-- Provider Information --></label>
+            <section>Provider Information</section>
+        </sections>
+    </layouts>
+    <layouts>
         <layout>Corporate Contact Layout</layout>
         <sections>
             <label><!-- &quot;NICE TO HAVE&quot; FIELDS --></label>
@@ -80,6 +111,14 @@
     </layouts>
     <layouts>
         <layout>Network Provider Layout</layout>
+        <sections>
+            <label><!-- Affiliation Group (Alabama providers) --></label>
+            <section>Affiliation Group (Alabama providers)</section>
+        </sections>
+        <sections>
+            <label><!-- Affiliation Group (Florida providers) --></label>
+            <section>Affiliation Group (Florida providers)</section>
+        </sections>
         <sections>
             <label><!-- Custom Links --></label>
             <section>Custom Links</section>
@@ -162,6 +201,10 @@
     <layouts>
         <layout>PRM Provider Layout</layout>
         <sections>
+            <label><!-- Affiliation --></label>
+            <section>Affiliation</section>
+        </sections>
+        <sections>
             <label><!-- Custom Links --></label>
             <section>Custom Links</section>
         </sections>
@@ -170,58 +213,10 @@
             <section>Descriptions</section>
         </sections>
         <sections>
-            <label><!-- Network Status --></label>
-            <section>Network Status</section>
-        </sections>
-        <sections>
             <label><!-- Photo --></label>
             <section>Photo</section>
         </sections>
-        <sections>
-            <label><!-- Provider Information --></label>
-            <section>Provider Information</section>
-        </sections>
     </layouts>
-    <quickActions>
-        <label><!-- Add Specialty --></label>
-        <name>Add_Specialty</name>
-    </quickActions>
-    <quickActions>
-        <label><!-- Demo --></label>
-        <name>Demo</name>
-    </quickActions>
-    <quickActions>
-        <label><!-- Log a Visit --></label>
-        <name>Log_a_Visit_BH</name>
-    </quickActions>
-    <quickActions>
-        <label><!-- Log a Visit --></label>
-        <name>Log_a_Visit_Flow</name>
-    </quickActions>
-    <quickActions>
-        <label><!-- Log a Visit --></label>
-        <name>Log_a_Visit_OH</name>
-    </quickActions>
-    <quickActions>
-        <label><!-- Log a Visit TesT --></label>
-        <name>Log_a_Visit_TesT</name>
-    </quickActions>
-    <quickActions>
-        <label><!-- New Provider --></label>
-        <name>New_Provider</name>
-    </quickActions>
-    <quickActions>
-        <label><!-- Remove Target --></label>
-        <name>Remove_Target</name>
-    </quickActions>
-    <quickActions>
-        <label><!-- Target Provider --></label>
-        <name>Target_Provider</name>
-    </quickActions>
-    <quickActions>
-        <label><!-- Update Target Owner --></label>
-        <name>Update_Target_Owner</name>
-    </quickActions>
     <recordTypes>
         <description><!-- Record type to be used for business contacts (ex: skilled nursing facility directors, administrators, pharmacy directors, etc.) --></description>
         <label><!-- Business Contact --></label>
@@ -249,7 +244,27 @@
     </recordTypes>
     <startsWith>Consonant</startsWith>
     <validationRules>
-        <errorMessage><!-- Affiliation Group is required for new records. --></errorMessage>
+        <errorMessage><!-- Affiliation changed, so choose a matching Affiliation Group too. --></errorMessage>
+        <name>Affiliation_Group_AL_Controller_Changed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Affiliation_Group_AL__c is only for Alabama providers. Clear it, or use Affiliation_Group__c. --></errorMessage>
+        <name>Affiliation_Group_AL_Region_Match</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Affiliation Group is required. --></errorMessage>
+        <name>Affiliation_Group_AL_Required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Affiliation changed, so choose a matching Affiliation Group too. --></errorMessage>
+        <name>Affiliation_Group_FL_Controller_Changed</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Alabama providers keep their Affiliation Group in Affiliation_Group_AL__c. Clear Affiliation_Group__c. --></errorMessage>
+        <name>Affiliation_Group_FL_Region_Match</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage><!-- Affiliation Group is required. Choose the group that fits the provider&apos;s Affiliation and Region. --></errorMessage>
         <name>Affiliation_Group_Required</name>
     </validationRules>
     <validationRules>

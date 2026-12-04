@@ -199,6 +199,7 @@
         <relatedList>Visit_Collateral__c.Visit_Report__c</relatedList>
     </relatedLists>
     <relatedLists>
+        <fields>NAME</fields>
         <fields>Objection__c</fields>
         <fields>Facility__c</fields>
         <fields>Notes__c</fields>

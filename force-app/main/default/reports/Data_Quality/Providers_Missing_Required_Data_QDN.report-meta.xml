@@ -22,7 +22,7 @@
         <field>Contact$Affiliation__c</field>
     </columns>
     <columns>
-        <field>Contact$Affiliation_Group__c</field>
+        <field>Contact$Affiliation_Group_Combined__c</field>
     </columns>
     <columns>
         <field>Contact$LastActivityDate</field>
@@ -86,7 +86,7 @@
             <value></value>
         </criteriaItems>
         <criteriaItems>
-            <column>Contact$Affiliation_Group__c</column>
+            <column>Contact$Affiliation_Group_Combined__c</column>
             <columnToColumn>false</columnToColumn>
             <isUnlocked>true</isUnlocked>
             <operator>equals</operator>

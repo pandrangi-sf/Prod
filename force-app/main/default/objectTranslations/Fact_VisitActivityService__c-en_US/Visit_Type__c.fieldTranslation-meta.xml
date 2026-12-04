@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- How the visit was held (In Person, Virtual, Phone Call), taken from the Visit Report. --></help>
+    <label><!-- Visit Type --></label>
+    <name>Visit_Type__c</name>
+</CustomFieldTranslation>

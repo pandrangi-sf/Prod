@@ -10,93 +10,6 @@
     <dashboardFilters>
         <dashboardFilterOptions>
             <operator>equals</operator>
-            <values>East CCAD</values>
-        </dashboardFilterOptions>
-        <dashboardFilterOptions>
-            <operator>equals</operator>
-            <values>East Region OHMH &amp; OHSRH</values>
-        </dashboardFilterOptions>
-        <dashboardFilterOptions>
-            <operator>equals</operator>
-            <values>North CCAD</values>
-        </dashboardFilterOptions>
-        <dashboardFilterOptions>
-            <operator>equals</operator>
-            <values>North Region OHLMH &amp; OHSLH</values>
-        </dashboardFilterOptions>
-        <dashboardFilterOptions>
-            <operator>equals</operator>
-            <values>OHAPH</values>
-        </dashboardFilterOptions>
-        <dashboardFilterOptions>
-            <operator>equals</operator>
-            <values>OHHVIN</values>
-        </dashboardFilterOptions>
-        <dashboardFilterOptions>
-            <operator>equals</operator>
-            <values>OHHVIS</values>
-        </dashboardFilterOptions>
-        <dashboardFilterOptions>
-            <operator>equals</operator>
-            <values>OHICLM</values>
-        </dashboardFilterOptions>
-        <dashboardFilterOptions>
-            <operator>equals</operator>
-            <values>OHICOC</values>
-        </dashboardFilterOptions>
-        <dashboardFilterOptions>
-            <operator>equals</operator>
-            <values>OHICSL</values>
-        </dashboardFilterOptions>
-        <dashboardFilterOptions>
-            <operator>equals</operator>
-            <values>OHICSO</values>
-        </dashboardFilterOptions>
-        <dashboardFilterOptions>
-            <operator>equals</operator>
-            <values>OHICWP</values>
-        </dashboardFilterOptions>
-        <dashboardFilterOptions>
-            <operator>equals</operator>
-            <values>OHJOI</values>
-        </dashboardFilterOptions>
-        <dashboardFilterOptions>
-            <operator>equals</operator>
-            <values>OHWPH</values>
-        </dashboardFilterOptions>
-        <dashboardFilterOptions>
-            <operator>equals</operator>
-            <values>Orlando Region OHORMC</values>
-        </dashboardFilterOptions>
-        <dashboardFilterOptions>
-            <operator>equals</operator>
-            <values>South CCAD</values>
-        </dashboardFilterOptions>
-        <dashboardFilterOptions>
-            <operator>equals</operator>
-            <values>South Region OHDPH &amp; OHSCH</values>
-        </dashboardFilterOptions>
-        <dashboardFilterOptions>
-            <operator>equals</operator>
-            <values>South Region OHHCH &amp; OHHWH</values>
-        </dashboardFilterOptions>
-        <dashboardFilterOptions>
-            <operator>equals</operator>
-            <values>West Region FMCOHWRH</values>
-        </dashboardFilterOptions>
-        <dashboardFilterOptions>
-            <operator>equals</operator>
-            <values>West Region IS</values>
-        </dashboardFilterOptions>
-        <dashboardFilterOptions>
-            <operator>equals</operator>
-            <values>West Region OHBH</values>
-        </dashboardFilterOptions>
-        <name>Territory</name>
-    </dashboardFilters>
-    <dashboardFilters>
-        <dashboardFilterOptions>
-            <operator>equals</operator>
             <values>alara</values>
         </dashboardFilterOptions>
         <dashboardFilterOptions>
@@ -118,10 +31,6 @@
         <dashboardFilterOptions>
             <operator>equals</operator>
             <values>cgayl</values>
-        </dashboardFilterOptions>
-        <dashboardFilterOptions>
-            <operator>equals</operator>
-            <values>cbrow</values>
         </dashboardFilterOptions>
         <dashboardFilterOptions>
             <operator>equals</operator>
@@ -157,6 +66,10 @@
         </dashboardFilterOptions>
         <dashboardFilterOptions>
             <operator>equals</operator>
+            <values>kabou</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
             <values>ksolo</values>
         </dashboardFilterOptions>
         <dashboardFilterOptions>
@@ -181,7 +94,7 @@
         </dashboardFilterOptions>
         <dashboardFilterOptions>
             <operator>equals</operator>
-            <values>skim</values>
+            <values>tshiv</values>
         </dashboardFilterOptions>
         <dashboardFilterOptions>
             <operator>equals</operator>
@@ -204,9 +117,6 @@
                 </chartSummary>
                 <componentType>Metric</componentType>
                 <dashboardFilterColumns>
-                    <column>CUST_NAME</column>
-                </dashboardFilterColumns>
-                <dashboardFilterColumns>
                     <column>CUST_OWNER_ALIAS</column>
                 </dashboardFilterColumns>
                 <decimalPrecision>-1</decimalPrecision>
@@ -219,7 +129,7 @@
                 <indicatorLowColor>#C23934</indicatorLowColor>
                 <indicatorMiddleColor>#FFB75D</indicatorMiddleColor>
                 <metricLabel># Targeted Providers</metricLabel>
-                <report>PRMManagerReports/Targets/Targets_by_Rank_3lg</report>
+                <report>Targets/Targets_by_Rank_3lg</report>
                 <showRange>false</showRange>
             </dashboardComponent>
             <rowIndex>0</rowIndex>
@@ -236,9 +146,6 @@
                     <column>RowCount</column>
                 </chartSummary>
                 <componentType>Column</componentType>
-                <dashboardFilterColumns>
-                    <column>CUST_NAME</column>
-                </dashboardFilterColumns>
                 <dashboardFilterColumns>
                     <column>CUST_OWNER_ALIAS</column>
                 </dashboardFilterColumns>
@@ -257,7 +164,7 @@
                 </groupingSortProperties>
                 <header>Targets by Rank</header>
                 <legendPosition>Bottom</legendPosition>
-                <report>PRMManagerReports/Targets/Targets_by_Rank_3lg</report>
+                <report>Targets/Targets_by_Rank_3lg</report>
                 <showPercentage>false</showPercentage>
                 <showValues>true</showValues>
                 <sortBy>RowLabelAscending</sortBy>
@@ -278,9 +185,6 @@
                 </chartSummary>
                 <componentType>Metric</componentType>
                 <dashboardFilterColumns>
-                    <column>CUST_NAME</column>
-                </dashboardFilterColumns>
-                <dashboardFilterColumns>
                     <column>CUST_OWNER_ALIAS</column>
                 </dashboardFilterColumns>
                 <decimalPrecision>-1</decimalPrecision>
@@ -293,7 +197,7 @@
                 <indicatorLowColor>#00716B</indicatorLowColor>
                 <indicatorMiddleColor>#FFB75D</indicatorMiddleColor>
                 <metricLabel># Zoned Locations</metricLabel>
-                <report>PRMManagerReports/Targets/Zoned_Locations_Report_YZo</report>
+                <report>Targets/Zoned_Locations_Report_YZo</report>
                 <showRange>false</showRange>
             </dashboardComponent>
             <rowIndex>0</rowIndex>
@@ -310,9 +214,6 @@
                     <column>RowCount</column>
                 </chartSummary>
                 <componentType>Funnel</componentType>
-                <dashboardFilterColumns>
-                    <column>CUST_NAME</column>
-                </dashboardFilterColumns>
                 <dashboardFilterColumns>
                     <column>CUST_OWNER_ALIAS</column>
                 </dashboardFilterColumns>
@@ -332,7 +233,7 @@
                 <header>Zoned Locations by Zone</header>
                 <legendPosition>Right</legendPosition>
                 <maxValuesDisplayed>6</maxValuesDisplayed>
-                <report>PRMManagerReports/Targets/Zoned_Locations_by_Zone_ugT</report>
+                <report>Targets/Zoned_Locations_by_Zone_ugT</report>
                 <showPercentage>true</showPercentage>
                 <showValues>true</showValues>
                 <sortBy>RowLabelAscending</sortBy>
@@ -353,9 +254,6 @@
                     <column>RowCount</column>
                 </chartSummary>
                 <componentType>ColumnStacked</componentType>
-                <dashboardFilterColumns>
-                    <column>CUST_NAME</column>
-                </dashboardFilterColumns>
                 <dashboardFilterColumns>
                     <column>CUST_OWNER_ALIAS</column>
                 </dashboardFilterColumns>
@@ -379,7 +277,7 @@
                 </groupingSortProperties>
                 <header>Targets Last Visit Group</header>
                 <legendPosition>Right</legendPosition>
-                <report>PRMManagerReports/Targets/Targets_Last_Visited_Report_Vmg</report>
+                <report>Targets/Targets_Last_Visited_Report_Vmg</report>
                 <showPercentage>false</showPercentage>
                 <showValues>false</showValues>
                 <sortBy>RowLabelAscending</sortBy>
@@ -397,9 +295,6 @@
                 <chartAxisRange>Auto</chartAxisRange>
                 <componentType>Bar</componentType>
                 <dashboardFilterColumns>
-                    <column>CUST_NAME</column>
-                </dashboardFilterColumns>
-                <dashboardFilterColumns>
                     <column>CUST_OWNER_ALIAS</column>
                 </dashboardFilterColumns>
                 <displayUnits>Auto</displayUnits>
@@ -409,7 +304,7 @@
                 <expandOthers>false</expandOthers>
                 <groupingSortProperties/>
                 <header>Zoned Locations Last Visited Report</header>
-                <report>PRMManagerReports/Targets/Zoned_Locations_Last_Visited_Report_hw0</report>
+                <report>Targets/Zoned_Locations_Last_Visited_Report_hw0</report>
                 <showPercentage>false</showPercentage>
                 <showPicturesOnCharts>false</showPicturesOnCharts>
                 <showValues>false</showValues>
@@ -428,9 +323,6 @@
                 <chartAxisRange>Auto</chartAxisRange>
                 <componentType>Bar</componentType>
                 <dashboardFilterColumns>
-                    <column>CUST_NAME</column>
-                </dashboardFilterColumns>
-                <dashboardFilterColumns>
                     <column>CUST_OWNER_ALIAS</column>
                 </dashboardFilterColumns>
                 <displayUnits>Auto</displayUnits>
@@ -440,7 +332,7 @@
                 <expandOthers>false</expandOthers>
                 <groupingSortProperties/>
                 <header>Targets by Practice</header>
-                <report>PRMManagerReports/Targets/Targets_by_Rank_and_Practice_KHF</report>
+                <report>Targets/Targets_by_Rank_and_Practice_KHF</report>
                 <showPercentage>false</showPercentage>
                 <showPicturesOnCharts>false</showPicturesOnCharts>
                 <showValues>false</showValues>
@@ -463,9 +355,6 @@
                 </chartSummary>
                 <componentType>Column</componentType>
                 <dashboardFilterColumns>
-                    <column>CUST_NAME</column>
-                </dashboardFilterColumns>
-                <dashboardFilterColumns>
                     <column>CUST_OWNER_ALIAS</column>
                 </dashboardFilterColumns>
                 <decimalPrecision>-1</decimalPrecision>
@@ -483,7 +372,7 @@
                 </groupingSortProperties>
                 <header>Zoned Locations by Zone</header>
                 <legendPosition>Bottom</legendPosition>
-                <report>PRMManagerReports/Targets/Zoned_Locations_by_Zone_ugT</report>
+                <report>Targets/Zoned_Locations_by_Zone_ugT</report>
                 <showPercentage>false</showPercentage>
                 <showValues>true</showValues>
                 <sortBy>RowLabelAscending</sortBy>
@@ -505,9 +394,6 @@
                 </chartSummary>
                 <componentType>Bar</componentType>
                 <dashboardFilterColumns>
-                    <column>CUST_NAME</column>
-                </dashboardFilterColumns>
-                <dashboardFilterColumns>
                     <column>CUST_OWNER_ALIAS</column>
                 </dashboardFilterColumns>
                 <decimalPrecision>-1</decimalPrecision>
@@ -525,7 +411,7 @@
                 </groupingSortProperties>
                 <header>Zoned Locations by City</header>
                 <legendPosition>Bottom</legendPosition>
-                <report>PRMManagerReports/Targets/Zoned_Locations_Report_YZo</report>
+                <report>Targets/Zoned_Locations_Report_YZo</report>
                 <showPercentage>false</showPercentage>
                 <showPicturesOnCharts>false</showPicturesOnCharts>
                 <showValues>true</showValues>
@@ -547,9 +433,6 @@
                     <column>RowCount</column>
                 </chartSummary>
                 <componentType>ColumnStacked</componentType>
-                <dashboardFilterColumns>
-                    <column>CUST_NAME</column>
-                </dashboardFilterColumns>
                 <dashboardFilterColumns>
                     <column>CUST_OWNER_ALIAS</column>
                 </dashboardFilterColumns>
@@ -573,7 +456,7 @@
                 </groupingSortProperties>
                 <header>Targets by PCP</header>
                 <legendPosition>Right</legendPosition>
-                <report>PRMManagerReports/Targets/Targets_by_PCP_Omj</report>
+                <report>Targets/Targets_by_PCP_Omj</report>
                 <showPercentage>false</showPercentage>
                 <showValues>false</showValues>
                 <sortBy>RowLabelAscending</sortBy>
@@ -594,9 +477,6 @@
                     <column>RowCount</column>
                 </chartSummary>
                 <componentType>ColumnStacked</componentType>
-                <dashboardFilterColumns>
-                    <column>CUST_NAME</column>
-                </dashboardFilterColumns>
                 <dashboardFilterColumns>
                     <column>CUST_OWNER_ALIAS</column>
                 </dashboardFilterColumns>
@@ -620,7 +500,7 @@
                 </groupingSortProperties>
                 <header>Targets by Specialty</header>
                 <legendPosition>Right</legendPosition>
-                <report>PRMManagerReports/Targets/Targets_by_Specialty_zVB</report>
+                <report>Targets/Targets_by_Specialty_zVB</report>
                 <showPercentage>false</showPercentage>
                 <showValues>false</showValues>
                 <sortBy>RowLabelAscending</sortBy>
@@ -641,9 +521,6 @@
                     <column>RowCount</column>
                 </chartSummary>
                 <componentType>BarStacked</componentType>
-                <dashboardFilterColumns>
-                    <column>CUST_NAME</column>
-                </dashboardFilterColumns>
                 <dashboardFilterColumns>
                     <column>CUST_OWNER_ALIAS</column>
                 </dashboardFilterColumns>
@@ -667,7 +544,7 @@
                 </groupingSortProperties>
                 <header>Zoned Locations by City and Zip</header>
                 <legendPosition>Right</legendPosition>
-                <report>PRMManagerReports/Targets/Zoned_Locations_Report_YZo</report>
+                <report>Targets/Zoned_Locations_Report_YZo</report>
                 <showPercentage>false</showPercentage>
                 <showValues>false</showValues>
                 <sortBy>RowLabelAscending</sortBy>
@@ -701,9 +578,6 @@
                 </chartSummary>
                 <componentType>Metric</componentType>
                 <dashboardFilterColumns>
-                    <column>CUST_NAME</column>
-                </dashboardFilterColumns>
-                <dashboardFilterColumns>
                     <column>CUST_OWNER_ALIAS</column>
                 </dashboardFilterColumns>
                 <decimalPrecision>-1</decimalPrecision>
@@ -716,7 +590,7 @@
                 <indicatorLowColor>#C23934</indicatorLowColor>
                 <indicatorMiddleColor>#FFB75D</indicatorMiddleColor>
                 <metricLabel># of unique providers that are targets</metricLabel>
-                <report>PRMManagerReports/Targets/Targets_by_Rank_3lg</report>
+                <report>Targets/Targets_by_Rank_3lg</report>
                 <showRange>false</showRange>
             </dashboardComponent>
             <rowIndex>54</rowIndex>
@@ -733,9 +607,6 @@
                     <column>RowCount</column>
                 </chartSummary>
                 <componentType>ColumnStacked</componentType>
-                <dashboardFilterColumns>
-                    <column>CUST_NAME</column>
-                </dashboardFilterColumns>
                 <dashboardFilterColumns>
                     <column>CUST_OWNER_ALIAS</column>
                 </dashboardFilterColumns>
@@ -759,7 +630,7 @@
                 </groupingSortProperties>
                 <header>Zoned Locations by Zone and Zip</header>
                 <legendPosition>Right</legendPosition>
-                <report>PRMManagerReports/Targets/Zoned_Locations_by_Zone_ugT</report>
+                <report>Targets/Zoned_Locations_by_Zone_ugT</report>
                 <showPercentage>false</showPercentage>
                 <showValues>false</showValues>
                 <sortBy>RowLabelAscending</sortBy>
@@ -775,7 +646,7 @@
     <dashboardType>LoggedInUser</dashboardType>
     <isGridLayout>true</isGridLayout>
     <owner>prm.brendan.murphy@orlandohealth.com</owner>
-    <runningUser>prm.brendan.murphy@orlandohealth.com</runningUser>
+    <runningUser>prm.eyad.abuimaish@orlandohealth.com</runningUser>
     <textColor>#000000</textColor>
     <title>Team Targets</title>
     <titleColor>#000000</titleColor>

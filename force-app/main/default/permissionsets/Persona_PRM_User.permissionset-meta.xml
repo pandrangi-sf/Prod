@@ -4,7 +4,16 @@
         <apexClass>NPIRegistryController</apexClass>
         <enabled>true</enabled>
     </classAccesses>
+    <classAccesses>
+        <apexClass>ProviderObjectionSummaryController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <description>Main permission set for the PRM Team</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Contact.Affiliation_Group__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
         <field>Contact.Number_of_Specialties__c</field>

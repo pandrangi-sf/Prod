@@ -315,8 +315,8 @@
         <fields>Primary__c</fields>
         <fields>DNU__c</fields>
         <fields>MailingAddress__c</fields>
-        <fields>MailingStreet__c</fields>
-        <fields>MailingCity__c</fields>
+        <fields>Address__Street__s</fields>
+        <fields>Address__City__s</fields>
         <fields>Phone__c</fields>
         <fields>Fax__c</fields>
         <fields>LAST_ACTIVITY</fields>

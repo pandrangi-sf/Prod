@@ -30,7 +30,14 @@
             <columnToColumn>false</columnToColumn>
             <isUnlocked>true</isUnlocked>
             <operator>notContain</operator>
-            <value>christina,VIRGINIA,kara,joni,MANSOOR,NATALIE,SHARI</value>
+            <value>SAI,christina,VIRGINIA,kara,joni,MANSOOR,NATALIE,SHARI</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>RECORDTYPE</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Task.VisitReportPhysicianSales,Task.Virtual_Visit_Physician_Sales</value>
         </criteriaItems>
     </filter>
     <format>Matrix</format>

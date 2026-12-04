@@ -10,13 +10,13 @@
         <field>CUST_LAST_ACTIVITY</field>
     </columns>
     <columns>
-        <field>Location__c.MailingStreet__c</field>
+        <field>Location__c.Address__Street__s</field>
     </columns>
     <columns>
-        <field>Location__c.MailingCity__c</field>
+        <field>Location__c.Address__City__s</field>
     </columns>
     <columns>
-        <field>Location__c.MailingPostalCode__c</field>
+        <field>Location__c.Address__PostalCode__s</field>
     </columns>
     <columns>
         <field>CUST_CREATED_DATE</field>

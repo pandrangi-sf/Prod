@@ -1,6 +1,9 @@
 public with sharing class NPIRegistryController {
 
     private static final String API_BASE = 'https://npiregistry.cms.hhs.gov/api/?version=2.1&number=';
+    // Public provider page on the registry website. Users can open it from their own
+    // browser even when the API call from Salesforce fails.
+    private static final String REGISTRY_PAGE_BASE = 'https://npiregistry.cms.hhs.gov/provider-view/';
 
     @AuraEnabled(cacheable=true)
     public static NPIResult getProviderByNPI(Id recordId) {
@@ -23,6 +26,9 @@ public with sharing class NPIRegistryController {
                 return result;
             }
 
+            result.npiNumber = npiNumber;
+            result.registryPageUrl = REGISTRY_PAGE_BASE + npiNumber;
+
             HttpRequest req = new HttpRequest();
             req.setEndpoint(API_BASE + EncodingUtil.urlEncode(npiNumber, 'UTF-8'));
             req.setMethod('GET');
@@ -33,7 +39,8 @@ public with sharing class NPIRegistryController {
 
             if (res.getStatusCode() != 200) {
                 result.success = false;
-                result.errorMessage = 'NPPES API returned status ' + res.getStatusCode() + '.';
+                result.errorMessage = 'The NPI Registry could not be reached (status ' + res.getStatusCode() + '). '
+                    + 'You can still view this provider on the NPI Registry website.';
                 return result;
             }
 
@@ -117,7 +124,8 @@ public with sharing class NPIRegistryController {
 
         } catch (System.CalloutException ce) {
             result.success = false;
-            result.errorMessage = 'Unable to reach the NPPES Registry. Please try again later.';
+            result.errorMessage = 'Unable to reach the NPI Registry. '
+                + 'You can still view this provider on the NPI Registry website.';
         } catch (Exception e) {
             result.success = false;
             result.errorMessage = 'An unexpected error occurred: ' + e.getMessage();
@@ -130,6 +138,7 @@ public with sharing class NPIRegistryController {
         @AuraEnabled public Boolean success;
         @AuraEnabled public String errorMessage;
         @AuraEnabled public String npiNumber;
+        @AuraEnabled public String registryPageUrl;
         @AuraEnabled public String enumerationType;
         @AuraEnabled public String firstName;
         @AuraEnabled public String lastName;

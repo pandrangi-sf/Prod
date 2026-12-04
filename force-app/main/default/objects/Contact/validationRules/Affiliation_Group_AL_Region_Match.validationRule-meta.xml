@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Affiliation_Group_AL_Region_Match</fullName>
+    <active>true</active>
+    <description>Mirror lock: a provider whose Region is not Alabama (Florida or blank) cannot get a value in Affiliation_Group_AL__c on create, AL Group change or Region change (clearing it is allowed). Added 2026-11-19.</description>
+    <errorConditionFormula>AND(
+    NOT(ISPICKVAL(Region__c, &quot;Alabama&quot;)),
+    NOT(ISBLANK(TEXT(Affiliation_Group_AL__c))),
+    OR(ISNEW(), ISCHANGED(Affiliation_Group_AL__c), ISCHANGED(Region__c))
+)</errorConditionFormula>
+    <errorDisplayField>Affiliation_Group_AL__c</errorDisplayField>
+    <errorMessage>Affiliation_Group_AL__c is only for Alabama providers. Clear it, or use Affiliation_Group__c.</errorMessage>
+</ValidationRule>

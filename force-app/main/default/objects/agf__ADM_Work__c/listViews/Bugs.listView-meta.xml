@@ -21,5 +21,10 @@
         <operation>equals</operation>
         <value>agf__ADM_Work__c.agf__Bug</value>
     </filters>
+    <filters>
+        <field>agf__Status__c</field>
+        <operation>equals</operation>
+        <value>New</value>
+    </filters>
     <label>Bugs (All)</label>
 </ListView>

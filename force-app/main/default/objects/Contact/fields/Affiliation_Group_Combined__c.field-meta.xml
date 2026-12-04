@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Affiliation_Group_Combined__c</fullName>
+    <description>Read-only. Affiliation_Group_AL__c when it has a value (Alabama providers), otherwise Affiliation_Group__c (Florida providers). Use this field in reports, list views and dashboards. Added 2026-11-18.</description>
+    <externalId>false</externalId>
+    <formula>IF(NOT(ISBLANK(TEXT(Affiliation_Group_AL__c))), TEXT(Affiliation_Group_AL__c), TEXT(Affiliation_Group__c))</formula>
+    <inlineHelpText>The provider&apos;s Affiliation Group from whichever field applies: the Alabama field for Alabama providers, the original field for Florida providers. Use this one in reports.</inlineHelpText>
+    <label>Affiliation Group (All)</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

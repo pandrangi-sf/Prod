@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- Subject the rep entered for this visit. Brought OH/BH physician rows show the visit&apos;s subject, not the P2P task&apos;s fixed one. --></help>
+    <label><!-- Visit Subject --></label>
+    <name>Visit_Subject__c</name>
+</CustomFieldTranslation>

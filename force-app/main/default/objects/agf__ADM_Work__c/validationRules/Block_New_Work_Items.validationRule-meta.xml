@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Block_New_Work_Items</fullName>
+    <active>true</active>
+    <description>New work requests go through Workfront. Blocks every create path, including package code that skips object permissions. Holders of the Create_Agile_Work_Items custom permission are exempt. Edits are not affected.</description>
+    <errorConditionFormula>ISNEW() &amp;&amp; NOT($Permission.Create_Agile_Work_Items)</errorConditionFormula>
+    <errorMessage>New work items can no longer be created in Salesforce. Please submit new requests through Workfront using Contact Salesforce Team in the utility bar. You can still update existing work items.</errorMessage>
+</ValidationRule>

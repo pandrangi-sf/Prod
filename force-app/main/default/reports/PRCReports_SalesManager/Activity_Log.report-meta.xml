@@ -10,6 +10,9 @@
         <field>RECORDTYPE</field>
     </columns>
     <columns>
+        <field>Activity.Audience__c</field>
+    </columns>
+    <columns>
         <field>SUBJECT</field>
     </columns>
     <columns>
@@ -19,7 +22,19 @@
         <field>LAST_NAME</field>
     </columns>
     <columns>
+        <field>Contact.Credentials__c</field>
+    </columns>
+    <columns>
+        <field>ACCOUNT.NAME</field>
+    </columns>
+    <columns>
         <field>Activity.Services_Promoted__c</field>
+    </columns>
+    <columns>
+        <field>CADDRESS2_CITY</field>
+    </columns>
+    <columns>
+        <field>Contact.Region__c</field>
     </columns>
     <description>Activity Report with Create/Modify/User Log</description>
     <filter>

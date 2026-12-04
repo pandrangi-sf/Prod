@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Virginia_Sherrell_Providers</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>NPI__c</columns>
+    <columns>CONTACT.RECORDTYPE</columns>
+    <columns>Provider_Type__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Credentials__c</columns>
+    <columns>CONTACT.EMAIL</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>PrimaryLocation__c</field>
+        <operation>equals</operation>
+    </filters>
+    <filters>
+        <field>CORE.USERS.FIRST_NAME</field>
+        <operation>equals</operation>
+        <value>Virginia</value>
+    </filters>
+    <filters>
+        <field>CORE.USERS.LAST_NAME</field>
+        <operation>equals</operation>
+        <value>Sherrell</value>
+    </filters>
+    <label>Virginia Sherrell Providers</label>
+    <sharedTo>
+        <group>Sys_Admin</group>
+    </sharedTo>
+</ListView>

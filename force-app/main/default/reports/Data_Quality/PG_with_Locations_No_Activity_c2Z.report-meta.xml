@@ -12,7 +12,7 @@
         <chartType>Donut</chartType>
         <enableHoverLabels>false</enableHoverLabels>
         <expandOthers>true</expandOthers>
-        <groupingColumn>Account.Locations__r$MailingCity__c</groupingColumn>
+        <groupingColumn>Account.Locations__r$Address__City__s</groupingColumn>
         <legendPosition>Right</legendPosition>
         <location>CHART_BOTTOM</location>
         <showAxisLabels>true</showAxisLabels>
@@ -96,7 +96,7 @@
     <format>Summary</format>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
-        <field>Account.Locations__r$MailingCity__c</field>
+        <field>Account.Locations__r$Address__City__s</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <name>P&amp;G with Locations No Activity</name>

@@ -54,3 +54,16 @@
     white-space: normal;
     min-width: 14rem;
 }
+
+/* Error message: white box, light border, red left edge. Dark text on white
+   reads far better than text on a solid red or orange fill. */
+.npi-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background-color: #ffffff;
+    border: 1px solid #c9c9c9;
+    border-left: 4px solid #ba0517;
+    color: #181818;
+}

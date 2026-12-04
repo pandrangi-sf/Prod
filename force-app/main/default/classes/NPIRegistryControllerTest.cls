@@ -136,6 +136,7 @@ private class NPIRegistryControllerTest {
         System.assertEquals(1, result.taxonomies.size(), 'Should have 1 taxonomy');
         System.assertEquals(true, result.taxonomies[0].isPrimary);
         System.assertEquals(1, result.identifiers.size(), 'Should have 1 identifier');
+        System.assertEquals('https://npiregistry.cms.hhs.gov/provider-view/1234567890', result.registryPageUrl);
     }
 
     @isTest
@@ -188,5 +189,7 @@ private class NPIRegistryControllerTest {
 
         System.assertEquals(false, result.success);
         System.assert(result.errorMessage.contains('status 500'), result.errorMessage);
+        System.assertEquals('https://npiregistry.cms.hhs.gov/provider-view/1234567890', result.registryPageUrl,
+            'A failed lookup should still offer the public registry page');
     }
 }

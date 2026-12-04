@@ -11,6 +11,10 @@
         <translation><!-- BayCare --></translation>
     </picklistValues>
     <picklistValues>
+        <masterLabel>Cleveland Clinic</masterLabel>
+        <translation><!-- Cleveland Clinic --></translation>
+    </picklistValues>
+    <picklistValues>
         <masterLabel>HCA Hospitals</masterLabel>
         <translation><!-- HCA Hospitals --></translation>
     </picklistValues>
@@ -31,36 +35,20 @@
         <translation><!-- Lakeland Regional Health --></translation>
     </picklistValues>
     <picklistValues>
-        <masterLabel>Nemours Hospital</masterLabel>
-        <translation><!-- Nemours Hospital --></translation>
+        <masterLabel>Mayo Clinic</masterLabel>
+        <translation><!-- Mayo Clinic --></translation>
     </picklistValues>
     <picklistValues>
-        <masterLabel>OH Contracted</masterLabel>
-        <translation><!-- OH Contracted --></translation>
+        <masterLabel>Nemours Hospital</masterLabel>
+        <translation><!-- Nemours Hospital --></translation>
     </picklistValues>
     <picklistValues>
         <masterLabel>OH Employed</masterLabel>
         <translation><!-- OH Employed --></translation>
     </picklistValues>
     <picklistValues>
-        <masterLabel>OH Owned Facility</masterLabel>
-        <translation><!-- OH Owned Facility --></translation>
-    </picklistValues>
-    <picklistValues>
-        <masterLabel>OH Partnered Facility</masterLabel>
-        <translation><!-- OH Partnered Facility --></translation>
-    </picklistValues>
-    <picklistValues>
-        <masterLabel>OHN Affiliate - PPA</masterLabel>
-        <translation><!-- OHN Affiliate - PPA --></translation>
-    </picklistValues>
-    <picklistValues>
-        <masterLabel>OHN Affiliate - PPA (PP)</masterLabel>
-        <translation><!-- OHN Affiliate - PPA (PP) --></translation>
-    </picklistValues>
-    <picklistValues>
-        <masterLabel>OHN Affiliate - SPA</masterLabel>
-        <translation><!-- OHN Affiliate - SPA --></translation>
+        <masterLabel>OH Network</masterLabel>
+        <translation><!-- OH Network --></translation>
     </picklistValues>
     <picklistValues>
         <masterLabel>Steward Health Care</masterLabel>
@@ -71,8 +59,8 @@
         <translation><!-- Tampa General --></translation>
     </picklistValues>
     <picklistValues>
-        <masterLabel>The Villages Regional</masterLabel>
-        <translation><!-- The Villages Regional --></translation>
+        <masterLabel>UF Health</masterLabel>
+        <translation><!-- UF Health --></translation>
     </picklistValues>
     <picklistValues>
         <masterLabel>VA Hospital</masterLabel>

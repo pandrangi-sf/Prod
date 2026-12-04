@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Set_BH_Employed</name>
+        <label>Set BH Employed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Affiliation_Group_AL__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>BH Employed</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Independent_AL</name>
+        <label>Set Independent (AL)</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Affiliation_Group_AL__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Independent</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_OH_Employed</name>
+        <label>Set OH Employed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Affiliation_Group__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>OH Employed</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_OH_Network</name>
+        <label>Set OH Network</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Affiliation_Group__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>OH Network</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <description>Region + Affiliation Status combinations that allow exactly one group under the Nov 2026 matrix. Florida groups live in Affiliation_Group__c, Alabama groups in Affiliation_Group_AL__c. Florida Unaffiliated and Alabama Affiliated have several options, so the user picks.</description>
+        <name>Single_Option_Combination</name>
+        <label>Single Option Combination?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Several Options</defaultConnectorLabel>
+        <rules>
+            <name>Florida_Owned</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Region__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Florida</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Affiliation__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Owned</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Affiliation_Group__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_OH_Employed</targetReference>
+            </connector>
+            <label>Florida Owned</label>
+        </rules>
+        <rules>
+            <name>Florida_Affiliated</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Region__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Florida</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Affiliation__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Affiliated</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Affiliation_Group__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_OH_Network</targetReference>
+            </connector>
+            <label>Florida Affiliated</label>
+        </rules>
+        <rules>
+            <name>Alabama_Owned</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Region__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Alabama</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Affiliation__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Owned</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Affiliation_Group_AL__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_BH_Employed</targetReference>
+            </connector>
+            <label>Alabama Owned</label>
+        </rules>
+        <rules>
+            <name>Alabama_Unaffiliated</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Region__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Alabama</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Affiliation__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Unaffiliated</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Affiliation_Group_AL__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Independent_AL</targetReference>
+            </connector>
+            <label>Alabama Unaffiliated</label>
+        </rules>
+    </decisions>
+    <description>Fills a blank Affiliation Group when the provider&apos;s Region and Affiliation Status allow only one value: Florida Owned = OH Employed, Florida Affiliated = OH Network (Affiliation_Group__c); Alabama Owned = BH Employed, Alabama Unaffiliated = Independent (Affiliation_Group_AL__c). Runs on create or when Region or Status changes. Never overwrites a group that is already set. Runs before validation rules.</description>
+    <environments>Default</environments>
+    <interviewLabel>Provider BeforeSave Set Single Option Affiliation Group {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Provider BeforeSave Set Single Option Affiliation Group</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Single_Option_Combination</targetReference>
+        </connector>
+        <filterFormula>OR(ISNEW(), ISCHANGED({!$Record.Affiliation__c}), ISCHANGED({!$Record.Region__c}))</filterFormula>
+        <object>Contact</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

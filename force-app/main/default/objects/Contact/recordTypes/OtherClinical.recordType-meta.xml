@@ -2,6 +2,7 @@
 <RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>OtherClinical</fullName>
     <active>false</active>
+    <compactLayoutAssignment>OH_Provider_Compact_Layout</compactLayoutAssignment>
     <description>Record type to be used for non-Physician and non-Clinical Extender Providers (ex: RNs, LPNs, Oral Surgeons, Dentists, Chiropractors, LCSWs, Nutrition Professionals, Occupational Therapists, Optometrists, Psychologists, etc.)</description>
     <label>Other Clinical</label>
     <picklistValues>
@@ -176,6 +177,29 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Affiliation_Group_AL__c</picklist>
+        <values>
+            <fullName>BH Credentialed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BH Employed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BH Network</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BH Partnered Practice</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Independent</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Affiliation_Group__c</picklist>
         <values>
             <fullName>Advent Health</fullName>
@@ -198,39 +222,11 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>OH Contracted</fullName>
-            <default>false</default>
-        </values>
-        <values>
             <fullName>OH Employed</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>OH Owned Facility</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>OH Partnered Facility</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>OHN Affiliate - PPA</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>OHN Affiliate - PPA %28PP%29</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>OHN Affiliate - SPA</fullName>
-            <default>false</default>
-        </values>
-        <values>
             <fullName>Steward Health Care</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>The Villages Regional</fullName>
             <default>false</default>
         </values>
         <values>

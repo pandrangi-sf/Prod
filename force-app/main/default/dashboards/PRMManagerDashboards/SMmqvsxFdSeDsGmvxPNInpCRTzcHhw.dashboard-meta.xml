@@ -114,7 +114,7 @@
                 <indicatorHighColor>#00716B</indicatorHighColor>
                 <indicatorLowColor>#C23934</indicatorLowColor>
                 <indicatorMiddleColor>#FFB75D</indicatorMiddleColor>
-                <report>PRMManagerReports/DashboardP30DReports/P30D_Activity_Report_All_Team_vXy</report>
+                <report>DashboardP30DReports/P30D_Activity_Report_All_Team_vXy</report>
                 <showRange>false</showRange>
             </dashboardComponent>
             <rowIndex>0</rowIndex>
@@ -159,7 +159,7 @@
                 </groupingSortProperties>
                 <header>Visits by Provider</header>
                 <legendPosition>Right</legendPosition>
-                <report>PRMManagerReports/DashboardP30DReports/P30D_Activity_Report_All_Team_vXy</report>
+                <report>DashboardP30DReports/P30D_Activity_Report_All_Team_vXy</report>
                 <showPercentage>false</showPercentage>
                 <showValues>false</showValues>
                 <sortBy>RowLabelAscending</sortBy>
@@ -201,7 +201,7 @@
                 </groupingSortProperties>
                 <header>Visits by Category</header>
                 <legendPosition>Bottom</legendPosition>
-                <report>PRMManagerReports/DashboardP30DReports/P30D_Activity_Report_All_Team_vXy</report>
+                <report>DashboardP30DReports/P30D_Activity_Report_All_Team_vXy</report>
                 <showPercentage>false</showPercentage>
                 <showValues>true</showValues>
                 <sortBy>RowLabelAscending</sortBy>

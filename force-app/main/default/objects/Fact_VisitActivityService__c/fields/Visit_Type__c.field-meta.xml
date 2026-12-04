@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Visit_Type__c</fullName>
+    <description>Visit Type (In Person, Virtual, Phone Call) from the linked Visit Report, read live. Every row of a visit, including brought-physician rows, shows the same value. Used by the PRM Visit Counts by Visit Type report.</description>
+    <externalId>false</externalId>
+    <formula>TEXT(Visit_Report__r.Visit_Type__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>How the visit was held (In Person, Virtual, Phone Call), taken from the Visit Report.</inlineHelpText>
+    <label>Visit Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

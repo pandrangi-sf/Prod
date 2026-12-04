@@ -15,10 +15,6 @@
             <section>Custom Links</section>
         </sections>
     </layouts>
-    <quickActions>
-        <label><!-- New Target Zone --></label>
-        <name>NewTargetZone</name>
-    </quickActions>
     <startsWith>Consonant</startsWith>
     <validationRules>
         <errorMessage><!-- I&apos;m sorry but you can&apos;t deactivate a primary location.  First set a different location as primary then you can deactivate this location. --></errorMessage>

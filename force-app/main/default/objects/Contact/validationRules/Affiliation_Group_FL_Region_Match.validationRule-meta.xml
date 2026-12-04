@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Affiliation_Group_FL_Region_Match</fullName>
+    <active>true</active>
+    <description>Lock on the original Group: an Alabama provider cannot get a value in Affiliation_Group__c on create, Group change or Region change (clearing it is allowed). Alabama uses Affiliation_Group_AL__c. Added 2026-11-19.</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Region__c, &quot;Alabama&quot;),
+    NOT(ISBLANK(TEXT(Affiliation_Group__c))),
+    OR(ISNEW(), ISCHANGED(Affiliation_Group__c), ISCHANGED(Region__c))
+)</errorConditionFormula>
+    <errorDisplayField>Affiliation_Group__c</errorDisplayField>
+    <errorMessage>Alabama providers keep their Affiliation Group in Affiliation_Group_AL__c. Clear Affiliation_Group__c.</errorMessage>
+</ValidationRule>

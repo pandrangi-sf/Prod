@@ -113,6 +113,10 @@
         <type>CustomApplication</type>
     </appMenuItems>
     <appMenuItems>
+        <name>standard__LightningInstrumentation</name>
+        <type>CustomApplication</type>
+    </appMenuItems>
+    <appMenuItems>
         <name>standard__SalesforceCMS</name>
         <type>CustomApplication</type>
     </appMenuItems>
@@ -265,6 +269,10 @@
         <type>ConnectedApp</type>
     </appMenuItems>
     <appMenuItems>
+        <name>standard__DigitalWallet</name>
+        <type>CustomApplication</type>
+    </appMenuItems>
+    <appMenuItems>
         <name>ValidityECA__MyValidity</name>
         <type>ExternalClientApplication</type>
     </appMenuItems>
@@ -274,6 +282,14 @@
     </appMenuItems>
     <appMenuItems>
         <name>Custom_Reporting</name>
+        <type>CustomApplication</type>
+    </appMenuItems>
+    <appMenuItems>
+        <name>standard__ScaleTestApp</name>
+        <type>CustomApplication</type>
+    </appMenuItems>
+    <appMenuItems>
+        <name>standard__AlmDevops</name>
         <type>CustomApplication</type>
     </appMenuItems>
 </AppMenu>

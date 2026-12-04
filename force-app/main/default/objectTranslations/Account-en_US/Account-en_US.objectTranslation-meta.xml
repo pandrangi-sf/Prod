@@ -111,10 +111,6 @@
             <section>Retired eVariant Fields</section>
         </sections>
     </layouts>
-    <quickActions>
-        <label><!-- Log a Visit --></label>
-        <name>Log_a_Visit</name>
-    </quickActions>
     <startsWith>Consonant</startsWith>
     <webLinks>
         <label><!-- AltavistaNews --></label>

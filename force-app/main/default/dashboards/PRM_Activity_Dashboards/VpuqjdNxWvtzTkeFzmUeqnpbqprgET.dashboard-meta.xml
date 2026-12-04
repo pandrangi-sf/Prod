@@ -26,7 +26,7 @@
                 <indicatorHighColor>#00716B</indicatorHighColor>
                 <indicatorLowColor>#C23934</indicatorLowColor>
                 <indicatorMiddleColor>#FFB75D</indicatorMiddleColor>
-                <report>PRMTeamReports/PRMTargetReports/My_Targets_by_Rank_y2r</report>
+                <report>PRMTargetReports/My_Targets_by_Rank_y2r</report>
                 <showRange>false</showRange>
             </dashboardComponent>
             <rowIndex>0</rowIndex>
@@ -58,7 +58,7 @@
                 </groupingSortProperties>
                 <header>Targets by Rank</header>
                 <legendPosition>Bottom</legendPosition>
-                <report>PRMTeamReports/PRMTargetReports/My_Targets_by_Rank_y2r</report>
+                <report>PRMTargetReports/My_Targets_by_Rank_y2r</report>
                 <showPercentage>false</showPercentage>
                 <showValues>true</showValues>
                 <sortBy>RowLabelAscending</sortBy>

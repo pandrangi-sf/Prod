@@ -19,7 +19,7 @@
                 <groupingSortProperties/>
                 <header>Weekly Activity Report - Current and Previous Month</header>
                 <legendPosition>Bottom</legendPosition>
-                <report>PRM_Activity_Reports/ActivityReportArchive/Weekly_Activity_Report_Kim</report>
+                <report>ActivityReportArchive/Weekly_Activity_Report_Kim</report>
                 <showPercentage>false</showPercentage>
                 <showValues>true</showValues>
                 <sortBy>RowLabelAscending</sortBy>
@@ -86,7 +86,7 @@
                 </groupingSortProperties>
                 <header>Monthly Activity Report - Current and Previous Quarter</header>
                 <legendPosition>Bottom</legendPosition>
-                <report>PRM_Activity_Reports/ActivityReportArchive/PRC_Monthly_Activity_Report_Template</report>
+                <report>ActivityReportArchive/PRC_Monthly_Activity_Report_Template</report>
                 <showPercentage>false</showPercentage>
                 <showValues>true</showValues>
                 <sortBy>RowLabelAscending</sortBy>

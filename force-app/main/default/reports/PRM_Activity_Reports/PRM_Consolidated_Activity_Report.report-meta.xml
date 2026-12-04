@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <buckets>
+        <bucketType>text</bucketType>
+        <developerName>BucketField_22191486</developerName>
+        <masterLabel>Who On Visit</masterLabel>
+        <nullTreatment>n</nullTreatment>
+        <otherBucketLabel>Provider Visited</otherBucketLabel>
+        <sourceColumnName>Fact_VisitActivityService__c.Record_Type__c</sourceColumnName>
+        <useOther>true</useOther>
+        <values>
+            <sourceValues>
+                <sourceValue>Physician to Physician</sourceValue>
+            </sourceValues>
+            <value>OH/BH Physician Brought</value>
+        </values>
+    </buckets>
+    <columns>
+        <aggregateTypes>Unique</aggregateTypes>
+        <field>Fact_VisitActivityService__c.Visit_Report_Number__c</field>
+    </columns>
+    <columns>
+        <field>Fact_VisitActivityService__c.Date_Of_Meeting__c</field>
+    </columns>
+    <columns>
+        <field>Fact_VisitActivityService__c.Visit_Subject__c</field>
+    </columns>
+    <columns>
+        <field>Fact_VisitActivityService__c.Record_Type__c</field>
+    </columns>
+    <columns>
+        <field>Fact_VisitActivityService__c.Audience__c</field>
+    </columns>
+    <columns>
+        <field>Fact_VisitActivityService__c.Service__c</field>
+    </columns>
+    <columns>
+        <field>Fact_VisitActivityService__c.Practice_Group_Name__c</field>
+    </columns>
+    <columns>
+        <field>Fact_VisitActivityService__c.Assigned_To__c</field>
+    </columns>
+    <columns>
+        <field>Fact_VisitActivityService__c.Region__c</field>
+    </columns>
+    <columns>
+        <field>Fact_VisitActivityService__c.Provider_NPI__c</field>
+    </columns>
+    <columns>
+        <field>FK_CNTC_ADDR2_CITY</field>
+    </columns>
+    <columns>
+        <field>FK_CNTC_ADDR2_ZIP</field>
+    </columns>
+    <columns>
+        <field>CDF1</field>
+    </columns>
+    <columns>
+        <field>CDF2</field>
+    </columns>
+    <customDetailFormulas>
+        <calculatedFormula>FK_ACC_ADDR2_CITY</calculatedFormula>
+        <dataType>Text</dataType>
+        <description>Mailing city of the Practice and Group account linked to the provider (Account shipping address, labelled Mailing). Brought physicians show their OH or BH institute. Blank when the practice has no primary location.</description>
+        <developerName>CDF1</developerName>
+        <label>Practice Mailing City</label>
+        <scale>0</scale>
+    </customDetailFormulas>
+    <customDetailFormulas>
+        <calculatedFormula>LEFT(FK_ACC_ADDR2_ZIP, 5)</calculatedFormula>
+        <dataType>Text</dataType>
+        <description>First 5 digits of the Mailing ZIP of the Practice and Group account linked to the provider (Account shipping postal code, labelled Mailing). Blank when the practice has no primary location.</description>
+        <developerName>CDF2</developerName>
+        <label>Practice Mailing ZIP</label>
+        <scale>0</scale>
+    </customDetailFormulas>
+    <description>FL and AL visits since 10/1/2025 (Vital Reports fact, 30-min refresh), Network excluded. Per Visit Report: Provider Visited, then OH/BH Physician Brought. Rows repeat per service; Unique Visit Report Number = visits.</description>
+    <filter>
+        <criteriaItems>
+            <column>Fact_VisitActivityService__c.Record_Type__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>false</isUnlocked>
+            <operator>notContain</operator>
+            <value>Network</value>
+        </criteriaItems>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Fact_VisitActivityService__c.Visit_Report__c</field>
+        <sortOrder>Desc</sortOrder>
+    </groupingsDown>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>BucketField_22191486</field>
+        <sortOrder>Desc</sortOrder>
+    </groupingsDown>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Fact_VisitActivityService__c.Provider_Full_Name__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>PRM Consolidated Activity Report</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CustomEntity$Fact_VisitActivityService__c@Fact_VisitActivityService__c.Provider__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Fact_VisitActivityService__c.Date_Of_Meeting__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+        <startDate>2025-10-01</startDate>
+    </timeFrameFilter>
+</Report>

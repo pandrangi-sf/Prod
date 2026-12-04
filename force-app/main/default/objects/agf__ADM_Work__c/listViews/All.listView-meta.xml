@@ -15,10 +15,5 @@
     <columns>CREATED_DATE</columns>
     <columns>CREATEDBY_USER</columns>
     <filterScope>Everything</filterScope>
-    <filters>
-        <field>agf__Status__c</field>
-        <operation>equals</operation>
-        <value>New,Acknowledged</value>
-    </filters>
     <label>All</label>
 </ListView>

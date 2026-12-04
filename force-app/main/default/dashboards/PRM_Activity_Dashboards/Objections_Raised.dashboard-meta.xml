@@ -19,7 +19,7 @@
             <groupingSortProperties/>
             <header>PRM Objections Raised  - Last 90 Days</header>
             <legendPosition>Bottom</legendPosition>
-            <report>PRC_Templates/Templates_PRM_Obj_Last_90</report>
+            <report>zToBeDeleted/Templates_PRM_Obj_Last_90</report>
             <showPercentage>true</showPercentage>
             <showValues>true</showValues>
             <sortBy>RowLabelAscending</sortBy>
@@ -46,7 +46,7 @@
             <groupingSortProperties/>
             <header>ISS Objections Raised  - Last 90 Days</header>
             <legendPosition>Bottom</legendPosition>
-            <report>PRC_Templates/Templates_ISS_Objs_Last_90</report>
+            <report>zToBeDeleted/Templates_ISS_Objs_Last_90</report>
             <showPercentage>true</showPercentage>
             <showValues>true</showValues>
             <sortBy>RowLabelAscending</sortBy>
@@ -74,7 +74,7 @@
             <groupingSortProperties/>
             <header>PRM Objections Raised  - This Month</header>
             <legendPosition>Bottom</legendPosition>
-            <report>PRC_Templates/Templates_PRM_OBJ_This_Month</report>
+            <report>zToBeDeleted/Templates_PRM_OBJ_This_Month</report>
             <showPercentage>true</showPercentage>
             <showValues>true</showValues>
             <sortBy>RowLabelAscending</sortBy>
@@ -93,7 +93,7 @@
             <groupingSortProperties/>
             <header>ISS Objections Raised  - This Month</header>
             <legendPosition>Bottom</legendPosition>
-            <report>PRC_Templates/Templates_ISS_Objs_Last_Month</report>
+            <report>zToBeDeleted/Templates_ISS_Objs_Last_Month</report>
             <showPercentage>true</showPercentage>
             <showValues>false</showValues>
             <sortBy>RowLabelAscending</sortBy>

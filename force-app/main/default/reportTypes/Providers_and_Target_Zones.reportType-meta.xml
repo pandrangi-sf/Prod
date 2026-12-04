@@ -28,6 +28,17 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Affiliation Group (AL)</displayNameOverride>
+            <field>Affiliation_Group_AL__c</field>
+            <table>Contact</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Affiliation_Group_Combined__c</field>
+            <table>Contact</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
             <field>AssistantName</field>
             <table>Contact</table>
         </columns>

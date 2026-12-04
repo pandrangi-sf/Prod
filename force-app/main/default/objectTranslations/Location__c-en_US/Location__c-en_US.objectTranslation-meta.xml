@@ -11,10 +11,6 @@
     <layouts>
         <layout>Location Layout</layout>
         <sections>
-            <label><!-- Address --></label>
-            <section>Address</section>
-        </sections>
-        <sections>
             <label><!-- Custom Links --></label>
             <section>Custom Links</section>
         </sections>
@@ -27,22 +23,6 @@
             <section>New Section</section>
         </sections>
     </layouts>
-    <quickActions>
-        <label><!-- Add Provider --></label>
-        <name>Add_Provider</name>
-    </quickActions>
-    <quickActions>
-        <label><!-- Merge Preparation --></label>
-        <name>Merge_Preparation</name>
-    </quickActions>
-    <quickActions>
-        <label><!-- Unzone Location --></label>
-        <name>Unzone_Location</name>
-    </quickActions>
-    <quickActions>
-        <label><!-- Zone Location --></label>
-        <name>Zone_Location</name>
-    </quickActions>
     <startsWith>Consonant</startsWith>
     <validationRules>
         <errorMessage><!-- If you mark a location as a duplicate, you must pick the location this should be merged into. --></errorMessage>

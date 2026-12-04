@@ -184,6 +184,7 @@
         </platformActionListItems>
     </platformActionList>
     <relatedLists>
+        <fields>NAME</fields>
         <fields>Objection__c</fields>
         <fields>Facility__c</fields>
         <fields>Notes__c</fields>

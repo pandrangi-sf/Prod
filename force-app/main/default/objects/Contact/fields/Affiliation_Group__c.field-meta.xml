@@ -7,6 +7,7 @@
     <trackHistory>true</trackHistory>
     <type>Picklist</type>
     <valueSet>
+        <controllingField>Affiliation__c</controllingField>
         <restricted>true</restricted>
         <valueSetDefinition>
             <sorted>false</sorted>
@@ -19,6 +20,11 @@
                 <fullName>BayCare</fullName>
                 <default>false</default>
                 <label>BayCare</label>
+            </value>
+            <value>
+                <fullName>Cleveland Clinic</fullName>
+                <default>false</default>
+                <label>Cleveland Clinic</label>
             </value>
             <value>
                 <fullName>HCA Hospitals</fullName>
@@ -46,44 +52,19 @@
                 <label>LH Employed</label>
             </value>
             <value>
+                <fullName>Mayo Clinic</fullName>
+                <default>false</default>
+                <label>Mayo Clinic</label>
+            </value>
+            <value>
                 <fullName>Nemours Hospital</fullName>
                 <default>false</default>
                 <label>Nemours Hospital</label>
             </value>
             <value>
-                <fullName>OH Contracted</fullName>
-                <default>false</default>
-                <label>OH Contracted</label>
-            </value>
-            <value>
                 <fullName>OH Employed</fullName>
                 <default>false</default>
                 <label>OH Employed</label>
-            </value>
-            <value>
-                <fullName>OHN Affiliate - PPA</fullName>
-                <default>false</default>
-                <label>OHN Affiliate - PPA</label>
-            </value>
-            <value>
-                <fullName>OHN Affiliate - PPA (PP)</fullName>
-                <default>false</default>
-                <label>OHN Affiliate - PPA (PP)</label>
-            </value>
-            <value>
-                <fullName>OHN Affiliate - SPA</fullName>
-                <default>false</default>
-                <label>OHN Affiliate - SPA</label>
-            </value>
-            <value>
-                <fullName>OH Owned Facility</fullName>
-                <default>false</default>
-                <label>OH Owned Facility</label>
-            </value>
-            <value>
-                <fullName>OH Partnered Facility</fullName>
-                <default>false</default>
-                <label>OH Partnered Facility</label>
             </value>
             <value>
                 <fullName>Steward Health Care</fullName>
@@ -96,15 +77,126 @@
                 <label>Tampa General</label>
             </value>
             <value>
-                <fullName>The Villages Regional</fullName>
+                <fullName>UF Health</fullName>
                 <default>false</default>
-                <label>The Villages Regional</label>
+                <label>UF Health</label>
             </value>
             <value>
                 <fullName>VA Hospital</fullName>
                 <default>false</default>
                 <label>VA Hospital</label>
             </value>
+            <value>
+                <fullName>OH Network</fullName>
+                <default>false</default>
+                <label>OH Network</label>
+            </value>
+            <value>
+                <fullName>OH Contracted</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>OH Contracted</label>
+            </value>
+            <value>
+                <fullName>OH Owned Facility</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>OH Owned Facility</label>
+            </value>
+            <value>
+                <fullName>OH Partnered Facility</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>OH Partnered Facility</label>
+            </value>
+            <value>
+                <fullName>OHN Affiliate - PPA</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>OHN Affiliate - PPA</label>
+            </value>
+            <value>
+                <fullName>OHN Affiliate - PPA (PP)</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>OHN Affiliate - PPA (PP)</label>
+            </value>
+            <value>
+                <fullName>OHN Affiliate - SPA</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>OHN Affiliate - SPA</label>
+            </value>
+            <value>
+                <fullName>The Villages Regional</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>The Villages Regional</label>
+            </value>
         </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Owned</controllingFieldValue>
+            <valueName>OH Employed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Affiliated</controllingFieldValue>
+            <valueName>OH Network</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unaffiliated</controllingFieldValue>
+            <valueName>Advent Health</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unaffiliated</controllingFieldValue>
+            <valueName>BayCare</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unaffiliated</controllingFieldValue>
+            <valueName>Cleveland Clinic</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unaffiliated</controllingFieldValue>
+            <valueName>HCA Hospitals</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unaffiliated</controllingFieldValue>
+            <valueName>Health First</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unaffiliated</controllingFieldValue>
+            <valueName>Independent</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unaffiliated</controllingFieldValue>
+            <valueName>Lakeland Regional Health</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unaffiliated</controllingFieldValue>
+            <valueName>LH Employed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unaffiliated</controllingFieldValue>
+            <valueName>Mayo Clinic</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unaffiliated</controllingFieldValue>
+            <valueName>Nemours Hospital</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unaffiliated</controllingFieldValue>
+            <valueName>Steward Health Care</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unaffiliated</controllingFieldValue>
+            <valueName>Tampa General</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unaffiliated</controllingFieldValue>
+            <valueName>UF Health</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Unaffiliated</controllingFieldValue>
+            <valueName>VA Hospital</valueName>
+        </valueSettings>
     </valueSet>
 </CustomField>

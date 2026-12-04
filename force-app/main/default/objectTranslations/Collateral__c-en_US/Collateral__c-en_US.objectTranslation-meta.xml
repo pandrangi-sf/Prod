@@ -15,10 +15,6 @@
             <section>Custom Links</section>
         </sections>
     </layouts>
-    <quickActions>
-        <label><!-- New Collateral Flow --></label>
-        <name>New_Collateral_Flow</name>
-    </quickActions>
     <startsWith>Consonant</startsWith>
     <validationRules>
         <errorMessage><!-- Please enter a valid month number (1-12). --></errorMessage>

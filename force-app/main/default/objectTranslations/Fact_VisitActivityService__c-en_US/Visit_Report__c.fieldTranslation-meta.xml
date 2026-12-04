@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <help><!-- The Visit Report this row belongs to. Same record as Visit Report Number; set by the Vital Reports ETL so reports can link to it. --></help>
+    <label><!-- Visit Report --></label>
+    <name>Visit_Report__c</name>
+    <relationshipLabel><!-- Fact Visit Activity Services --></relationshipLabel>
+</CustomFieldTranslation>

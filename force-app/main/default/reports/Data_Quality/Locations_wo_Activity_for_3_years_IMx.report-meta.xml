@@ -31,16 +31,16 @@
         <field>Location__c.Practice__c</field>
     </columns>
     <columns>
-        <field>Location__c.MailingStreet__c</field>
+        <field>Location__c.Address__Street__s</field>
     </columns>
     <columns>
-        <field>Location__c.MailingCity__c</field>
+        <field>Location__c.Address__City__s</field>
     </columns>
     <columns>
-        <field>Location__c.MailingState__c</field>
+        <field>Location__c.Address__StateCode__s</field>
     </columns>
     <columns>
-        <field>Location__c.MailingPostalCode__c</field>
+        <field>Location__c.Address__PostalCode__s</field>
     </columns>
     <columns>
         <field>CDF1</field>

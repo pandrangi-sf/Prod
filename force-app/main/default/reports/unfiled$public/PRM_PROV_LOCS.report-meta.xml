@@ -37,13 +37,13 @@
         <field>Contact$IsInNetwork__c</field>
     </columns>
     <columns>
-        <field>Contact.Provider_Locations__r$Location__c.MailingStreet__c</field>
+        <field>Contact.Provider_Locations__r$Location__c.Address__Street__s</field>
     </columns>
     <columns>
-        <field>Contact.Provider_Locations__r$Location__c.MailingCity__c</field>
+        <field>Contact.Provider_Locations__r$Location__c.Address__City__s</field>
     </columns>
     <columns>
-        <field>Contact.Provider_Locations__r$Location__c.MailingPostalCode__c</field>
+        <field>Contact.Provider_Locations__r$Location__c.Address__PostalCode__s</field>
     </columns>
     <columns>
         <field>Contact$MailingStreet</field>

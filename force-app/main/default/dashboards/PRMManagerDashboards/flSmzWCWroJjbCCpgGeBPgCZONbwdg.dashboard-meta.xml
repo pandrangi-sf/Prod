@@ -26,7 +26,7 @@
                 <indicatorHighColor>#00716B</indicatorHighColor>
                 <indicatorLowColor>#C23934</indicatorLowColor>
                 <indicatorMiddleColor>#FFB75D</indicatorMiddleColor>
-                <report>PRMManagerReports/DashboardTeamRecordActivity/Providers_Created_ejn</report>
+                <report>DashboardTeamRecordActivity/Providers_Created_ejn</report>
                 <showRange>false</showRange>
             </dashboardComponent>
             <rowIndex>0</rowIndex>
@@ -63,7 +63,7 @@
                 </groupingSortProperties>
                 <header>Providers Created by Week</header>
                 <legendPosition>Right</legendPosition>
-                <report>PRMManagerReports/DashboardTeamRecordActivity/Providers_Created_ejn</report>
+                <report>DashboardTeamRecordActivity/Providers_Created_ejn</report>
                 <showPercentage>false</showPercentage>
                 <showValues>false</showValues>
                 <sortBy>RowLabelAscending</sortBy>
@@ -91,7 +91,7 @@
                 <indicatorHighColor>#00716B</indicatorHighColor>
                 <indicatorLowColor>#C23934</indicatorLowColor>
                 <indicatorMiddleColor>#FFB75D</indicatorMiddleColor>
-                <report>PRMManagerReports/DashboardTeamRecordActivity/Practice_Groups_Created_khW</report>
+                <report>DashboardTeamRecordActivity/Practice_Groups_Created_khW</report>
                 <showRange>false</showRange>
             </dashboardComponent>
             <rowIndex>8</rowIndex>
@@ -128,7 +128,7 @@
                 </groupingSortProperties>
                 <header>Practice &amp; Groups Created by Week</header>
                 <legendPosition>Right</legendPosition>
-                <report>PRMManagerReports/DashboardTeamRecordActivity/Practice_Groups_Created_khW</report>
+                <report>DashboardTeamRecordActivity/Practice_Groups_Created_khW</report>
                 <showPercentage>false</showPercentage>
                 <showValues>false</showValues>
                 <sortBy>RowLabelAscending</sortBy>
@@ -156,7 +156,7 @@
                 <indicatorHighColor>#00716B</indicatorHighColor>
                 <indicatorLowColor>#C23934</indicatorLowColor>
                 <indicatorMiddleColor>#FFB75D</indicatorMiddleColor>
-                <report>PRMManagerReports/DashboardTeamRecordActivity/Locations_Created_HUY</report>
+                <report>DashboardTeamRecordActivity/Locations_Created_HUY</report>
                 <showRange>false</showRange>
             </dashboardComponent>
             <rowIndex>16</rowIndex>
@@ -193,7 +193,7 @@
                 </groupingSortProperties>
                 <header>Locations Created by Week</header>
                 <legendPosition>Right</legendPosition>
-                <report>PRMManagerReports/DashboardTeamRecordActivity/Locations_Created_HUY</report>
+                <report>DashboardTeamRecordActivity/Locations_Created_HUY</report>
                 <showPercentage>false</showPercentage>
                 <showValues>false</showValues>
                 <sortBy>RowLabelAscending</sortBy>
@@ -222,7 +222,7 @@
                 <indicatorHighColor>#00716B</indicatorHighColor>
                 <indicatorLowColor>#C23934</indicatorLowColor>
                 <indicatorMiddleColor>#FFB75D</indicatorMiddleColor>
-                <report>PRMManagerReports/DashboardTeamRecordActivity/Provider_Location_Created_ofF</report>
+                <report>DashboardTeamRecordActivity/Provider_Location_Created_ofF</report>
                 <showRange>false</showRange>
             </dashboardComponent>
             <rowIndex>24</rowIndex>
@@ -259,7 +259,7 @@
                 </groupingSortProperties>
                 <header>Provider Location Created by Week</header>
                 <legendPosition>Right</legendPosition>
-                <report>PRMManagerReports/DashboardTeamRecordActivity/Provider_Location_Created_ofF</report>
+                <report>DashboardTeamRecordActivity/Provider_Location_Created_ofF</report>
                 <showPercentage>false</showPercentage>
                 <showValues>false</showValues>
                 <sortBy>RowLabelAscending</sortBy>

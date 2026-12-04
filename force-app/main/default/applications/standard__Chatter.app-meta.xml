@@ -11,12 +11,4 @@
     <tabs>standard-OtherUserProfile</tabs>
     <tabs>standard-CollaborationGroup</tabs>
     <tabs>standard-File</tabs>
-    <tabs>Territory_Filters__c</tabs>
-    <tabs>Target__c</tabs>
-    <tabs>Target_Metrics__c</tabs>
-    <tabs>ZonedLocation__c</tabs>
-    <tabs>OHIC_Addresses__c</tabs>
-    <tabs>Territory_Zips__c</tabs>
-    <tabs>Component__c</tabs>
-    <tabs>Visit_Type_Review__c</tabs>
 </CustomApplication>

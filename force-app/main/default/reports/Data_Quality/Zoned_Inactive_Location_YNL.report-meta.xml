@@ -31,10 +31,10 @@
         <field>FK_NAME</field>
     </columns>
     <columns>
-        <field>FK_$Location__c.MailingStreet__c</field>
+        <field>FK_$Location__c.Address__Street__s</field>
     </columns>
     <columns>
-        <field>FK_$Location__c.MailingCity__c</field>
+        <field>FK_$Location__c.Address__City__s</field>
     </columns>
     <columns>
         <field>ZonedLocation__c.Zoned_Location_Zip__c</field>

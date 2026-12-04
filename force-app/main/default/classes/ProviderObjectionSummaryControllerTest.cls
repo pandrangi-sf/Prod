@@ -150,7 +150,7 @@ private class ProviderObjectionSummaryControllerTest {
             FirstName = 'Test',
             LastName = lastName,
             AccountId = accountId,
-            Affiliation__c = 'Owned',
+            Affiliation__c = 'Unaffiliated',
             Affiliation_Group__c = 'Independent',
             Provider_Type__c = 'Ambulatory Facility',
             Credentials__c = 'APRN',

@@ -25,7 +25,7 @@
             <columnToColumn>false</columnToColumn>
             <isUnlocked>true</isUnlocked>
             <operator>equals</operator>
-            <value>Mailing Street</value>
+            <value>Address (Street)</value>
         </criteriaItems>
     </filter>
     <format>Tabular</format>

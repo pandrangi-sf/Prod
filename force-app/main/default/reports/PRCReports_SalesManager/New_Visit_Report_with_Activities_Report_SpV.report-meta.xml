@@ -9,6 +9,9 @@
             <field>Visit_Report__c.Activities__r$CreateDateTime__c</field>
         </columns>
         <columns>
+            <field>Visit_Report__c$Visit_Date__c</field>
+        </columns>
+        <columns>
             <field>Visit_Report__c.Activities__r$Visit_Category__c</field>
         </columns>
         <columns>

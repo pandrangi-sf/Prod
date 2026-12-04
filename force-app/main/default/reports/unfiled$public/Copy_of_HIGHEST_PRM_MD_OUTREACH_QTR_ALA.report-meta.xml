@@ -26,18 +26,18 @@
     </columns>
     <filter>
         <criteriaItems>
-            <column>Activity.Visit_Category__c</column>
-            <columnToColumn>false</columnToColumn>
-            <isUnlocked>true</isUnlocked>
-            <operator>equals</operator>
-            <value>,Physician to Physician,PRM with Physician,PRM with Office Staff,PNC with Office Staff,PNC with Physician,Other</value>
-        </criteriaItems>
-        <criteriaItems>
             <column>CREATED_BY</column>
             <columnToColumn>false</columnToColumn>
             <isUnlocked>true</isUnlocked>
             <operator>contains</operator>
             <value>christina,VIRGINIA,kara,joni</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>RECORDTYPE</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Task.VisitReportPhysicianSales,Task.Virtual_Visit_Physician_Sales</value>
         </criteriaItems>
     </filter>
     <format>Matrix</format>
@@ -71,8 +71,8 @@
     <showSubTotals>true</showSubTotals>
     <timeFrameFilter>
         <dateColumn>Activity.Date_Meeting_Call__c</dateColumn>
-        <endDate>2026-07-31</endDate>
+        <endDate>2026-08-31</endDate>
         <interval>INTERVAL_CUSTOM</interval>
-        <startDate>2026-07-01</startDate>
+        <startDate>2026-08-01</startDate>
     </timeFrameFilter>
 </Report>
