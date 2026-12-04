@@ -186,6 +186,10 @@
             <default>false</default>
         </values>
         <values>
+            <fullName>Cleveland Clinic</fullName>
+            <default>false</default>
+        </values>
+        <values>
             <fullName>HCA Hospitals</fullName>
             <default>false</default>
         </values>
@@ -199,6 +203,10 @@
         </values>
         <values>
             <fullName>LH Employed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mayo Clinic</fullName>
             <default>false</default>
         </values>
         <values>
@@ -247,6 +255,10 @@
         </values>
         <values>
             <fullName>The Villages Regional</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UF Health</fullName>
             <default>false</default>
         </values>
         <values>

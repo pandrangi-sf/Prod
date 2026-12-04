@@ -22,6 +22,11 @@
                 <label>BayCare</label>
             </value>
             <value>
+                <fullName>Cleveland Clinic</fullName>
+                <default>false</default>
+                <label>Cleveland Clinic</label>
+            </value>
+            <value>
                 <fullName>HCA Hospitals</fullName>
                 <default>false</default>
                 <label>HCA Hospitals</label>
@@ -45,6 +50,11 @@
                 <fullName>LH Employed</fullName>
                 <default>false</default>
                 <label>LH Employed</label>
+            </value>
+            <value>
+                <fullName>Mayo Clinic</fullName>
+                <default>false</default>
+                <label>Mayo Clinic</label>
             </value>
             <value>
                 <fullName>Nemours Hospital</fullName>
@@ -100,6 +110,11 @@
                 <fullName>The Villages Regional</fullName>
                 <default>false</default>
                 <label>The Villages Regional</label>
+            </value>
+            <value>
+                <fullName>UF Health</fullName>
+                <default>false</default>
+                <label>UF Health</label>
             </value>
             <value>
                 <fullName>VA Hospital</fullName>
@@ -228,6 +243,18 @@
         <valueSettings>
             <controllingFieldValue>Alabama</controllingFieldValue>
             <valueName>BH Credentialed</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Florida</controllingFieldValue>
+            <valueName>Cleveland Clinic</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Florida</controllingFieldValue>
+            <valueName>Mayo Clinic</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Florida</controllingFieldValue>
+            <valueName>UF Health</valueName>
         </valueSettings>
     </valueSet>
 </CustomField>

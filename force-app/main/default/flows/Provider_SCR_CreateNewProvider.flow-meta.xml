@@ -75,7 +75,7 @@
             <assignToReference>vR_Provider.Credentials__c</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>S05b_PL01_Credentials</elementReference>
+                <elementReference>fT_Credentials</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
@@ -329,22 +329,6 @@
         </value>
     </choices>
     <choices>
-        <name>choice_AffGroup_OH_Contracted</name>
-        <choiceText>OH Contracted</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>OH Contracted</stringValue>
-        </value>
-    </choices>
-    <choices>
-        <name>choice_AffGroup_OH_Partnered_Facility</name>
-        <choiceText>OH Partnered Facility</choiceText>
-        <dataType>String</dataType>
-        <value>
-            <stringValue>OH Partnered Facility</stringValue>
-        </value>
-    </choices>
-    <choices>
         <name>choice_AffGroup_OH_Network</name>
         <choiceText>OH Network</choiceText>
         <dataType>String</dataType>
@@ -425,11 +409,27 @@
         </value>
     </choices>
     <choices>
-        <name>choice_AffGroup_The_Villages_Regional</name>
-        <choiceText>The Villages Regional</choiceText>
+        <name>choice_AffGroup_Cleveland_Clinic</name>
+        <choiceText>Cleveland Clinic</choiceText>
         <dataType>String</dataType>
         <value>
-            <stringValue>The Villages Regional</stringValue>
+            <stringValue>Cleveland Clinic</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_Mayo_Clinic</name>
+        <choiceText>Mayo Clinic</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Mayo Clinic</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>choice_AffGroup_UF_Health</name>
+        <choiceText>UF Health</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>UF Health</stringValue>
         </value>
     </choices>
     <choices>
@@ -856,7 +856,13 @@
         <description>Affiliation Group chosen on S05b. Each Region/Status pair has its own dropdown listing only the groups the affiliation matrix allows; this returns the one that applies.</description>
         <name>fT_AffiliationGroup</name>
         <dataType>String</dataType>
-        <expression>CASE({!fT_Region} &amp; &quot;|&quot; &amp; {!S05b_PL02_Affiliation}, &quot;Alabama|Owned&quot;, {!S05b_PL03_Affiliation_Group_AL_Employed}, &quot;Alabama|Affiliated&quot;, {!S05b_PL03_Affiliation_Group_AL_Affiliated}, &quot;Alabama|Unaffiliated&quot;, {!S05b_PL03_Affiliation_Group_AL_Unaffiliated}, &quot;Florida|Owned&quot;, {!S05b_PL03_Affiliation_Group_FL_Employed}, &quot;Florida|Affiliated&quot;, {!S05b_PL03_Affiliation_Group_FL_Affiliated}, &quot;Florida|Unaffiliated&quot;, {!S05b_PL03_Affiliation_Group_FL_Unaffiliated}, &quot;&quot;)</expression>
+        <expression>IF({!fT_Region} = &quot;Alabama&quot;, BLANKVALUE({!S05b_PL03_Affiliation_Group_AL_Employed}, BLANKVALUE({!S05b_PL03_Affiliation_Group_AL_Affiliated}, {!S05b_PL03_Affiliation_Group_AL_Unaffiliated})), BLANKVALUE({!S05b_PL03_Affiliation_Group_FL_Employed}, BLANKVALUE({!S05b_PL03_Affiliation_Group_FL_Affiliated}, {!S05b_PL03_Affiliation_Group_FL_Unaffiliated})))</expression>
+    </formulas>
+    <formulas>
+        <description>Credential picked on S05b: the Alabama list for Alabama users, the Florida list otherwise.</description>
+        <name>fT_Credentials</name>
+        <dataType>String</dataType>
+        <expression>IF({!fT_Region} = &quot;Alabama&quot;, {!S05b_PL01_Credentials_AL}, {!S05b_PL01_Credentials_FL})</expression>
     </formulas>
     <formulas>
         <description>Calculates the Primary Location Id depending on if one was provided to the flow, or if it was created as part of the flow.</description>
@@ -912,6 +918,9 @@
         <connector>
             <targetReference>Assign_Provider_Location_Info</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_On_Error</targetReference>
+        </faultConnector>
         <inputReference>vR_Provider</inputReference>
     </recordCreates>
     <recordCreates>
@@ -922,6 +931,9 @@
         <connector>
             <targetReference>Create_Provider_Specialty_Record</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_On_Error</targetReference>
+        </faultConnector>
         <inputReference>vR_ProviderLocation</inputReference>
     </recordCreates>
     <recordCreates>
@@ -932,6 +944,9 @@
         <connector>
             <targetReference>S08_Provider_Created</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_On_Error</targetReference>
+        </faultConnector>
         <inputReference>vR_ProviderSpecialty</inputReference>
     </recordCreates>
     <recordLookups>
@@ -943,6 +958,9 @@
         <connector>
             <targetReference>Assign_Clinical_Extender_Record_Type</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_On_Error</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>DeveloperName</field>
@@ -964,6 +982,9 @@
         <connector>
             <targetReference>Assign_Physician_Record_Type</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_On_Error</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>DeveloperName</field>
@@ -986,6 +1007,9 @@
         <connector>
             <targetReference>Found_Matching_Provider_Name</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_On_Error</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>FirstName</field>
@@ -1015,6 +1039,9 @@
         <connector>
             <targetReference>Assign_Matching_Provider_to_Collection</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_On_Error</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>NPI__c</field>
@@ -1027,6 +1054,16 @@
         <object>Contact</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordRollbacks>
+        <description>Undoes any records already created in this transaction so a failed save doesn't leave a partial provider.</description>
+        <name>Roll_Back_On_Error</name>
+        <label>Roll Back On Error</label>
+        <locationX>1500</locationX>
+        <locationY>3038</locationY>
+        <connector>
+            <targetReference>S99_Error</targetReference>
+        </connector>
+    </recordRollbacks>
     <screens>
         <description>Enter the Provider National Provider Identifier (NPI) number.</description>
         <name>S01_Enter_Provider_NPI</name>
@@ -1579,7 +1616,46 @@
                     </styleProperties>
                 </fields>
                 <fields>
-                    <name>S05b_PL01_Credentials</name>
+                    <name>S05b_PL01_Credentials_AL</name>
+                    <choiceReferences>choice_Credential_APRN</choiceReferences>
+                    <choiceReferences>choice_Credential_ARNP</choiceReferences>
+                    <choiceReferences>choice_Credential_CNM</choiceReferences>
+                    <choiceReferences>choice_Credential_CRNP</choiceReferences>
+                    <choiceReferences>choice_Credential_DC</choiceReferences>
+                    <choiceReferences>choice_Credential_DDS</choiceReferences>
+                    <choiceReferences>choice_Credential_DMD</choiceReferences>
+                    <choiceReferences>choice_Credential_DO</choiceReferences>
+                    <choiceReferences>choice_Credential_DPM</choiceReferences>
+                    <choiceReferences>choice_Credential_MD</choiceReferences>
+                    <choiceReferences>choice_Credential_NP</choiceReferences>
+                    <choiceReferences>choice_Credential_OD</choiceReferences>
+                    <choiceReferences>choice_Credential_PA</choiceReferences>
+                    <dataType>String</dataType>
+                    <fieldText>Credentials</fieldText>
+                    <fieldType>DropdownBox</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>vR_Provider.Region__c</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <stringValue>Alabama</stringValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>S05b_PL01_Credentials_FL</name>
                     <choiceReferences>choice_Credential_APRN</choiceReferences>
                     <choiceReferences>choice_Credential_CNM</choiceReferences>
                     <choiceReferences>choice_Credential_DC</choiceReferences>
@@ -1604,6 +1680,16 @@
                             <stringValue>12</stringValue>
                         </width>
                     </styleProperties>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>vR_Provider.Region__c</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <stringValue>Florida</stringValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
                 </fields>
                 <fields>
                     <name>S05b_PL02_Affiliation</name>
@@ -1625,7 +1711,6 @@
                 <fields>
                     <name>S05b_PL03_Affiliation_Group_AL_Employed</name>
                     <choiceReferences>choice_AffGroup_BH_Employed</choiceReferences>
-                    <choiceReferences>choice_AffGroup_BH_Partnered_Practice</choiceReferences>
                     <dataType>String</dataType>
                     <fieldText>Affiliation Group</fieldText>
                     <fieldType>DropdownBox</fieldType>
@@ -1659,6 +1744,7 @@
                 </fields>
                 <fields>
                     <name>S05b_PL03_Affiliation_Group_AL_Affiliated</name>
+                    <choiceReferences>choice_AffGroup_BH_Partnered_Practice</choiceReferences>
                     <choiceReferences>choice_AffGroup_BH_Network</choiceReferences>
                     <choiceReferences>choice_AffGroup_BH_Credentialed</choiceReferences>
                     <dataType>String</dataType>
@@ -1762,8 +1848,6 @@
                 </fields>
                 <fields>
                     <name>S05b_PL03_Affiliation_Group_FL_Affiliated</name>
-                    <choiceReferences>choice_AffGroup_OH_Contracted</choiceReferences>
-                    <choiceReferences>choice_AffGroup_OH_Partnered_Facility</choiceReferences>
                     <choiceReferences>choice_AffGroup_OH_Network</choiceReferences>
                     <dataType>String</dataType>
                     <fieldText>Affiliation Group</fieldText>
@@ -1800,17 +1884,19 @@
                     <name>S05b_PL03_Affiliation_Group_FL_Unaffiliated</name>
                     <choiceReferences>choice_AffGroup_Advent_Health</choiceReferences>
                     <choiceReferences>choice_AffGroup_BayCare</choiceReferences>
+                    <choiceReferences>choice_AffGroup_Cleveland_Clinic</choiceReferences>
                     <choiceReferences>choice_AffGroup_HCA_Hospitals</choiceReferences>
                     <choiceReferences>choice_AffGroup_Health_First</choiceReferences>
                     <choiceReferences>choice_AffGroup_Independent</choiceReferences>
                     <choiceReferences>choice_AffGroup_Lakeland_Regional_Health</choiceReferences>
                     <choiceReferences>choice_AffGroup_LH_Employed</choiceReferences>
+                    <choiceReferences>choice_AffGroup_Mayo_Clinic</choiceReferences>
                     <choiceReferences>choice_AffGroup_Nemours_Hospital</choiceReferences>
                     <choiceReferences>choice_AffGroup_Steward_Health_Care</choiceReferences>
                     <choiceReferences>choice_AffGroup_Tampa_General</choiceReferences>
-                    <choiceReferences>choice_AffGroup_The_Villages_Regional</choiceReferences>
+                    <choiceReferences>choice_AffGroup_UF_Health</choiceReferences>
                     <choiceReferences>choice_AffGroup_VA_Hospital</choiceReferences>
-                    <dataType>String</dataType>
+<dataType>String</dataType>
                     <fieldText>Affiliation Group</fieldText>
                     <fieldType>DropdownBox</fieldType>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -2279,6 +2365,22 @@
             </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Finish</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>S99_Error</name>
+        <label>S99 Error</label>
+        <locationX>1500</locationX>
+        <locationY>3146</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>S99_DT01_ErrorMessage</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 16px; color: rgb(194, 57, 52);&quot;&gt;Something went wrong&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;The last step was not saved. Please take a screenshot of this message and send it to the PRM Salesforce support team.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Error details:&lt;/strong&gt; {!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
     </screens>
