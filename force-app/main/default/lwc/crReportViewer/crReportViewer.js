@@ -17,6 +17,7 @@ import enqueueExport from '@salesforce/apex/CR_ExportService.enqueueExport';
 import enqueueFilteredExport from '@salesforce/apex/CR_ExportService.enqueueFilteredExport';
 import listRecentExports from '@salesforce/apex/CR_ExportService.listRecentExports';
 import USER_ID from '@salesforce/user/Id';
+import HAS_ADMIN_VIEW from '@salesforce/customPermission/Vital_Reports_Admin_View';
 import isEChartsDefault from '@salesforce/apex/CR_ReportConfigService.isEChartsDefault';
 import { scoreChartTypes, fitIcon, fitRank } from 'c/crChartAdvisor';
 import { computePivot } from 'c/crPivotEngine';
@@ -67,6 +68,8 @@ export default class CrReportViewer extends NavigationMixin(LightningElement) {
     @track listFolderFilter = '';
     // View-only users (no Create on Report_Definition__c) don't see Edit/Delete.
     @track canBuild = false;
+    // Excel download is admin-only (Vital_Reports_Admin_View); PDF and Export stay open to all.
+    canExportExcel = HAS_ADMIN_VIEW === true;
 
     // Field|direction values map to listReportsOrdered's (sortBy, sortDir) inputs.
     listSortOptions = [
@@ -333,6 +336,7 @@ export default class CrReportViewer extends NavigationMixin(LightningElement) {
     }
 
     async handleExportExcel() {
+        if (!this.canExportExcel) return;
         if (this._exporting) return;
         this._exporting = true;
         try {
@@ -532,12 +536,8 @@ export default class CrReportViewer extends NavigationMixin(LightningElement) {
     }
 
     get disableNext() {
-        // Tabular keyset pagination is Id-ordered; while a user column sort is active the server
-        // returns a single sorted window, so paging by Id would return mis-ordered rows. Disable
-        // Next while a tabular sort is active (aggregate results are unpaginated anyway).
-        if (this.resultSortKey && !this._aggregateResult) {
-            return true;
-        }
+        // Sorted pages are safe to follow: the server's cursor carries the full sort tuple
+        // (CR_QueryEngine.buildTokenWhere), and nextPage re-sends the same sort.
         return !this.nextPageToken || this.loading;
     }
 
@@ -2337,7 +2337,8 @@ export default class CrReportViewer extends NavigationMixin(LightningElement) {
     }
 
     async nextPage() {
-        await this.runWithToken(this.nextPageToken);
+        // Keep the server-side sort the token was minted under, or the cursor is rejected.
+        await this.runWithToken(this.nextPageToken, this._serverSorted);
     }
 
     async runWithToken(token, preserveSort = false) {
