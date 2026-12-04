@@ -3174,6 +3174,11 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
+        <editable>false</editable>
+        <field>Location__c.Location_Status__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
         <editable>true</editable>
         <field>LocationNPI__c.Old_Location_NPI_Id__c</field>
         <readable>true</readable>
