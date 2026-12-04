@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Zoned Location delete fixes.
+
+    - Location_SCR_DeleteZonedLocation: stops with a message when the user has no
+      Zoned Location for the Location, and shows the fault message if the delete fails.
+    - Provider_SCR_DeleteTarget: lets users choose which zoned locations to remove and
+      re-queries before deleting, so rows already gone don't raise ENTITY_IS_DELETED.
+
+    Deploy with:
+      sf project deploy start --manifest manifest/zonedLocationDelete-package.xml --target-org <alias>
+-->
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>Location_SCR_DeleteZonedLocation</members>
+        <members>Provider_SCR_DeleteTarget</members>
+        <name>Flow</name>
+    </types>
+    <version>67.0</version>
+</Package>
