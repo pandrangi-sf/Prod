@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Zoned_Location__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>True when the Target has no Zoned Location in its own Territory at any of its provider&apos;s active, non-DNU Provider Locations (DNU Locations do not count). Set nightly by the scheduled flow Target_SCH_SetNoZonedLocationFlag; do not edit by hand.</description>
+    <inlineHelpText>Checked when none of this provider&apos;s active locations is zoned in this Target&apos;s Territory. Updated nightly.</inlineHelpText>
+    <label>No Zoned Location</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
