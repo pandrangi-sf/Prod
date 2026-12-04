@@ -1,0 +1,25 @@
+<apex:page showHeader="false" sidebar="false" standardStylesheets="false" applyHtmlTag="true" applyBodyTag="false" docType="html-5.0">
+<style>
+  html, body { margin:0; padding:0; background:#ffffff; overflow:hidden; }
+  .wf { padding:2px 12px 8px; font-family:'Salesforce Sans', -apple-system, 'Segoe UI', Arial, sans-serif; }
+  .wf-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .wf-item { display:flex; align-items:center; justify-content:space-between; gap:6px; box-sizing:border-box;
+             height:32px; padding:0 10px; border:none; border-radius:4px; background:#f57c00;
+             color:#ffffff; font-size:12.5px; font-weight:600; text-decoration:none; white-space:nowrap; overflow:hidden; }
+  .wf-item span { overflow:hidden; text-overflow:ellipsis; }
+  .wf-item svg { flex:0 0 11px; width:11px; height:11px; }
+  .wf-item:hover, .wf-item:focus { background:#e65100; color:#ffffff; text-decoration:none; outline:none; }
+</style>
+<body>
+  <div class="wf">
+    <div class="wf-grid">
+    <a class="wf-item" target="_blank" rel="noopener" title="Opens in Workfront (new tab)" href="https://experience.adobe.com/#/@orlandohealth/so:orlandohealth-Production/workfront/requests/new?activeTab=tab-new-helpRequest&amp;projectID=6a5ab5a2000303abb606428b1d9fb0d6&amp;path=6a5ab63e000322b67e08fdd99d96b862"><span>Report an Issue</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="wf-item" target="_blank" rel="noopener" title="Opens in Workfront (new tab)" href="https://experience.adobe.com/#/@orlandohealth/so:orlandohealth-Production/workfront/requests/new?activeTab=tab-new-helpRequest&amp;projectID=6a5ab5a2000303abb606428b1d9fb0d6&amp;path=6a5b82b300000290b5a74c6a40143180"><span>Change Request</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="wf-item" target="_blank" rel="noopener" title="Opens in Workfront (new tab)" href="https://experience.adobe.com/#/@orlandohealth/so:orlandohealth-Production/workfront/requests/new?activeTab=tab-new-helpRequest&amp;projectID=6a5ab5a2000303abb606428b1d9fb0d6&amp;path=6a5ab64c0003250d36182dd8deb5b5f2"><span>Data Request</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="wf-item" target="_blank" rel="noopener" title="Opens in Workfront (new tab)" href="https://experience.adobe.com/#/@orlandohealth/so:orlandohealth-Production/workfront/requests/new?activeTab=tab-new-helpRequest&amp;projectID=6a5ab5a2000303abb606428b1d9fb0d6&amp;path=6a5ab658000327e035d1357dd12311ef"><span>Access Request</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="wf-item" target="_blank" rel="noopener" title="Opens in Workfront (new tab)" href="https://experience.adobe.com/#/@orlandohealth/so:orlandohealth-Production/workfront/requests/new?activeTab=tab-new-helpRequest&amp;projectID=6a5ab5a2000303abb606428b1d9fb0d6&amp;path=6a5ab679000330246cd7bc84aa54e4f9"><span>Consultation &amp; Training</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="wf-item" target="_blank" rel="noopener" title="Opens in Workfront (new tab)" href="https://experience.adobe.com/#/@orlandohealth/so:orlandohealth-Production/workfront/requests/new?activeTab=tab-new-helpRequest&amp;projectID=6a5ab5a2000303abb606428b1d9fb0d6&amp;path=6a5ab66e00032d652df7bd851624daee"><span>Reports &amp; Dashboards</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</body>
+</apex:page>

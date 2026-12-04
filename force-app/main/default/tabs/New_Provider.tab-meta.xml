@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Opens the New Provider flow. Menu entry point for adding providers on the phone. Mobile New Provider lockdown, 2026-11-24.</description>
+    <flexiPage>New_Provider</flexiPage>
+    <label>New Provider</label>
+    <motif>Custom1: Heart</motif>
+</CustomTab>

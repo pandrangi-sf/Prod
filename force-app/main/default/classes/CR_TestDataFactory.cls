@@ -47,23 +47,32 @@ public class CR_TestDataFactory {
      * with the surrounding data DML.
      */
     public static User createReportingAdminUser() {
+        return createUserWithPermissionSet('cradm', 'ReportingAdmin', 'Custom_Reporting_Admin');
+    }
+
+    // A Standard-User-profile user holding only Custom_Reporting_User (no admin custom permissions).
+    public static User createReportingUser() {
+        return createUserWithPermissionSet('crusr', 'ReportingUser', 'Custom_Reporting_User');
+    }
+
+    private static User createUserWithPermissionSet(String alias, String lastName, String permissionSetName) {
         User u;
         System.runAs(new User(Id = UserInfo.getUserId())) {
             Profile p = [SELECT Id FROM Profile WHERE Name = 'Standard User' LIMIT 1];
             Integer rand = Math.abs(Crypto.getRandomInteger());
             u = new User(
-                Alias = 'cradm',
-                Email = 'cradmin@example.com.invalid',
+                Alias = alias,
+                Email = alias + '@example.com.invalid',
                 EmailEncodingKey = 'UTF-8',
-                LastName = 'ReportingAdmin',
+                LastName = lastName,
                 LanguageLocaleKey = 'en_US',
                 LocaleSidKey = 'en_US',
                 ProfileId = p.Id,
                 TimeZoneSidKey = 'America/New_York',
-                Username = 'cradmin' + rand + '@example.com.invalid'
+                Username = alias + rand + '@example.com.invalid'
             );
             insert u;
-            PermissionSet ps = [SELECT Id FROM PermissionSet WHERE Name = 'Custom_Reporting_Admin' LIMIT 1];
+            PermissionSet ps = [SELECT Id FROM PermissionSet WHERE Name = :permissionSetName LIMIT 1];
             insert new PermissionSetAssignment(AssigneeId = u.Id, PermissionSetId = ps.Id);
         }
         return u;

@@ -18,6 +18,16 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
+        <field>Contact.Affiliation_Group_AL__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Contact.Affiliation_Group_Combined__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
         <field>Contact.Affiliation_Group__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -529,6 +539,11 @@
     <fieldPermissions>
         <editable>true</editable>
         <field>Location__c.Location_Details__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Location__c.Location_Status__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

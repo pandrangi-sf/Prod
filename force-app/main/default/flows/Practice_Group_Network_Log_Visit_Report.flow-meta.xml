@@ -3,19 +3,65 @@
     <apiVersion>58.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
-        <name>Add_Complete_Visit_Objection_to_Collection</name>
-        <label>Add Complete Visit Objection to Collection</label>
-        <locationX>138</locationX>
-        <locationY>6290</locationY>
+        <description>Keeps the other categories&apos; drafts and adds this one.</description>
+        <name>Add_Objection_Case_Draft</name>
+        <label>Add Objection Case Draft</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <assignmentItems>
-            <assignToReference>collection_EndVisitObjections</assignToReference>
+            <assignToReference>vC_ObjectionCaseDrafts</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Remove_Current_Category_Draft</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vC_ObjectionCaseDrafts</assignToReference>
             <operator>Add</operator>
             <value>
-                <elementReference>record_VisitObjection</elementReference>
+                <elementReference>vR_ObjectionCase</elementReference>
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Add_Visit_Report_Id_to_Objections</targetReference>
+            <targetReference>Add_Objection_Notes</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Adds a Case number link to the confirmation list.</description>
+        <name>Append_Case_Link</name>
+        <label>Append Case Link</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>vT_CaseLinksHTML</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>tt_CaseLink</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vT_CategoryName</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <connector>
+            <targetReference>Build_Case_Links</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Category name for the confirmation link.</description>
+        <name>Assign_Link_Category_Name</name>
+        <label>Assign Link Category Name</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>vT_CategoryName</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Link_Category.Name</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Link_Category</targetReference>
         </connector>
     </assignments>
     <assignments>
@@ -74,56 +120,173 @@
         </connector>
     </assignments>
     <assignments>
-        <name>Assign_Objection_and_Notes</name>
-        <label>Assign Objection and Notes</label>
-        <locationX>162</locationX>
-        <locationY>4334</locationY>
+        <description>Builds the draft objection Case for this category: the Objection Category lookup (Objection__c), the liaison&apos;s note and the subject. The old Objection_Category__c picklist (&quot;Objection Category OLD&quot;) is no longer set.</description>
+        <name>Assign_Objection_Case_Draft</name>
+        <label>Assign Objection Case Draft</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <assignmentItems>
-            <assignToReference>record_VisitObjection.Objection__c</assignToReference>
+            <assignToReference>vR_ObjectionCase.Objection__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>Add_Objection_Notes.Id</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>record_VisitObjection.Notes__c</assignToReference>
+            <assignToReference>vR_ObjectionCase.Description</assignToReference>
             <operator>Assign</operator>
             <value>
-                <elementReference>Objection_Notes</elementReference>
+                <elementReference>S09_LT01_ObjectionNotes</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vR_ObjectionCase.Subject</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fT_ObjectionCaseSubject</elementReference>
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Assign_Visit_Objection_to_Collection</targetReference>
+            <targetReference>Remove_Current_Category_Draft</targetReference>
         </connector>
     </assignments>
     <assignments>
-        <name>Assign_Objection_Visit_Variables</name>
-        <label>Assign Objection Visit Variables</label>
-        <locationX>138</locationX>
-        <locationY>6182</locationY>
+        <description>Record type, origin, status, owner (the user), region (from the first provider ticked), market region, submarket and zip code (from the visit location&apos;s zip), provider (first ticked), account (the Practice &amp; Group visited), facility and visit report.</description>
+        <name>Assign_Objection_Case_Visit_Fields</name>
+        <label>Assign Objection Case Visit Fields</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <assignmentItems>
-            <assignToReference>record_VisitObjection.Visit_Report__c</assignToReference>
+            <assignToReference>vR_ObjectionCaseToSave</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Stamp_Objection_Cases</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vR_ObjectionCaseToSave.RecordTypeId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Objection_Case_Record_Type.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vR_ObjectionCaseToSave.Origin</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Log A Visit</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vR_ObjectionCaseToSave.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vR_ObjectionCaseToSave.OwnerId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vR_ObjectionCaseToSave.Region__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Primary_Provider.Region__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vR_ObjectionCaseToSave.Market_Region__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Visit_Zip_Code.Region__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vR_ObjectionCaseToSave.SubMarket__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Visit_Zip_Code.SubMarket__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vR_ObjectionCaseToSave.Zip_Code__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Visit_Zip_Code.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vR_ObjectionCaseToSave.ContactId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Primary_Provider.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vR_ObjectionCaseToSave.AccountId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>PracticeGroupId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vR_ObjectionCaseToSave.Facility__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>vT_ObjectionFacilityId</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vR_ObjectionCaseToSave.Visit_Report__c</assignToReference>
             <operator>Assign</operator>
             <value>
                 <elementReference>record_VisitReport.Id</elementReference>
             </value>
         </assignmentItems>
         <assignmentItems>
-            <assignToReference>record_VisitObjection.Objection__c</assignToReference>
-            <operator>Assign</operator>
+            <assignToReference>vC_ObjectionCases</assignToReference>
+            <operator>Add</operator>
             <value>
-                <elementReference>Add_Visit_Report_Id_to_Objections.Objection__c</elementReference>
-            </value>
-        </assignmentItems>
-        <assignmentItems>
-            <assignToReference>record_VisitObjection.Notes__c</assignToReference>
-            <operator>Assign</operator>
-            <value>
-                <elementReference>Add_Visit_Report_Id_to_Objections.Notes__c</elementReference>
+                <elementReference>vR_ObjectionCaseToSave</elementReference>
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Add_Complete_Visit_Objection_to_Collection</targetReference>
+            <targetReference>Stamp_Objection_Cases</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Adds the catalog row, with its one-line definition, to the S08 list.</description>
+        <name>Assign_Objection_Definition</name>
+        <label>Assign Objection Definition</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>vR_ObjectionWithDefinition</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Objections_Add_Definitions</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vR_ObjectionWithDefinition.Description__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Objection_Definition.Short_Definition__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vC_ObjectionsWithDefinitions</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>vR_ObjectionWithDefinition</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Objections_Add_Definitions</targetReference>
         </connector>
     </assignments>
     <assignments>
@@ -244,7 +407,7 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Create_Visit_Report</targetReference>
+            <targetReference>New_Facility_Needed</targetReference>
         </connector>
     </assignments>
     <assignments>
@@ -304,7 +467,7 @@
             </value>
         </assignmentItems>
         <connector>
-            <targetReference>Selected_Providers</targetReference>
+            <targetReference>Get_Primary_Provider</targetReference>
         </connector>
     </assignments>
     <assignments>
@@ -344,6 +507,44 @@
         </assignmentItems>
         <connector>
             <targetReference>Services_Promoted</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Builds one Task relation per additional provider; they are inserted together after the loop.</description>
+        <name>Assign_Task_Relation</name>
+        <label>Assign Task Relation</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>vR_TaskRelation.IsWhat</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vR_TaskRelation.RelationId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Loop_Through_Additional_Providers.Provider__r.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vR_TaskRelation.TaskId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>recordVisitTask.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vC_TaskRelations</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>vR_TaskRelation</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Through_Additional_Providers</targetReference>
         </connector>
     </assignments>
     <assignments>
@@ -429,22 +630,6 @@
         </assignmentItems>
         <connector>
             <targetReference>Purpose_is_Site_Visit</targetReference>
-        </connector>
-    </assignments>
-    <assignments>
-        <name>Assign_Visit_Objection_to_Collection</name>
-        <label>Assign Visit Objection to Collection</label>
-        <locationX>162</locationX>
-        <locationY>4442</locationY>
-        <assignmentItems>
-            <assignToReference>collection_VisitObjections</assignToReference>
-            <operator>Add</operator>
-            <value>
-                <elementReference>record_VisitObjection</elementReference>
-            </value>
-        </assignmentItems>
-        <connector>
-            <targetReference>Add_Objection_Notes</targetReference>
         </connector>
     </assignments>
     <assignments>
@@ -549,6 +734,178 @@
             <targetReference>Visit_Type_Selected</targetReference>
         </connector>
     </assignments>
+    <assignments>
+        <description>Objections answered No: no facility to create.</description>
+        <name>Clear_New_Facility_Flag</name>
+        <label>Clear New Facility Flag</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>vB_CreateNewFacility</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_Number_Objections_Selected</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Empties the S08 catalog before rebuilding it, so going Back past S08 and forward again does not list each category twice.</description>
+        <name>Reset_Objection_Catalog</name>
+        <label>Reset Objection Catalog</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>vC_ObjectionsWithDefinitions</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Objections_Add_Definitions</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Starts the notes from empty, so changing the objections after going Back leaves no stale categories behind, and clears the objection names shown on the next screens.</description>
+        <name>Reset_Objection_Drafts</name>
+        <label>Reset Objection Drafts</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>vC_ObjectionCaseDrafts</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>selectedObjectionsList</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>SelectedObjections</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>A rollback removes the records but leaves their Ids and the built collections in memory. Clearing them lets the user go Back and save again without &quot;cannot specify Id&quot; errors or duplicates. Screen entries and objection drafts are kept.</description>
+        <name>Reset_Save_Variables</name>
+        <label>Reset Save Variables</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>record_VisitReport.Id</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>recordVisitTask.Id</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>recordReminderTask.Id</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>collection_VisitServices</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vC_TaskRelations</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vC_ObjectionCases</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <connector>
+            <targetReference>S11_Error_Saving_Visit</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Facility_Existing_Match</name>
+        <label>Set Facility (Existing Match)</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>vT_ObjectionFacilityId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Existing_Facility.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vB_CreateNewFacility</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>S08A_Facility_Already_Listed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Facility_New</name>
+        <label>Set Facility (New)</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>vT_ObjectionFacilityId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Create_New_Facility</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Create_Visit_Report</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>No existing facility with this name: remember to create it at save time. Its name shows in the visit details through fT_ObjectionFacilityName.</description>
+        <name>Set_Facility_Pending</name>
+        <label>Set Facility (Pending)</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>vB_CreateNewFacility</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vT_ObjectionFacilityId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_Number_Objections_Selected</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Facility_Selected</name>
+        <label>Set Facility (Selected)</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>vT_ObjectionFacilityId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>S08_CL01_Facility.selectedChoiceValues</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>vB_CreateNewFacility</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Assign_Number_Objections_Selected</targetReference>
+        </connector>
+    </assignments>
     <choices>
         <name>choice_No</name>
         <choiceText>No</choiceText>
@@ -611,7 +968,77 @@
             <targetReference>Visit_Details</targetReference>
         </connector>
     </collectionProcessors>
+    <collectionProcessors>
+        <description>The ticked Objection record for this confirmation link, for its name (the Case stores only the Objection lookup).</description>
+        <name>Find_Link_Category</name>
+        <elementSubtype>FilterCollectionProcessor</elementSubtype>
+        <label>Find Link Category</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNextValueToReference>currentItem_Find_Link_Category</assignNextValueToReference>
+        <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
+        <collectionReference>Selected_Objections.selectedRows</collectionReference>
+        <conditionLogic>and</conditionLogic>
+        <conditions>
+            <leftValueReference>currentItem_Find_Link_Category.Id</leftValueReference>
+            <operator>EqualTo</operator>
+            <rightValue>
+                <elementReference>Build_Case_Links.Objection__c</elementReference>
+            </rightValue>
+        </conditions>
+        <connector>
+            <targetReference>Loop_Link_Category</targetReference>
+        </connector>
+    </collectionProcessors>
+    <collectionProcessors>
+        <description>Drops any earlier draft for this category (left by Back from S10 into S09) so the latest note wins and no category gets two Cases.</description>
+        <name>Remove_Current_Category_Draft</name>
+        <elementSubtype>FilterCollectionProcessor</elementSubtype>
+        <label>Remove Current Category Draft</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNextValueToReference>currentItem_Remove_Current_Category_Draft</assignNextValueToReference>
+        <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
+        <collectionReference>vC_ObjectionCaseDrafts</collectionReference>
+        <conditionLogic>and</conditionLogic>
+        <conditions>
+            <leftValueReference>currentItem_Remove_Current_Category_Draft.Objection__c</leftValueReference>
+            <operator>NotEqualTo</operator>
+            <rightValue>
+                <elementReference>Add_Objection_Notes.Id</elementReference>
+            </rightValue>
+        </conditions>
+        <connector>
+            <targetReference>Add_Objection_Case_Draft</targetReference>
+        </connector>
+    </collectionProcessors>
     <decisions>
+        <name>Address_Match_Found</name>
+        <label>Address Match Found?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Set_Facility_Pending</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Found</defaultConnectorLabel>
+        <rules>
+            <name>Address_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Address_Match</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>S08C_Facility_Same_Address</targetReference>
+            </connector>
+            <label>Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Objections answered Yes: create the objection Cases (one per category) before the visit Task.</description>
         <name>Any_Objections_Selected</name>
         <label>Any Objections Selected</label>
         <locationX>182</locationX>
@@ -624,14 +1051,14 @@
             <name>Objections_Selected</name>
             <conditionLogic>and</conditionLogic>
             <conditions>
-                <leftValueReference>numberObjectionsSelected</leftValueReference>
-                <operator>NotEqualTo</operator>
+                <leftValueReference>Do_you_need_to_record_any_objections</leftValueReference>
+                <operator>EqualTo</operator>
                 <rightValue>
-                    <numberValue>0.0</numberValue>
+                    <elementReference>choice_Yes</elementReference>
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Add_Visit_Report_Id_to_Objections</targetReference>
+                <targetReference>Get_Objection_Case_Record_Type</targetReference>
             </connector>
             <label>Objections Selected</label>
         </rules>
@@ -642,7 +1069,7 @@
         <locationX>182</locationX>
         <locationY>7382</locationY>
         <defaultConnector>
-            <targetReference>Visit_Report_Created</targetReference>
+            <targetReference>Get_Created_Cases</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No Reminder</defaultConnectorLabel>
         <rules>
@@ -659,6 +1086,130 @@
                 <targetReference>Create_Reminder_Task</targetReference>
             </connector>
             <label>Yes Reminder</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Existing_Facility_Found</name>
+        <label>Existing Facility Found?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Get_Outside_Facility</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Found</defaultConnectorLabel>
+        <rules>
+            <name>Facility_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Existing_Facility</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Facility_Existing_Match</targetReference>
+            </connector>
+            <label>Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Runs on S08 submit. A facility that is not in the list goes to the duplicate checks and warning screens; the facility itself is created at save (New Facility Needed), so it is covered by the visit rollback.</description>
+        <name>Facility_Source</name>
+        <label>Facility Source?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Clear_New_Facility_Flag</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Objections</defaultConnectorLabel>
+        <rules>
+            <name>New_Facility_Entered</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Do_you_need_to_record_any_objections</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>choice_Yes</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>S08_CB01_FacilityNotListed</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Existing_Facility</targetReference>
+            </connector>
+            <label>New Facility Entered</label>
+        </rules>
+        <rules>
+            <name>Facility_Selected_From_List</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Do_you_need_to_record_any_objections</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>choice_Yes</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Facility_Selected</targetReference>
+            </connector>
+            <label>Facility Selected From List</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>At save time, creates the new facility and its Location first when one was entered on S08.</description>
+        <name>New_Facility_Needed</name>
+        <label>New Facility Needed?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Create_Visit_Report</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Create_Facility</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>vB_CreateNewFacility</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_New_Facility</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Outside_Facility_Found</name>
+        <label>Outside Facility Found?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>S08D_New_Facility_Details</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Found</defaultConnectorLabel>
+        <rules>
+            <name>Outside_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Outside_Facility</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>S08B_Facility_Outside_Hierarchy</targetReference>
+            </connector>
+            <label>Found</label>
         </rules>
     </decisions>
     <decisions>
@@ -692,7 +1243,7 @@
         <locationX>182</locationX>
         <locationY>5042</locationY>
         <defaultConnector>
-            <targetReference>Create_Visit_Report</targetReference>
+            <targetReference>New_Facility_Needed</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>No Reminder</defaultConnectorLabel>
         <rules>
@@ -737,6 +1288,32 @@
         </rules>
     </decisions>
     <decisions>
+        <description>Rolls the whole visit back if the objection Case insert failed.</description>
+        <name>Were_Objection_Cases_Saved</name>
+        <label>Were Objection Cases Saved?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Assign_Visit_Report_ID_and_Record_Type</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Saved</defaultConnectorLabel>
+        <rules>
+            <name>Case_Insert_Failed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>vT_ObjectionCaseError</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Roll_Back_Visit</targetReference>
+            </connector>
+            <label>Case Insert Failed</label>
+        </rules>
+    </decisions>
+    <decisions>
         <name>Were_Objections_Selected</name>
         <label>Were Objections Selected</label>
         <locationX>182</locationX>
@@ -756,7 +1333,7 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>SelectedObjections</targetReference>
+                <targetReference>Reset_Objection_Drafts</targetReference>
             </connector>
             <label>Objections Selected</label>
         </rules>
@@ -786,7 +1363,7 @@
             <label>Yes Additional Providers</label>
         </rules>
     </decisions>
-    <description>Log a Visit flow for the Network team from the Practice &amp; Group record.</description>
+    <description>Log a Visit flow for the Network team from the Practice &amp; Group record. V4 (2026-12-03, Hunter Draft for Brendan&apos;s and Sai&apos;s review): objections are logged as Provider Objection Cases, the same way as the PRM Team&apos;s Log a Visit (v22): the facility from the Orlando Health list or &quot;My facility isn&apos;t listed&quot; with the three duplicate checks (S08A-S08D); one-line and full category definitions from Objection_Category__mdt; one note per category, kept on Previous; Cases inserted through Case_AL_CreateObjectionCases with Account = the Practice &amp; Group visited, Contact, Region and subject provider = the first provider ticked, and Market Region, SubMarket and Zip Code from the visit location&apos;s zip. All-or-nothing save: any save error rolls the visit back and shows the reason; Task relations are inserted once instead of inside the loop; no Back from the confirmation. No more Visit Objection records.</description>
     <dynamicChoiceSets>
         <name>picklistVisitAudience</name>
         <dataType>Picklist</dataType>
@@ -811,6 +1388,31 @@
         <object xsi:nil="true"/>
         <picklistField>Purpose__c</picklistField>
         <picklistObject>Visit_Report__c</picklistObject>
+    </dynamicChoiceSets>
+    <dynamicChoiceSets>
+        <description>Orlando Health facilities: every Account that rolls up (Top Level Parent Account Id) to Orlando Health, plus Orlando Health itself. Used for the Facility and Parent Facility lists.</description>
+        <name>rcs_OH_Facilities</name>
+        <dataType>String</dataType>
+        <displayField>Name</displayField>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Top_Level_Parent_Account_Id__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>fT_FacilityAccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>fT_FacilityAccountId</elementReference>
+            </value>
+        </filters>
+        <object>Account</object>
+        <sortField>Name</sortField>
+        <sortOrder>Asc</sortOrder>
+        <valueField>Id</valueField>
     </dynamicChoiceSets>
     <environments>Default</environments>
     <formulas>
@@ -838,34 +1440,126 @@
         <dataType>Boolean</dataType>
         <expression>IF({!Is_this_site_visit_because_of_no_communication_from_the_practice}=&quot;Yes&quot;, TRUE, FALSE)</expression>
     </formulas>
+    <formulas>
+        <description>TRUE when the Location found at the new facility&apos;s address belongs to a Practice &amp; Group in the user&apos;s Orlando Health or Baptist Health facility list, so it can be picked there (S08C wording).</description>
+        <name>fB_AddressMatchInHierarchy</name>
+        <dataType>Boolean</dataType>
+        <expression>OR({!Get_Address_Match.Practice__r.Top_Level_Parent_Account_Id__c} = {!fT_FacilityAccountId}, {!Get_Address_Match.Practice__c} = {!fT_FacilityAccountId})</expression>
+    </formulas>
+    <formulas>
+        <description>The Network Team logs against Orlando Health facilities (all Network providers are in Florida).</description>
+        <name>fT_FacilityAccountId</name>
+        <dataType>String</dataType>
+        <expression>{!$Label.OrlandoHealthAccountId}</expression>
+    </formulas>
+    <formulas>
+        <description>Country entered on S08 as the US country code. The Google address search fills the full name (United States), but Location requires the code.</description>
+        <name>fT_NewFacilityCountry</name>
+        <dataType>String</dataType>
+        <expression>IF(OR(UPPER(TRIM({!S08_ADDR01_NewFacilityAddress.country})) = &quot;US&quot;, UPPER(TRIM({!S08_ADDR01_NewFacilityAddress.country})) = &quot;USA&quot;, UPPER(TRIM({!S08_ADDR01_NewFacilityAddress.country})) = &quot;UNITED STATES&quot;, UPPER(TRIM({!S08_ADDR01_NewFacilityAddress.country})) = &quot;UNITED STATES OF AMERICA&quot;), &quot;US&quot;, UPPER(TRIM({!S08_ADDR01_NewFacilityAddress.country})))</expression>
+    </formulas>
+    <formulas>
+        <description>New facility name entered on S08, trimmed of leading and trailing spaces.</description>
+        <name>fT_NewFacilityName</name>
+        <dataType>String</dataType>
+        <expression>TRIM({!S08_TXT01_NewFacilityName})</expression>
+    </formulas>
+    <formulas>
+        <description>State entered on S08, trimmed and upper-cased, so &quot;fl&quot; is accepted and saved as FL.</description>
+        <name>fT_NewFacilityState</name>
+        <dataType>String</dataType>
+        <expression>UPPER(TRIM({!S08_ADDR01_NewFacilityAddress.province}))</expression>
+    </formulas>
+    <formulas>
+        <description>Street entered on S08, trimmed, for the address match.</description>
+        <name>fT_NewFacilityStreet</name>
+        <dataType>String</dataType>
+        <expression>TRIM({!S08_ADDR01_NewFacilityAddress.street})</expression>
+    </formulas>
+    <formulas>
+        <description>Reason shown on the error screen when the objection Case insert fails (technical detail for the admin). Blank when the Cases saved.</description>
+        <name>fT_ObjectionCaseErrorMessage</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!vT_ObjectionCaseError}), &quot;&quot;, &quot;The objection cases could not be saved. Details: &quot; &amp; {!vT_ObjectionCaseError})</expression>
+    </formulas>
+    <formulas>
+        <description>Objection Case subject: Category - Provider - Facility, capped at the 255-character Subject limit.</description>
+        <name>fT_ObjectionCaseSubject</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!Add_Objection_Notes.Name} &amp; &quot; - &quot; &amp; {!Get_Primary_Provider.Name} &amp; &quot; - &quot; &amp; {!fT_ObjectionFacilityName}, 255)</expression>
+    </formulas>
+    <formulas>
+        <description>Facility the objections are logged against: the one picked from the list; for a facility that is not listed, the existing facility&apos;s own name when the typed name matches one (save-time check first, then the review preview), otherwise the typed name (created at save).</description>
+        <name>fT_ObjectionFacilityName</name>
+        <dataType>String</dataType>
+        <expression>IF({!S08_CB01_FacilityNotListed}, IF(NOT(ISBLANK({!Get_Existing_Facility.Id})), {!Get_Existing_Facility.Name}, {!fT_NewFacilityName}), {!S08_CL01_Facility.selectedChoiceLabels})</expression>
+    </formulas>
+    <formulas>
+        <description>First five digits of the visit location&apos;s zip code, to match a Zip Code record.</description>
+        <name>fT_VisitLocationZip</name>
+        <dataType>String</dataType>
+        <expression>LEFT(TRIM({!Get_Visit_Location.Address__PostalCode__s}), 5)</expression>
+    </formulas>
     <interviewLabel>Practice &amp; Group: Network Log Visit Report {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Practice &amp; Group: Network Log Visit Report</label>
     <loops>
+        <description>Loop through each objection selected so the user can add a note for each one.</description>
         <name>Add_Objection_Notes</name>
         <label>Add Objection Notes</label>
-        <locationX>74</locationX>
-        <locationY>4118</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <collectionReference>Selected_Objections.selectedRows</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
-            <targetReference>AddObjectionNotes</targetReference>
+            <targetReference>Get_Full_Category_Definition</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
             <targetReference>Add_Notes</targetReference>
         </noMoreValuesConnector>
     </loops>
     <loops>
-        <name>Add_Visit_Report_Id_to_Objections</name>
-        <label>Add Visit Report Id to Objections</label>
-        <locationX>50</locationX>
-        <locationY>6074</locationY>
-        <collectionReference>collection_VisitObjections</collectionReference>
+        <description>One link per new objection Case.</description>
+        <name>Build_Case_Links</name>
+        <label>Build Case Links</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Get_Created_Cases</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
-            <targetReference>Assign_Objection_Visit_Variables</targetReference>
+            <targetReference>Find_Link_Category</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
-            <targetReference>Create_Visit_Objection</targetReference>
+            <targetReference>Visit_Report_Created</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <description>One match per Case; takes the category name.</description>
+        <name>Loop_Link_Category</name>
+        <label>Loop Link Category</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Find_Link_Category</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assign_Link_Category_Name</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Append_Case_Link</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <description>Copies each catalog row and puts its one-line definition from Objection_Category__mdt in Description__c for the S08 Definition column.</description>
+        <name>Loop_Objections_Add_Definitions</name>
+        <label>Loop Objections Add Definitions</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Get_Network_Objections</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Get_Objection_Definition</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>ObjectionsRaised</targetReference>
         </noMoreValuesConnector>
     </loops>
     <loops>
@@ -876,10 +1570,10 @@
         <collectionReference>Filter_Additional_Providers_Selected</collectionReference>
         <iterationOrder>Asc</iterationOrder>
         <nextValueConnector>
-            <targetReference>Create_Task_Relation_Records</targetReference>
+            <targetReference>Assign_Task_Relation</targetReference>
         </nextValueConnector>
         <noMoreValuesConnector>
-            <targetReference>Create_Reminder</targetReference>
+            <targetReference>Create_Task_Relation_Records</targetReference>
         </noMoreValuesConnector>
     </loops>
     <loops>
@@ -941,6 +1635,21 @@
             <targetReference>Get_Network_Objections</targetReference>
         </noMoreValuesConnector>
     </loops>
+    <loops>
+        <description>Adds the visit fields to each draft. Assignments only; the insert happens once, after the loop.</description>
+        <name>Stamp_Objection_Cases</name>
+        <label>Stamp Objection Cases</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>vC_ObjectionCaseDrafts</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assign_Objection_Case_Visit_Fields</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Create_Objection_Cases</targetReference>
+        </noMoreValuesConnector>
+    </loops>
     <processMetadataValues>
         <name>BuilderType</name>
         <value>
@@ -961,53 +1670,121 @@
     </processMetadataValues>
     <processType>Flow</processType>
     <recordCreates>
+        <description>Creates the facility (Practice &amp; Group) under the parent facility the user selected, at save time with the visit, so a cancelled or changed visit leaves nothing behind.</description>
+        <name>Create_New_Facility</name>
+        <label>Create New Facility</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Create_New_Facility_Location</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_Visit</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>fT_NewFacilityName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ParentId</field>
+            <value>
+                <elementReference>S08_CL02_ParentFacility.selectedChoiceValues</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <description>Creates the primary Location for a newly created facility, using the address entered on S08. Primary Location Updated then sets the Practice &amp; Group&apos;s Primary Location and mailing address.</description>
+        <name>Create_New_Facility_Location</name>
+        <label>Create New Facility Location</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_Facility_New</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_Visit</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Address__City__s</field>
+            <value>
+                <elementReference>S08_ADDR01_NewFacilityAddress.city</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Address__CountryCode__s</field>
+            <value>
+                <elementReference>fT_NewFacilityCountry</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Address__PostalCode__s</field>
+            <value>
+                <elementReference>S08_ADDR01_NewFacilityAddress.postalCode</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Address__StateCode__s</field>
+            <value>
+                <elementReference>fT_NewFacilityState</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Address__Street__s</field>
+            <value>
+                <elementReference>S08_ADDR01_NewFacilityAddress.street</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>fT_NewFacilityName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Practice__c</field>
+            <value>
+                <elementReference>Create_New_Facility</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Primary__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Location__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
         <name>Create_Reminder_Task</name>
         <label>Create Reminder Task</label>
         <locationX>50</locationX>
         <locationY>7490</locationY>
         <connector>
-            <targetReference>Visit_Report_Created</targetReference>
+            <targetReference>Get_Created_Cases</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_Visit</targetReference>
+        </faultConnector>
         <inputReference>recordReminderTask</inputReference>
     </recordCreates>
     <recordCreates>
+        <description>All Task relations in one insert (was one insert per provider inside the loop).</description>
         <name>Create_Task_Relation_Records</name>
         <label>Create Task Relation Records</label>
-        <locationX>162</locationX>
-        <locationY>7106</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <connector>
-            <targetReference>Loop_Through_Additional_Providers</targetReference>
+            <targetReference>Create_Reminder</targetReference>
         </connector>
-        <inputAssignments>
-            <field>IsWhat</field>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>RelationId</field>
-            <value>
-                <elementReference>Loop_Through_Additional_Providers.Provider__r.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <inputAssignments>
-            <field>TaskId</field>
-            <value>
-                <elementReference>recordVisitTask.Id</elementReference>
-            </value>
-        </inputAssignments>
-        <object>TaskRelation</object>
-        <storeOutputAutomatically>true</storeOutputAutomatically>
-    </recordCreates>
-    <recordCreates>
-        <name>Create_Visit_Objection</name>
-        <label>Create Visit Objection</label>
-        <locationX>50</locationX>
-        <locationY>6482</locationY>
-        <connector>
-            <targetReference>Assign_Visit_Report_ID_and_Record_Type</targetReference>
-        </connector>
-        <inputReference>collection_EndVisitObjections</inputReference>
+        <faultConnector>
+            <targetReference>Roll_Back_Visit</targetReference>
+        </faultConnector>
+        <inputReference>vC_TaskRelations</inputReference>
     </recordCreates>
     <recordCreates>
         <name>Create_Visit_Report</name>
@@ -1017,6 +1794,9 @@
         <connector>
             <targetReference>Loop_Through_Selected_Services</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_Visit</targetReference>
+        </faultConnector>
         <inputReference>record_VisitReport</inputReference>
     </recordCreates>
     <recordCreates>
@@ -1027,6 +1807,9 @@
         <connector>
             <targetReference>Any_Objections_Selected</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_Visit</targetReference>
+        </faultConnector>
         <inputReference>collection_VisitServices</inputReference>
     </recordCreates>
     <recordCreates>
@@ -1037,8 +1820,153 @@
         <connector>
             <targetReference>Were_there_additional_providers</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_Visit</targetReference>
+        </faultConnector>
         <inputReference>recordVisitTask</inputReference>
     </recordCreates>
+    <recordLookups>
+        <description>Looks for an existing Location at the same street, city and ZIP anywhere in PRM, to warn about a likely duplicate facility before creating one.</description>
+        <name>Get_Address_Match</name>
+        <label>Get Address Match</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Address_Match_Found</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>S11_Error_Saving_Visit</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Address__Street__s</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>fT_NewFacilityStreet</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Address__City__s</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>S08_ADDR01_NewFacilityAddress.city</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Address__PostalCode__s</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>S08_ADDR01_NewFacilityAddress.postalCode</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Location__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>The objection Cases just created for this visit, for their Case numbers. Runs after the save has succeeded, so a failure here only skips the list.</description>
+        <name>Get_Created_Cases</name>
+        <label>Get Created Cases</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Build_Case_Links</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Visit_Report_Created</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Visit_Report__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>record_VisitReport.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Origin</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Log A Visit</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Case</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>CaseNumber</queriedFields>
+        <queriedFields>Objection__c</queriedFields>
+        <sortField>CaseNumber</sortField>
+        <sortOrder>Asc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Duplicate check: looks for a facility with the same name in the user&apos;s OH or BH hierarchy before creating one.</description>
+        <name>Get_Existing_Facility</name>
+        <label>Get Existing Facility</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Existing_Facility_Found</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>S11_Error_Saving_Visit</targetReference>
+        </faultConnector>
+        <filterLogic>1 AND (2 OR 3)</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>fT_NewFacilityName</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Top_Level_Parent_Account_Id__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>fT_FacilityAccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>fT_FacilityAccountId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Full agreed definition of the category the liaison is writing a note for, shown on S09.</description>
+        <name>Get_Full_Category_Definition</name>
+        <label>Get Full Category Definition</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>S09_Add_Obection_Notes</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>S11_Error_Saving_Visit</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>MasterLabel</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Add_Objection_Notes.Name</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Objection_Category__mdt</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordLookups>
         <name>Get_Network_Objections</name>
         <label>Get Network Objections</label>
@@ -1046,8 +1974,11 @@
         <locationY>3386</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>ObjectionsRaised</targetReference>
+            <targetReference>Reset_Objection_Catalog</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>S11_Error_Saving_Visit</targetReference>
+        </faultConnector>
         <filterLogic>and</filterLogic>
         <filters>
             <field>Active__c</field>
@@ -1102,6 +2033,90 @@
         <sortOrder>Asc</sortOrder>
     </recordLookups>
     <recordLookups>
+        <description>Provider Objection Case record type, looked up by developer name so no Id is hardcoded.</description>
+        <name>Get_Objection_Case_Record_Type</name>
+        <label>Get Objection Case Record Type</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Visit_Location</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Roll_Back_Visit</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Case</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Provider_Objection</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>The agreed definition for this catalog row, matched on the category label. Custom metadata, so it does not count against the SOQL limit.</description>
+        <name>Get_Objection_Definition</name>
+        <label>Get Objection Definition</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Assign_Objection_Definition</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>S11_Error_Saving_Visit</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>MasterLabel</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Loop_Objections_Add_Definitions.Name</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Objection_Category__mdt</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Name match anywhere in PRM, run only when no match was found in the user&apos;s OH or BH hierarchy, to warn about a likely duplicate outside it.</description>
+        <name>Get_Outside_Facility</name>
+        <label>Get Outside Facility</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Outside_Facility_Found</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>S11_Error_Saving_Visit</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>fT_NewFacilityName</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <description>Gets the locations associated with the Practice &amp; Group</description>
         <name>Get_Practice_Group_Locations</name>
         <label>Get Practice &amp; Group Locations</label>
@@ -1151,6 +2166,34 @@
         </filters>
         <getFirstRecordOnly>true</getFirstRecordOnly>
         <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>The first provider ticked: the Case&apos;s provider, its Region and the provider name in the Case subject.</description>
+        <name>Get_Primary_Provider</name>
+        <label>Get Primary Provider</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Selected_Providers</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>S11_Error_Saving_Visit</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>selectedPrimaryProviderId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <queriedFields>Region__c</queriedFields>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
     <recordLookups>
@@ -1238,6 +2281,33 @@
         <sortOrder>Asc</sortOrder>
     </recordLookups>
     <recordLookups>
+        <description>The visit location with its zip code (the Select Location table does not load the zip), for the Case&apos;s Market Region and SubMarket. An error leaves them blank and the visit still saves.</description>
+        <name>Get_Visit_Location</name>
+        <label>Get Visit Location</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Visit_Zip_Code</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Get_Visit_Zip_Code</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>selectedVisitLocationID</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Location__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Address__PostalCode__s</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
         <description>Get the record type ID for the Network Visit record type.</description>
         <name>Get_Visit_Report_Record_Type_ID_Network_Visit</name>
         <label>Get Visit Report Record Type ID - Network Visit</label>
@@ -1259,6 +2329,44 @@
         <object>RecordType</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordLookups>
+        <description>Zip Code record for the location the visit is logged at, for the Case&apos;s Market Region, SubMarket and Zip Code. No match (or an error) leaves those fields blank and the visit still saves.</description>
+        <name>Get_Visit_Zip_Code</name>
+        <label>Get Visit Zip Code</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>true</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Stamp_Objection_Cases</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Stamp_Objection_Cases</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>fT_VisitLocationZip</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ZipCode__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Region__c</queriedFields>
+        <queriedFields>SubMarket__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordRollbacks>
+        <description>Undoes everything saved for this visit when any save step fails, so the liaison is never left with a partial visit.</description>
+        <name>Roll_Back_Visit</name>
+        <label>Roll Back Visit</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Reset_Save_Variables</targetReference>
+        </connector>
+    </recordRollbacks>
     <screens>
         <name>Add_Notes</name>
         <label>Add Notes</label>
@@ -1388,49 +2496,7 @@
         <showHeader>true</showHeader>
     </screens>
     <screens>
-        <description>Screen for adding notes to any objections</description>
-        <name>AddObjectionNotes</name>
-        <label>AddObjectionNotes</label>
-        <locationX>162</locationX>
-        <locationY>4226</locationY>
-        <allowBack>true</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>true</allowPause>
-        <connector>
-            <targetReference>Assign_Objection_and_Notes</targetReference>
-        </connector>
-        <fields>
-            <name>SelectedObjectionName</name>
-            <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;Selected Objection: &lt;/strong&gt;&lt;span style=&quot;font-size: 14px;&quot;&gt;{!Add_Objection_Notes.Name}&lt;/span&gt;&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
-        </fields>
-        <fields>
-            <name>Objection_Notes</name>
-            <fieldText>Objection Notes</fieldText>
-            <fieldType>LargeTextArea</fieldType>
-            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
-            <isRequired>true</isRequired>
-            <styleProperties>
-                <verticalAlignment>
-                    <stringValue>top</stringValue>
-                </verticalAlignment>
-                <width>
-                    <stringValue>12</stringValue>
-                </width>
-            </styleProperties>
-        </fields>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
+        <description>Yes/No, then the facility (from the Orlando Health list, or &quot;My facility isn&apos;t listed&quot; and its name) and the categories with their one-line definitions. Same as the PRM Log a Visit S08.</description>
         <name>ObjectionsRaised</name>
         <label>Objections Raised</label>
         <locationX>182</locationX>
@@ -1439,7 +2505,7 @@
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
         <connector>
-            <targetReference>Assign_Number_Objections_Selected</targetReference>
+            <targetReference>Facility_Source</targetReference>
         </connector>
         <fields>
             <name>ObjectionsDisplayInfo</name>
@@ -1479,6 +2545,100 @@
             <fields>
                 <name>Objections_Column1</name>
                 <fieldType>Region</fieldType>
+                <fields>
+                    <name>S08_DTXT02_FacilityInstructions</name>
+                    <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(207, 75, 8); font-size: 14px;&quot;&gt;SELECT FACILITY&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(0, 0, 0); font-size: 14px;&quot;&gt;Select the facility related to the objection.&lt;/span&gt;&lt;/p&gt;</fieldText>
+                    <fieldType>DisplayText</fieldType>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <fields>
+                    <name>S08_CL01_Facility</name>
+                    <choiceReferences>rcs_OH_Facilities</choiceReferences>
+                    <extensionName>flowruntime:choiceLookup</extensionName>
+                    <fieldText>Facility</fieldText>
+                    <fieldType>ComponentChoice</fieldType>
+                    <inputParameters>
+                        <name>placeholder</name>
+                        <value>
+                            <stringValue>Select the Facility</stringValue>
+                        </value>
+                    </inputParameters>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <storeOutputAutomatically>true</storeOutputAutomatically>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>S08_CB01_FacilityNotListed</leftValueReference>
+                            <operator>NotEqualTo</operator>
+                            <rightValue>
+                                <booleanValue>true</booleanValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
+                <fields>
+                    <name>S08_CB01_FacilityNotListed</name>
+                    <dataType>Boolean</dataType>
+                    <fieldText>My facility isn&apos;t listed</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                </fields>
+                <fields>
+                    <name>S08_TXT01_NewFacilityName</name>
+                    <dataType>String</dataType>
+                    <fieldText>New Facility Name</fieldText>
+                    <fieldType>InputField</fieldType>
+                    <helpText>&lt;p&gt;Enter the full facility name (up to 80 characters). If a facility with this exact name already exists, the visit will use it instead of creating a new one.&lt;/p&gt;</helpText>
+                    <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+                    <isRequired>true</isRequired>
+                    <styleProperties>
+                        <verticalAlignment>
+                            <stringValue>top</stringValue>
+                        </verticalAlignment>
+                        <width>
+                            <stringValue>12</stringValue>
+                        </width>
+                    </styleProperties>
+                    <validationRule>
+                        <errorMessage>&lt;p&gt;Enter a facility name of 80 characters or fewer.&lt;/p&gt;</errorMessage>
+                        <formulaExpression>AND(LEN(TRIM({!S08_TXT01_NewFacilityName})) &gt; 0, LEN(TRIM({!S08_TXT01_NewFacilityName})) &lt;= 80)</formulaExpression>
+                    </validationRule>
+                    <visibilityRule>
+                        <conditionLogic>and</conditionLogic>
+                        <conditions>
+                            <leftValueReference>S08_CB01_FacilityNotListed</leftValueReference>
+                            <operator>EqualTo</operator>
+                            <rightValue>
+                                <booleanValue>true</booleanValue>
+                            </rightValue>
+                        </conditions>
+                    </visibilityRule>
+                </fields>
                 <fields>
                     <name>ObjectionsHelpInfo</name>
                     <fieldText>&lt;p&gt;&lt;strong style=&quot;font-size: 14px; color: rgb(255, 0, 0);&quot;&gt;Select all the objections mentioned during the visit.  You&apos;ll be able to add notes for each objection on the following screen.&lt;/strong&gt;&lt;/p&gt;</fieldText>
@@ -1521,7 +2681,7 @@
                     <inputParameters>
                         <name>tableData</name>
                         <value>
-                            <elementReference>Get_Network_Objections</elementReference>
+                            <elementReference>vC_ObjectionsWithDefinitions</elementReference>
                         </value>
                     </inputParameters>
                     <inputParameters>
@@ -1533,7 +2693,7 @@
                     <inputParameters>
                         <name>columns</name>
                         <value>
-                            <stringValue>[{&quot;apiName&quot;:&quot;Name&quot;,&quot;guid&quot;:&quot;column-a0c7&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Objection Name&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;Description__c&quot;,&quot;guid&quot;:&quot;column-6405&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Description&quot;,&quot;type&quot;:&quot;text&quot;}]</stringValue>
+                            <stringValue>[{&quot;apiName&quot;:&quot;Name&quot;,&quot;guid&quot;:&quot;column-a0c7&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:0,&quot;label&quot;:&quot;Objection Name&quot;,&quot;type&quot;:&quot;text&quot;},{&quot;apiName&quot;:&quot;Description__c&quot;,&quot;guid&quot;:&quot;column-6405&quot;,&quot;editable&quot;:false,&quot;hasCustomHeaderLabel&quot;:false,&quot;customHeaderLabel&quot;:&quot;&quot;,&quot;wrapText&quot;:true,&quot;order&quot;:1,&quot;label&quot;:&quot;Definition&quot;,&quot;type&quot;:&quot;text&quot;}]</stringValue>
                         </value>
                     </inputParameters>
                     <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
@@ -1576,6 +2736,309 @@
                     </rightValue>
                 </conditions>
             </visibilityRule>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>S08A_Facility_Already_Listed</name>
+        <label>S08A Facility Already Listed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Assign_Number_Objections_Selected</targetReference>
+        </connector>
+        <fields>
+            <name>S08A_DTXT01_AlreadyListed</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(207, 75, 8); font-size: 14px;&quot;&gt;FACILITY ALREADY LISTED&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;{!Get_Existing_Facility.Name}&lt;/strong&gt; is already in the Facility list (under {!Get_Existing_Facility.Parent.Name}), so no new facility will be created. Your objection will use it.&lt;/p&gt;&lt;p&gt;Click &lt;strong&gt;Previous&lt;/strong&gt; to choose a different facility, or &lt;strong&gt;Next&lt;/strong&gt; to continue.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>S08B_Facility_Outside_Hierarchy</name>
+        <label>S08B Facility Outside Hierarchy</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>S08D_New_Facility_Details</targetReference>
+        </connector>
+        <fields>
+            <name>S08B_DTXT01_OutsideHierarchy</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(207, 75, 8); font-size: 14px;&quot;&gt;SIMILAR RECORD FOUND&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;A Practice &amp;amp; Group named &lt;strong&gt;{!Get_Outside_Facility.Name}&lt;/strong&gt; already exists in PRM, but it is not under Orlando Health or Baptist Health, so it cannot be used for objections.&lt;/p&gt;&lt;p&gt;Click &lt;strong&gt;Next&lt;/strong&gt; to add a new facility named &lt;strong&gt;{!fT_NewFacilityName}&lt;/strong&gt; (you will pick the facility it belongs under and enter its address next), or &lt;strong&gt;Previous&lt;/strong&gt; to go back.&lt;/p&gt;&lt;p&gt;If they are the same facility, please let the CRM team know so the existing record can be placed in the right hierarchy.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>S08C_Facility_Same_Address</name>
+        <label>S08C Facility Same Address</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Set_Facility_Pending</targetReference>
+        </connector>
+        <fields>
+            <name>S08C_DTXT01_SameAddress</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(207, 75, 8); font-size: 14px;&quot;&gt;FACILITY AT THIS ADDRESS&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;A facility already exists at this address: &lt;strong&gt;{!Get_Address_Match.Practice__r.Name}&lt;/strong&gt; (under {!Get_Address_Match.Practice__r.Parent.Name}), location {!Get_Address_Match.Name}.&lt;/p&gt;&lt;p&gt;If it is the same place, click &lt;strong&gt;Previous&lt;/strong&gt; twice to get back to the objections screen, uncheck &quot;My facility isn&apos;t listed&quot; and pick it from the Facility list. If it is a different facility at the same address, click &lt;strong&gt;Next&lt;/strong&gt; to create &lt;strong&gt;{!fT_NewFacilityName}&lt;/strong&gt;.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>fB_AddressMatchInHierarchy</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>true</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>S08C_DTXT02_SameAddressOutside</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(207, 75, 8); font-size: 14px;&quot;&gt;SIMILAR RECORD AT THIS ADDRESS&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;A Practice &amp;amp; Group at this address already exists in PRM: &lt;strong&gt;{!Get_Address_Match.Practice__r.Name}&lt;/strong&gt;, location {!Get_Address_Match.Name}. It is not under Orlando Health or Baptist Health, so it cannot be picked from the Facility list.&lt;/p&gt;&lt;p&gt;Click &lt;strong&gt;Next&lt;/strong&gt; to create &lt;strong&gt;{!fT_NewFacilityName}&lt;/strong&gt;, or &lt;strong&gt;Previous&lt;/strong&gt; to go back.&lt;/p&gt;&lt;p&gt;If they are the same facility, please let the CRM team know so the existing record can be placed in the right hierarchy.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>fB_AddressMatchInHierarchy</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <description>Asked only when the typed facility name is not already one of the user&apos;s facilities, so a name match (S08A) no longer needs the parent and address (N5).</description>
+        <name>S08D_New_Facility_Details</name>
+        <label>S08D New Facility Details</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Get_Address_Match</targetReference>
+        </connector>
+        <fields>
+            <name>S08D_DTXT01_NewFacilityInstructions</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(207, 75, 8); font-size: 14px;&quot;&gt;NEW FACILITY&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;{!fT_NewFacilityName}&lt;/strong&gt; is not in the Facility list yet. Select the facility it belongs under and enter its address. It is created when you save the visit.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>S08_CL02_ParentFacility</name>
+            <choiceReferences>rcs_OH_Facilities</choiceReferences>
+            <extensionName>flowruntime:choiceLookup</extensionName>
+            <fieldText>Parent Facility</fieldText>
+            <fieldType>ComponentChoice</fieldType>
+            <helpText>&lt;p&gt;Select the facility the new one belongs under. If it reports directly to the health system, select Orlando Health or Baptist Health Main.&lt;/p&gt;</helpText>
+            <inputParameters>
+                <name>placeholder</name>
+                <value>
+                    <stringValue>Select the Parent Facility</stringValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>S08_ADDR01_NewFacilityAddress</name>
+            <extensionName>flowruntime:address</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>showAddressLookup</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>addressLabel</name>
+                <value>
+                    <stringValue>New Facility Address (use the 2-letter state, such as FL or AL)</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>country</name>
+                <value>
+                    <stringValue>US</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>required</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <validationRule>
+                <errorMessage>&lt;p&gt;Enter a US address: the state as a 2-letter code, such as FL or AL, and the ZIP as 5 digits.&lt;/p&gt;</errorMessage>
+                <formulaExpression>AND({!fT_NewFacilityCountry} = &quot;US&quot;, LEN({!fT_NewFacilityState}) = 2, CONTAINS(&quot;:AL:AK:AZ:AR:CA:CO:CT:DE:DC:FL:GA:HI:ID:IL:IN:IA:KS:KY:LA:ME:MD:MA:MI:MN:MS:MO:MT:NE:NV:NH:NJ:NM:NY:NC:ND:OH:OK:OR:PA:RI:SC:SD:TN:TX:UT:VT:VA:WA:WV:WI:WY:&quot;, &quot;:&quot; &amp; {!fT_NewFacilityState} &amp; &quot;:&quot;), REGEX({!S08_ADDR01_NewFacilityAddress.postalCode}, &quot;[0-9]{5}(-[0-9]{4})?&quot;))</formulaExpression>
+            </validationRule>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>S09_Add_Obection_Notes</name>
+        <label>S09 Add Obection Notes</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Assign_Objection_Case_Draft</targetReference>
+        </connector>
+        <fields>
+            <name>S09_DTXT01_SelectedObection</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;Selected Objection: &lt;/strong&gt;&lt;strong style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; color: rgb(207, 75, 8);&quot;&gt;{!Add_Objection_Notes.Name}&lt;/strong&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>S09_DTXT02_CategoryDefinition</name>
+            <fieldText>&lt;p&gt;&lt;em&gt;{!Get_Full_Category_Definition.Full_Definition__c}&lt;/em&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>S09_DTXT03_NoPatientInformation</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(194, 57, 52);&quot;&gt;Do not include patient information:&lt;/strong&gt; no names, dates of birth or record numbers.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>S09_LT01_ObjectionNotes</name>
+            <fieldText>What did the provider say?</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>S11_Error_Saving_Visit</name>
+        <label>S11 Error Saving Visit</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>S11_DTXT01_ErrorMessage</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;This visit could not be saved. Nothing was saved.&lt;/strong&gt; Your entries are kept: select Previous to go back and try again. If it fails again, copy your notes below before closing this screen.&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage} {!fT_ObjectionCaseErrorMessage}&lt;/p&gt;&lt;p&gt;{!EndComments}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
@@ -2212,7 +3675,7 @@
         <label>Visit Report Created</label>
         <locationX>182</locationX>
         <locationY>7682</locationY>
-        <allowBack>true</allowBack>
+        <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>true</allowPause>
         <fields>
@@ -2228,6 +3691,29 @@
                 </width>
             </styleProperties>
         </fields>
+        <fields>
+            <name>VisitReportCreatedObjectionCases</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong&gt;Objection cases created:&lt;/strong&gt;&lt;/p&gt;&lt;div style=&quot;text-align: center;&quot;&gt;{!vT_CaseLinksHTML}&lt;/div&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>vT_CaseLinksHTML</leftValueReference>
+                    <operator>IsNull</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
@@ -2238,7 +3724,28 @@
             <targetReference>Assign_Practice_Group_Variable</targetReference>
         </connector>
     </start>
-    <status>Active</status>
+    <status>Draft</status>
+    <subflows>
+        <description>Inserts the objection Cases in system context: Region and Origin are read-only for liaisons. One insert for the whole visit. Subflow elements cannot have a fault path, so the subflow catches its own error and returns it in vT_ErrorMessage.</description>
+        <name>Create_Objection_Cases</name>
+        <label>Create Objection Cases</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Were_Objection_Cases_Saved</targetReference>
+        </connector>
+        <flowName>Case_AL_CreateObjectionCases</flowName>
+        <inputAssignments>
+            <name>vC_Cases</name>
+            <value>
+                <elementReference>vC_ObjectionCases</elementReference>
+            </value>
+        </inputAssignments>
+        <outputAssignments>
+            <assignToReference>vT_ObjectionCaseError</assignToReference>
+            <name>vT_ErrorMessage</name>
+        </outputAssignments>
+    </subflows>
     <textTemplates>
         <name>EndComments</name>
         <isViewedAsPlainText>true</isViewedAsPlainText>
@@ -2248,15 +3755,11 @@ A: {!Action}
 I: {!Intel}
 N: {!Next_Steps}</text>
     </textTemplates>
-    <variables>
-        <description>Final updated Visit Objections to be created</description>
-        <name>collection_EndVisitObjections</name>
-        <dataType>SObject</dataType>
-        <isCollection>true</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-        <objectType>Visit_Objection__c</objectType>
-    </variables>
+    <textTemplates>
+        <name>tt_CaseLink</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;a href=&quot;/{!Build_Case_Links.Id}&quot; target=&quot;_blank&quot;&gt;{!Build_Case_Links.CaseNumber}&lt;/a&gt; - {!vT_CategoryName}&lt;/p&gt;</text>
+    </textTemplates>
     <variables>
         <name>collection_NetworkServices</name>
         <dataType>SObject</dataType>
@@ -2264,14 +3767,6 @@ N: {!Next_Steps}</text>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>Service__c</objectType>
-    </variables>
-    <variables>
-        <name>collection_VisitObjections</name>
-        <dataType>SObject</dataType>
-        <isCollection>true</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-        <objectType>Visit_Objection__c</objectType>
     </variables>
     <variables>
         <description>collection of Visit Services to be created</description>
@@ -2297,6 +3792,24 @@ N: {!Next_Steps}</text>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
         <objectType>ProviderLocation__c</objectType>
+    </variables>
+    <variables>
+        <description>Iterator for Find Link Category.</description>
+        <name>currentItem_Find_Link_Category</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Objection__c</objectType>
+    </variables>
+    <variables>
+        <description>Iterator for Remove Current Category Draft.</description>
+        <name>currentItem_Remove_Current_Category_Draft</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Case</objectType>
     </variables>
     <variables>
         <description>Stores the final Visit Type value used to create a record.</description>
@@ -2360,14 +3873,6 @@ N: {!Next_Steps}</text>
         <isCollection>false</isCollection>
         <isInput>false</isInput>
         <isOutput>false</isOutput>
-    </variables>
-    <variables>
-        <name>record_VisitObjection</name>
-        <dataType>SObject</dataType>
-        <isCollection>false</isCollection>
-        <isInput>false</isInput>
-        <isOutput>false</isOutput>
-        <objectType>Visit_Objection__c</objectType>
     </variables>
     <variables>
         <description>The visit report record to be created.</description>
@@ -2456,6 +3961,121 @@ N: {!Next_Steps}</text>
     <variables>
         <description>The name of the selected visit location.</description>
         <name>selectedVisitLocationName</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>True when S08 entered a new facility that must be created at save time.</description>
+        <name>vB_CreateNewFacility</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
+    </variables>
+    <variables>
+        <description>One draft Case per selected category, deduplicated by category so Back navigation never adds one twice.</description>
+        <name>vC_ObjectionCaseDrafts</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Case</objectType>
+    </variables>
+    <variables>
+        <description>The objection Cases passed to Case_AL_CreateObjectionCases.</description>
+        <name>vC_ObjectionCases</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Case</objectType>
+    </variables>
+    <variables>
+        <description>The objection catalog shown on S08, each row carrying its one-line definition in Description__c (in memory only, never saved).</description>
+        <name>vC_ObjectionsWithDefinitions</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Objection__c</objectType>
+    </variables>
+    <variables>
+        <description>The Task relations inserted in one go.</description>
+        <name>vC_TaskRelations</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>TaskRelation</objectType>
+    </variables>
+    <variables>
+        <description>Draft objection Case built on S09: category, note and subject.</description>
+        <name>vR_ObjectionCase</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Case</objectType>
+    </variables>
+    <variables>
+        <description>A draft Case with the visit fields stamped on, ready to insert.</description>
+        <name>vR_ObjectionCaseToSave</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Case</objectType>
+    </variables>
+    <variables>
+        <description>One catalog row with its definition, added to vC_ObjectionsWithDefinitions.</description>
+        <name>vR_ObjectionWithDefinition</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Objection__c</objectType>
+    </variables>
+    <variables>
+        <description>One Task relation (additional provider on the visit).</description>
+        <name>vR_TaskRelation</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>TaskRelation</objectType>
+    </variables>
+    <variables>
+        <description>Links to the new objection Cases shown on the confirmation screen.</description>
+        <name>vT_CaseLinksHTML</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Name of the objection category being listed on the review or confirmation screen.</description>
+        <name>vT_CategoryName</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Error returned by Case_AL_CreateObjectionCases when the Case insert fails; blank on success.</description>
+        <name>vT_ObjectionCaseError</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Id of the facility tied to the objections: picked from the list, matched by name, or created at save.</description>
+        <name>vT_ObjectionFacilityId</name>
         <dataType>String</dataType>
         <isCollection>false</isCollection>
         <isInput>false</isInput>

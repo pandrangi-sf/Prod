@@ -17,4 +17,6 @@
     <tabs>ZonedLocation__c</tabs>
     <tabs>Territory_Zips__c</tabs>
     <tabs>Visit_Type_Review__c</tabs>
+    <tabs>Visit_Objection__c</tabs>
+    <tabs>standard-Case</tabs>
 </CustomApplication>

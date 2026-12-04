@@ -1,0 +1,19 @@
+<apex:page showHeader="false" sidebar="false" standardStylesheets="false" applyHtmlTag="true" applyBodyTag="false" docType="html-5.0">
+<style>
+  html, body { margin:0; padding:0; background:#ffffff; overflow:hidden; }
+  .wf { padding:2px 12px 10px; font-family:'Salesforce Sans', -apple-system, 'Segoe UI', Arial, sans-serif; }
+  .wf p { margin:0 0 10px; font-size:12.5px; line-height:1.4; color:#444444; }
+  .wf-btn { display:flex; align-items:center; justify-content:center; gap:8px; box-sizing:border-box; width:100%;
+            height:36px; border-radius:4px; background:#0176d3; border:1px solid #0176d3; color:#ffffff;
+            font-size:13.5px; font-weight:600; text-decoration:none; }
+  .wf-btn svg { width:12px; height:12px; }
+  .wf-btn:hover, .wf-btn:focus { background:#014486; border-color:#014486; color:#ffffff; text-decoration:none; outline:none; }
+</style>
+<body>
+  <div class="wf">
+    <p>Need a fix, change, data, access, training or report? Submit a request in Workfront.</p>
+    <a class="wf-btn" target="_blank" rel="noopener" href="https://experience.adobe.com/#/@orlandohealth/so:orlandohealth-Production/workfront/requests/new?activeTab=tab-new-helpRequest&amp;projectID=6a5ab5a2000303abb606428b1d9fb0d6">Submit a Workfront Request
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</body>
+</apex:page>

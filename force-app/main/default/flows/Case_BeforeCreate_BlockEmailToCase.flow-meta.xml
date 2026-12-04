@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <customErrors>
+        <description>Rejects the Case so Email-to-Case cannot open a new Case. Replies that match an existing Case are added as Email Messages and never reach this flow.</description>
+        <name>Block_Email_Created_Case</name>
+        <label>Block Email-Created Case</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <customErrorMessages>
+            <errorMessage>New Cases can&apos;t be created from email in PRM. Objections are logged through Log A Visit.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <description>PRM objection Cases are created only by Log A Visit. Email-to-Case is enabled so liaisons can email from a Case and replies thread back to it; this flow stops any inbound email without a matching thread token from opening a new Case. Any routing address must keep Case Origin = Email for this to apply.</description>
+    <environments>Default</environments>
+    <interviewLabel>Case Before Create Block Email-to-Case {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Case Before Create Block Email-to-Case</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Block_Email_Created_Case</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Origin</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Email</stringValue>
+            </value>
+        </filters>
+        <object>Case</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

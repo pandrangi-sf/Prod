@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Opens a panel with buttons for each Workfront request type (Bug, Change Request, Enhancement, Access Request).</description>
+    <height>260</height>
+    <label>Workfront Request</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <page>WorkfrontRequests</page>
+    <type>VisualforcePage</type>
+    <width>-100</width>
+</QuickAction>

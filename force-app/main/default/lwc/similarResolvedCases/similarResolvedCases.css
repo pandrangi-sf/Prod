@@ -1,0 +1,9 @@
+.spinner-holder {
+    position: relative;
+    min-height: 3rem;
+}
+
+.notes {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}

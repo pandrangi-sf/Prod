@@ -160,6 +160,28 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
+                    <name>monthsBack</name>
+                    <value>24</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowLimit</name>
+                    <value>500</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showNotes</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>providerObjectionSummary</componentName>
+                <identifier>c_providerObjectionSummary</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-29ac6b39-1d84-409a-9d2b-27ff9acfbc53</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
                     <name>active</name>
                     <value>true</value>
                 </componentInstanceProperties>
@@ -191,6 +213,20 @@
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
                 <identifier>relatedListsTab</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-29ac6b39-1d84-409a-9d2b-27ff9acfbc53</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Objection Summary</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab3</identifier>
             </componentInstance>
         </itemInstances>
         <name>facet-c94aeb52-f7de-4e8b-91c3-ce75344a1d58</name>

@@ -136,7 +136,7 @@ private class ProviderVisitSummaryControllerTest {
             FirstName = 'Visit',
             LastName = lastName,
             AccountId = accountId,
-            Affiliation__c = 'Owned',
+            Affiliation__c = 'Unaffiliated',
             Affiliation_Group__c = 'Independent',
             Provider_Type__c = 'Ambulatory Facility',
             Credentials__c = 'APRN',

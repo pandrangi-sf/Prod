@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Hosts the visitTypeMonthlyReview component for the PRM team's monthly visit type review.</description>
+    <description>Hosts the visitTypeMonthlyReview component for the PRM team&apos;s monthly visit type review.</description>
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>

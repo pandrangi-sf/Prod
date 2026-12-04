@@ -1,0 +1,49 @@
+<template>
+    <lightning-card title={title} icon-name="standard:case">
+        <div slot="actions" class="slds-text-body_small slds-text-color_weak">{countText}</div>
+        <div class="slds-p-horizontal_medium">
+            <p if:true={subtitle} class="slds-text-body_small slds-text-color_weak slds-m-bottom_small">{subtitle}</p>
+
+            <template if:true={isLoading}>
+                <div class="spinner-holder"><lightning-spinner alternative-text="Loading" size="small"></lightning-spinner></div>
+            </template>
+
+            <template if:true={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+
+            <template if:true={notMatchable}>
+                <p class="slds-text-color_weak">Similar cases show once this Case has an Objection Category and a Region.</p>
+            </template>
+
+            <template if:true={noMatches}>
+                <p class="slds-text-color_weak">No resolved cases like this one in the last {result.monthsBack} months.</p>
+            </template>
+
+            <template if:true={hasCases}>
+                <ul class="slds-has-dividers_bottom-space">
+                    <template for:each={rows} for:item="c">
+                        <li key={c.id} class="slds-item">
+                            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                <a href={c.url} data-id={c.id} onclick={handleOpen} class="slds-text-heading_small">{c.caseNumber}</a>
+                                <span class={c.badgeClass}>{c.matchReason}</span>
+                            </div>
+                            <p if:true={c.place} class="slds-text-body_small slds-m-top_xx-small">{c.place}</p>
+                            <p class="slds-text-body_small slds-text-color_weak">
+                                Resolved <lightning-formatted-date-time value={c.closedDate} year="numeric" month="short" day="numeric"></lightning-formatted-date-time>
+                                <template if:true={c.ownerName}> by {c.ownerName}</template>
+                            </p>
+                            <p if:true={c.resolution} class="slds-m-top_x-small"><strong>{c.resolution}</strong></p>
+                            <template if:true={c.hasNotes}>
+                                <p class="notes slds-text-body_regular">{c.notesText}</p>
+                                <template if:true={c.canToggle}>
+                                    <button class="slds-button slds-text-body_small" data-id={c.id} onclick={handleToggle}>{c.toggleLabel}</button>
+                                </template>
+                            </template>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+        </div>
+    </lightning-card>
+</template>

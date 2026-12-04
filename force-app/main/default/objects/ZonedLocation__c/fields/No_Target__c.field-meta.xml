@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Target__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>True when the Zoned Location&apos;s Location is DNU, or no Target in the same Territory has a provider with an active, non-DNU Provider Location at this Location. Set nightly by the scheduled flow ZonedLocation_SCH_SetNoTargetFlag; do not edit by hand.</description>
+    <inlineHelpText>Checked when no Target in this Territory has a provider practicing at this location. Updated nightly.</inlineHelpText>
+    <label>No Target</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>Collect the provider of each active, non-DNU Provider Location at this Location.</description>
+        <name>Add_Provider_Id</name>
+        <label>Add Provider Id</label>
+        <locationX>352</locationX>
+        <locationY>566</locationY>
+        <assignmentItems>
+            <assignToReference>varProviderIds</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Loop_Provider_Locations.Provider__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Loop_Provider_Locations</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>Only update the Zoned Location when the flag value changes, so the Zoned Location update flows do not fire on every record every night.</description>
+        <name>Flag_Changed</name>
+        <label>Flag Changed?</label>
+        <locationX>182</locationX>
+        <locationY>974</locationY>
+        <defaultConnectorLabel>No Change</defaultConnectorLabel>
+        <rules>
+            <name>Flag_Is_Different</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>fxNoTarget</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.No_Target__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_No_Target</targetReference>
+            </connector>
+            <label>Flag Is Different</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>No active, non-DNU providers at this Location means no Target can cover it.</description>
+        <name>Has_Active_Providers</name>
+        <label>Has Active Providers?</label>
+        <locationX>270</locationX>
+        <locationY>350</locationY>
+        <defaultConnector>
+            <targetReference>Flag_Changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Providers</defaultConnectorLabel>
+        <rules>
+            <name>Providers_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Active_Provider_Locations</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Loop_Provider_Locations</targetReference>
+            </connector>
+            <label>Providers Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>A DNU Location never counts, so the Zoned Location is flagged without looking for Targets.</description>
+        <name>Location_Is_DNU</name>
+        <label>Location Is DNU?</label>
+        <locationX>182</locationX>
+        <locationY>134</locationY>
+        <defaultConnector>
+            <targetReference>Get_Active_Provider_Locations</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not DNU</defaultConnectorLabel>
+        <rules>
+            <name>DNU</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Location__r.DNU__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Flag_Changed</targetReference>
+            </connector>
+            <label>DNU</label>
+        </rules>
+    </decisions>
+    <description>Nightly. Sets ZonedLocation.No_Target__c = TRUE when the Location is DNU, or no Target in the same Territory has a provider with an active, non-DNU Provider Location at this Location. Updates the Zoned Location only when the value changes. Feeds the My Targets dashboard. Pairs with Target_SCH_SetNoZonedLocationFlag.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>TRUE when the Location is DNU or no matching Target was found (including when the lookup never ran).</description>
+        <name>fxNoTarget</name>
+        <dataType>Boolean</dataType>
+        <expression>OR({!$Record.Location__r.DNU__c}, ISBLANK({!Get_Target.Id}))</expression>
+    </formulas>
+    <interviewLabel>ZonedLocation_SCH_SetNoTargetFlag {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>ZonedLocation_SCH_SetNoTargetFlag</label>
+    <loops>
+        <name>Loop_Provider_Locations</name>
+        <label>Loop Provider Locations</label>
+        <locationX>264</locationX>
+        <locationY>458</locationY>
+        <collectionReference>Get_Active_Provider_Locations</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Add_Provider_Id</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Get_Target</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Active, non-DNU Provider Locations at this Zoned Location&apos;s Location.</description>
+        <name>Get_Active_Provider_Locations</name>
+        <label>Get Active Provider Locations</label>
+        <locationX>270</locationX>
+        <locationY>242</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Has_Active_Providers</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Location__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Location__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Active__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DNU__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>ProviderLocation__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Provider__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Any Target in the same Territory whose provider practices at this Location.</description>
+        <name>Get_Target</name>
+        <label>Get Target</label>
+        <locationX>264</locationX>
+        <locationY>758</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Flag_Changed</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Territory__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Territory__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Target_Provider__c</field>
+            <operator>In</operator>
+            <value>
+                <elementReference>varProviderIds</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Target__c</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_No_Target</name>
+        <label>Update No Target</label>
+        <locationX>50</locationX>
+        <locationY>1082</locationY>
+        <inputAssignments>
+            <field>No_Target__c</field>
+            <value>
+                <elementReference>fxNoTarget</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Location_Is_DNU</targetReference>
+        </connector>
+        <object>ZonedLocation__c</object>
+        <schedule>
+            <frequency>Daily</frequency>
+            <startDate>2026-11-19</startDate>
+            <startTime>11:13:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>varProviderIds</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

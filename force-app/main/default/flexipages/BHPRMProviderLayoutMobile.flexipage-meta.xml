@@ -891,6 +891,28 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
+                    <name>monthsBack</name>
+                    <value>0</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowLimit</name>
+                    <value>500</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showNotes</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>providerObjectionSummary</componentName>
+                <identifier>c_providerObjectionSummary</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-c8508f67-938e-49b6-91d4-1159b2f96fd5</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
                     <name>active</name>
                     <value>true</value>
                 </componentInstanceProperties>
@@ -942,6 +964,20 @@
                         <operator>NE</operator>
                     </criteria>
                 </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-c8508f67-938e-49b6-91d4-1159b2f96fd5</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Objections</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab3</identifier>
             </componentInstance>
         </itemInstances>
         <name>facet-c94aeb52-f7de-4e8b-91c3-ce75344a1d58</name>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customObject>true</customObject>
+    <description>New Patient Visit Types maintained by the PRM team. Visit types are loaded monthly; PRM Report (Y/N) flags which ones PRM reports on.</description>
+    <motif>Custom57: Building Block</motif>
+</CustomTab>

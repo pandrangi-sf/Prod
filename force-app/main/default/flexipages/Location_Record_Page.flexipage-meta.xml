@@ -210,6 +210,16 @@
                     <name>uiBehavior</name>
                     <value>none</value>
                 </fieldInstanceProperties>
+                <fieldItem>Record.Location_Status__c</fieldItem>
+                <identifier>RecordLocation_Status_cField</identifier>
+            </fieldInstance>
+        </itemInstances>
+        <itemInstances>
+            <fieldInstance>
+                <fieldInstanceProperties>
+                    <name>uiBehavior</name>
+                    <value>readonly</value>
+                </fieldInstanceProperties>
                 <fieldItem>Record.DNU__c</fieldItem>
                 <identifier>RecordDNU_cField</identifier>
             </fieldInstance>

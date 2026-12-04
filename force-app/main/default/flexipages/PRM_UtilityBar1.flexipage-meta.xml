@@ -4,32 +4,32 @@
         <itemInstances>
             <componentInstance>
                 <componentInstanceProperties>
-                    <name>decorate</name>
-                    <value>true</value>
-                </componentInstanceProperties>
-                <componentInstanceProperties>
                     <name>eager</name>
                     <type>decorator</type>
                     <value>false</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>height</name>
+                    <value>300</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>height</name>
                     <type>decorator</type>
-                    <value>360</value>
+                    <value>400</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>icon</name>
                     <type>decorator</type>
-                    <value>anywhere_chat</value>
+                    <value>fallback</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>label</name>
                     <type>decorator</type>
-                    <value>Contact Salesforce Team</value>
+                    <value>Visualforce</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
-                    <name>richTextValue</name>
-                    <value>&lt;p&gt;&lt;span style=&quot;font-family: tahoma; font-size: 12px;&quot;&gt;Need help with Salesforce? Pick the option below that fits your request. Each one opens a Workfront form that goes straight to the Salesforce team.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;margin-bottom: 8px;&quot;&gt;&lt;span style=&quot;font-size: 12px;&quot;&gt;🐞 &lt;/span&gt;&lt;a href=&quot;https://experience.adobe.com/#/@orlandohealth/so:orlandohealth-Production/workfront/requests/new?activeTab=tab-new-helpRequest&amp;amp;projectID=6a5ab5a2000303abb606428b1d9fb0d6&amp;amp;path=6a5ab63e000322b67e08fdd99d96b862&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-family: tahoma; color: rgb(1, 118, 211); font-size: 12px;&quot;&gt;&lt;strong&gt;Something isn&apos;t working&lt;/strong&gt;&lt;/a&gt;&lt;/p&gt;&lt;p style=&quot;margin-bottom: 8px;&quot;&gt;&lt;span style=&quot;font-size: 12px;&quot;&gt;🔑 &lt;/span&gt;&lt;a href=&quot;https://experience.adobe.com/#/@orlandohealth/so:orlandohealth-Production/workfront/requests/new?activeTab=tab-new-helpRequest&amp;amp;projectID=6a5ab5a2000303abb606428b1d9fb0d6&amp;amp;path=6a5ab658000327e035d1357dd12311ef&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-family: tahoma; color: rgb(1, 118, 211); font-size: 12px;&quot;&gt;&lt;strong&gt;Add, change, or remove access&lt;/strong&gt;&lt;/a&gt;&lt;/p&gt;&lt;p style=&quot;margin-bottom: 8px;&quot;&gt;&lt;span style=&quot;font-size: 12px;&quot;&gt;💡 &lt;/span&gt;&lt;a href=&quot;https://experience.adobe.com/#/@orlandohealth/so:orlandohealth-Production/workfront/requests/new?activeTab=tab-new-helpRequest&amp;amp;projectID=6a5ab5a2000303abb606428b1d9fb0d6&amp;amp;path=6a5b82b300000290b5a74c6a40143180&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-family: tahoma; color: rgb(1, 118, 211); font-size: 12px;&quot;&gt;&lt;strong&gt;Request a new feature or change&lt;/strong&gt;&lt;/a&gt;&lt;/p&gt;&lt;p style=&quot;margin-bottom: 8px;&quot;&gt;&lt;span style=&quot;font-size: 12px;&quot;&gt;🔄 &lt;/span&gt;&lt;a href=&quot;https://experience.adobe.com/#/@orlandohealth/so:orlandohealth-Production/workfront/requests/new?activeTab=tab-new-helpRequest&amp;amp;projectID=6a5ab5a2000303abb606428b1d9fb0d6&amp;amp;path=6a5ab64c0003250d36182dd8deb5b5f2&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-family: tahoma; color: rgb(1, 118, 211); font-size: 12px;&quot;&gt;&lt;strong&gt;Import, export, or merge data&lt;/strong&gt;&lt;/a&gt;&lt;/p&gt;&lt;p style=&quot;margin-bottom: 8px;&quot;&gt;&lt;span style=&quot;font-size: 12px;&quot;&gt;📊 &lt;/span&gt;&lt;a href=&quot;https://experience.adobe.com/#/@orlandohealth/so:orlandohealth-Production/workfront/requests/new?activeTab=tab-new-helpRequest&amp;amp;projectID=6a5ab5a2000303abb606428b1d9fb0d6&amp;amp;path=6a5ab66e00032d652df7bd851624daee&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-family: tahoma; color: rgb(1, 118, 211); font-size: 12px;&quot;&gt;&lt;strong&gt;Request a report or dashboard&lt;/strong&gt;&lt;/a&gt;&lt;/p&gt;&lt;p style=&quot;margin-bottom: 8px;&quot;&gt;&lt;span style=&quot;font-size: 12px;&quot;&gt;🎓 &lt;/span&gt;&lt;a href=&quot;https://experience.adobe.com/#/@orlandohealth/so:orlandohealth-Production/workfront/requests/new?activeTab=tab-new-helpRequest&amp;amp;projectID=6a5ab5a2000303abb606428b1d9fb0d6&amp;amp;path=6a5ab679000330246cd7bc84aa54e4f9&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot; style=&quot;font-family: tahoma; color: rgb(1, 118, 211); font-size: 12px;&quot;&gt;&lt;strong&gt;Get help or training&lt;/strong&gt;&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;em style=&quot;font-family: tahoma; font-size: 11px; color: rgb(112, 110, 107);&quot;&gt;Not sure which to pick? Choose Get help or training.&lt;/em&gt;&lt;/p&gt;</value>
+                    <name>pageName</name>
+                    <value>WorkfrontRequests</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>scrollable</name>
@@ -37,12 +37,16 @@
                     <value>true</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
+                    <name>showLabel</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
                     <name>width</name>
                     <type>decorator</type>
                     <value>340</value>
                 </componentInstanceProperties>
-                <componentName>flexipage:richText</componentName>
-                <identifier>flexipage_richText</identifier>
+                <componentName>flexipage:visualforcePage</componentName>
+                <identifier>flexipage_visualforcePage</identifier>
             </componentInstance>
         </itemInstances>
         <name>utilityItems</name>

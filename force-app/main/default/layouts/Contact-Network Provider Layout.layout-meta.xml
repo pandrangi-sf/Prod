@@ -420,6 +420,17 @@
         </platformActionListItems>
     </platformActionList>
     <relatedLists>
+        <fields>CASES.CASE_NUMBER</fields>
+        <fields>ACCOUNT.NAME</fields>
+        <fields>Objection__c</fields>
+        <fields>CASES.STATUS</fields>
+        <fields>CASES.CREATED_DATE_DATE_ONLY</fields>
+        <fields>OWNER_NAME</fields>
+        <relatedList>RelatedCaseList</relatedList>
+        <sortField>CASES.CREATED_DATE_DATE_ONLY</sortField>
+        <sortOrder>Desc</sortOrder>
+    </relatedLists>
+    <relatedLists>
         <fields>Account.NAME</fields>
         <fields>StaffJoinDate__c</fields>
         <fields>Primary__c</fields>

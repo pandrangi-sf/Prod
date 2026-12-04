@@ -5,7 +5,7 @@
     <label>Facility</label>
     <lookupFilter>
         <active>true</active>
-        <booleanFilter>1 OR 2 OR 3 OR 4</booleanFilter>
+        <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7 OR 8</booleanFilter>
         <filterItems>
             <field>Account.Top_Level_Parent_Account_Id__c</field>
             <operation>equals</operation>
@@ -25,6 +25,26 @@
             <field>Account.Id</field>
             <operation>equals</operation>
             <value>001Pm00000meco8</value>
+        </filterItems>
+        <filterItems>
+            <field>Account.Top_Level_Parent_Account_Id__c</field>
+            <operation>equals</operation>
+            <value>001dy000016z5Wf</value>
+        </filterItems>
+        <filterItems>
+            <field>Account.Id</field>
+            <operation>equals</operation>
+            <value>001dy000016z5Wf</value>
+        </filterItems>
+        <filterItems>
+            <field>Account.Top_Level_Parent_Account_Id__c</field>
+            <operation>equals</operation>
+            <value>001dy00001BqRF0</value>
+        </filterItems>
+        <filterItems>
+            <field>Account.Id</field>
+            <operation>equals</operation>
+            <value>001dy00001BqRF0</value>
         </filterItems>
         <isOptional>false</isOptional>
     </lookupFilter>

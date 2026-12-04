@@ -222,7 +222,7 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>monthsBack</name>
-                    <value>0</value>
+                    <value>24</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>rowLimit</name>
@@ -236,7 +236,29 @@
                 <identifier>c_providerObjectionSummary</identifier>
             </componentInstance>
         </itemInstances>
-        <name>Facet-ec9ae7b3-e25e-418a-b73d-8e6c3c911624</name>
+        <name>Facet-29ac6b39-1d84-409a-9d2b-27ff9acfbc53</name>
+        <type>Facet</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>monthsBack</name>
+                    <value>24</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>rowLimit</name>
+                    <value>500</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showNotes</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentName>providerVisitSummary</componentName>
+                <identifier>c_providerVisitSummary</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>Facet-7bd34c94-4910-460a-9e3d-6676c5566606</name>
         <type>Facet</type>
     </flexiPageRegions>
     <flexiPageRegions>
@@ -300,14 +322,28 @@
             <componentInstance>
                 <componentInstanceProperties>
                     <name>body</name>
-                    <value>Facet-ec9ae7b3-e25e-418a-b73d-8e6c3c911624</value>
+                    <value>Facet-29ac6b39-1d84-409a-9d2b-27ff9acfbc53</value>
                 </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>title</name>
-                    <value>Objections</value>
+                    <value>Objection Summary</value>
                 </componentInstanceProperties>
                 <componentName>flexipage:tab</componentName>
                 <identifier>flexipage_tab3</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>body</name>
+                    <value>Facet-7bd34c94-4910-460a-9e3d-6676c5566606</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>title</name>
+                    <value>Visit Summary</value>
+                </componentInstanceProperties>
+                <componentName>flexipage:tab</componentName>
+                <identifier>flexipage_tab4</identifier>
             </componentInstance>
         </itemInstances>
         <name>facet-c94aeb52-f7de-4e8b-91c3-ce75344a1d58</name>
@@ -316,10 +352,6 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
-                <componentInstanceProperties>
-                    <name>label</name>
-                    <value>Tabs</value>
-                </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>tabs</name>
                     <value>facet-c94aeb52-f7de-4e8b-91c3-ce75344a1d58</value>
@@ -408,10 +440,6 @@
         </itemInstances>
         <itemInstances>
             <componentInstance>
-                <componentInstanceProperties>
-                    <name>label</name>
-                    <value>Tabs</value>
-                </componentInstanceProperties>
                 <componentInstanceProperties>
                     <name>tabs</name>
                     <value>Facet-a1c1fe3f-d716-4fe9-af56-0c4b5bc9b0dd</value>

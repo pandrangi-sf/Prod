@@ -21,6 +21,7 @@ public with sharing class CR_ExportService {
     }
 
     private static final Integer MAX_DASHBOARD_EXPORTS = 10;
+    @TestVisible private static final String ADMIN_VIEW_PERMISSION = 'Vital_Reports_Admin_View';
 
     // Export sizing knobs. A single Apex-built file is heap-bound (~12 MB hard
     // limit), so large result sets are flushed into multiple bounded CSV "part"
@@ -153,22 +154,26 @@ public with sharing class CR_ExportService {
     @AuraEnabled
     public static List<ExportQueueItem> listRecentExports(Id reportDefinitionId, Integer maxResults) {
         Integer boundedLimit = Math.min(Math.max(maxResults == null ? 10 : maxResults, 1), 25);
-        List<Report_Export__c> exportRecords = reportDefinitionId == null
-            ? [
-                SELECT Id, Name, Report_Definition__c, Report_Definition__r.Name, Status__c,
-                    Message__c, Content_Version_Id__c, CreatedDate
-                FROM Report_Export__c
-                ORDER BY CreatedDate DESC
-                LIMIT :boundedLimit
-            ]
-            : [
-                SELECT Id, Name, Report_Definition__c, Report_Definition__r.Name, Status__c,
-                    Message__c, Content_Version_Id__c, CreatedDate
-                FROM Report_Export__c
-                WHERE Report_Definition__c = :reportDefinitionId
-                ORDER BY CreatedDate DESC
-                LIMIT :boundedLimit
-            ];
+        // Each user sees only the exports they ran. Record sharing (OWD Private) already
+        // hides other users' exports and their linked CSV files; the explicit owner filter
+        // also keeps managers from seeing their team's exports through the role hierarchy.
+        // Vital Reports admins still see every export.
+        Boolean seeAll = FeatureManagement.checkPermission(ADMIN_VIEW_PERMISSION);
+        Id currentUserId = UserInfo.getUserId();
+        String soql = 'SELECT Id, Name, Report_Definition__c, Report_Definition__r.Name, Status__c, '
+            + 'Message__c, Content_Version_Id__c, CreatedDate FROM Report_Export__c';
+        List<String> conditions = new List<String>();
+        if (reportDefinitionId != null) {
+            conditions.add('Report_Definition__c = :reportDefinitionId');
+        }
+        if (!seeAll) {
+            conditions.add('CreatedById = :currentUserId');
+        }
+        if (!conditions.isEmpty()) {
+            soql += ' WHERE ' + String.join(conditions, ' AND ');
+        }
+        soql += ' ORDER BY CreatedDate DESC LIMIT :boundedLimit';
+        List<Report_Export__c> exportRecords = Database.query(soql);
 
         List<ExportQueueItem> queue = new List<ExportQueueItem>();
         for (Report_Export__c exportRecord : exportRecords) {
@@ -399,6 +404,8 @@ public with sharing class CR_ExportService {
             ContentDocumentId = contentDocumentId,
             LinkedEntityId = exportRecord.Id,
             ShareType = 'V',
+            // File access follows the export record (ShareType V), which is OWD Private, so
+            // only the user who ran the export (and admins) can open the CSV.
             Visibility = 'AllUsers'
         );
         return version.Id;
