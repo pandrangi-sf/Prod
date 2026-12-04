@@ -33,6 +33,50 @@ private class CR_ExportAndMigration_Test {
     }
 
     @IsTest
+    static void usersSeeOnlyTheirOwnExports() {
+        Report_Definition__c report = CR_TestDataFactory.createFactOpportunityReport(true);
+        User owner = CR_TestDataFactory.createReportingUser();
+        User otherUser = CR_TestDataFactory.createReportingUser();
+        User admin = CR_TestDataFactory.createReportingAdminUser();
+
+        Report_Export__c ownersExport;
+        System.runAs(owner) {
+            ownersExport = new Report_Export__c(
+                Name = 'Owner Export',
+                Report_Definition__c = report.Id,
+                Status__c = 'Complete'
+            );
+            insert ownersExport;
+        }
+
+        Test.startTest();
+        System.runAs(otherUser) {
+            System.assertEquals(0, CR_ExportService.listRecentExports(null, 25).size(),
+                'Another Vital Reports user must not see the export in the queue.');
+            System.assertEquals(0, CR_ExportService.listRecentExports(report.Id, 25).size(),
+                'Filtering by report must not expose another user\'s export either.');
+            Boolean hidden = false;
+            try {
+                CR_ExportService.getExportStatus(ownersExport.Id);
+            } catch (QueryException e) {
+                hidden = true;
+            }
+            System.assert(hidden,
+                'OWD Private must hide the export record (and its linked files) from other users.');
+        }
+        System.runAs(owner) {
+            List<CR_ExportService.ExportQueueItem> mine = CR_ExportService.listRecentExports(null, 25);
+            System.assertEquals(1, mine.size(), 'The user who ran the export still sees it.');
+            System.assertEquals(ownersExport.Id, mine[0].exportId);
+        }
+        System.runAs(admin) {
+            System.assertEquals(1, CR_ExportService.listRecentExports(null, 25).size(),
+                'Vital Reports admins see every export.');
+        }
+        Test.stopTest();
+    }
+
+    @IsTest
     static void largeExportSplitsIntoMultipleFiles() {
         // The factory makes two data rows; forcing 1 row/part proves the
         // exporter flushes multiple bounded files and links each to the export
