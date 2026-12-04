@@ -25,6 +25,32 @@
             <label>Unzone Location Button</label>
         </rules>
     </decisions>
+    <decisions>
+        <description>Stops users from reaching Unzone Location when this Location is not one of their Zoned Locations, for example when the flow is launched again after the Zoned Location is already deleted.</description>
+        <name>Has_Zoned_Location</name>
+        <label>Has Zoned Location?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>S00_Not_A_Zoned_Location</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No Zoned Location</defaultConnectorLabel>
+        <rules>
+            <name>Zoned_Location_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Zoned_Location</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>S01_DeleteZonedLocation</targetReference>
+            </connector>
+            <label>Zoned Location Found</label>
+        </rules>
+    </decisions>
     <description>Flow launched from a button on the Location to unzone the location for the user.</description>
     <environments>Default</environments>
     <interviewLabel>Location_SCR_DeleteZonedLocation {!$Flow.CurrentDateTime}</interviewLabel>
@@ -56,6 +82,9 @@
         <connector>
             <targetReference>S02_UnzoneLocationSuccessScreen</targetReference>
         </connector>
+        <faultConnector>
+            <targetReference>S03_Flow_Error</targetReference>
+        </faultConnector>
         <inputReference>Get_Zoned_Location</inputReference>
     </recordDeletes>
     <recordLookups>
@@ -86,7 +115,7 @@
         <locationY>242</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>S01_DeleteZonedLocation</targetReference>
+            <targetReference>Has_Zoned_Location</targetReference>
         </connector>
         <filterLogic>and</filterLogic>
         <filters>
@@ -107,6 +136,31 @@
         <object>ZonedLocation__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <screens>
+        <description>Shown instead of S01 when the user has no Zoned Location for this Location, so Unzone Location never runs against an empty list.</description>
+        <name>S00_Not_A_Zoned_Location</name>
+        <label>S00 Not A Zoned Location</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>S00_DTXT01_NotAZonedLocationMessage</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;{!Get_Location_Information.Name}&lt;/strong&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt; is not one of your Zoned Locations, so there is nothing to remove.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
     <screens>
         <name>S01_DeleteZonedLocation</name>
         <label>S01_DeleteZonedLocation</label>
@@ -306,6 +360,31 @@
         </fields>
         <showFooter>true</showFooter>
         <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <description>Shown when the delete fails, instead of the unhandled fault email.</description>
+        <name>S03_Flow_Error</name>
+        <label>S03 Flow Error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>S03_DTXT01_ErrorMessage</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 16px; color: rgb(194, 57, 52);&quot;&gt;Something went wrong&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;{!Get_Location_Information.Name}&lt;/strong&gt; was not removed from your Zoned Locations.&lt;/p&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;p&gt;Please send this to your Salesforce administrator:&lt;/p&gt;&lt;p&gt;&lt;em&gt;{!$Flow.FaultMessage}&lt;/em&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
     </screens>
     <start>
         <locationX>56</locationX>

@@ -7,6 +7,8 @@ export default class NpiRegistryLookup extends LightningElement {
 
     providerData;
     error;
+    // Link to the provider's public registry page, shown when a lookup fails.
+    registryPageUrl;
     isLoading = true;
 
     // The whole wire result is kept so Refresh can invalidate it. An imperative
@@ -23,9 +25,11 @@ export default class NpiRegistryLookup extends LightningElement {
             if (data.success) {
                 this.providerData = data;
                 this.error = undefined;
+                this.registryPageUrl = undefined;
             } else {
                 this.error = data.errorMessage;
                 this.providerData = undefined;
+                this.registryPageUrl = data.registryPageUrl;
             }
         } else if (error) {
             this.error = 'Unable to load NPI data. Please try again.';
@@ -145,14 +149,27 @@ export default class NpiRegistryLookup extends LightningElement {
         return (this.error || '').indexOf('No NPI number') === 0;
     }
 
+    // Errors use a white box with a red left edge (npi-alert in the CSS), so the
+    // message stays dark text on white and is easy to read. A missing NPI keeps
+    // the standard gray info box.
     get errorClass() {
         return this.errorIsInfo
             ? 'slds-scoped-notification slds-media slds-media_center slds-theme_info'
-            : 'slds-scoped-notification slds-media slds-media_center slds-theme_error';
+            : 'npi-alert';
+    }
+
+    // Offer the registry page only for real failures, not for a Contact with no NPI.
+    get showRegistryLink() {
+        return Boolean(this.registryPageUrl) && !this.errorIsInfo;
     }
 
     get errorIcon() {
-        return this.errorIsInfo ? 'utility:info' : 'utility:error';
+        return this.errorIsInfo ? 'utility:info' : 'utility:warning';
+    }
+
+    // White icon on the gray info box; red icon to match the red edge on errors.
+    get errorIconVariant() {
+        return this.errorIsInfo ? 'inverse' : 'error';
     }
 
     get nppesUrl() {

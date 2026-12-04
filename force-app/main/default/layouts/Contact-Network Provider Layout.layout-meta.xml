@@ -119,11 +119,35 @@
                 <behavior>Edit</behavior>
                 <field>Affiliation__c</field>
             </layoutItems>
+        </layoutColumns>
+        <style>TwoColumnsLeftToRight</style>
+    </layoutSections>
+    <layoutSections>
+        <customLabel>true</customLabel>
+        <detailHeading>true</detailHeading>
+        <editHeading>true</editHeading>
+        <label>Affiliation Group (Florida providers)</label>
+        <layoutColumns>
             <layoutItems>
                 <behavior>Edit</behavior>
                 <field>Affiliation_Group__c</field>
             </layoutItems>
         </layoutColumns>
+        <layoutColumns/>
+        <style>TwoColumnsLeftToRight</style>
+    </layoutSections>
+    <layoutSections>
+        <customLabel>true</customLabel>
+        <detailHeading>true</detailHeading>
+        <editHeading>true</editHeading>
+        <label>Affiliation Group (Alabama providers)</label>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Affiliation_Group_AL__c</field>
+            </layoutItems>
+        </layoutColumns>
+        <layoutColumns/>
         <style>TwoColumnsLeftToRight</style>
     </layoutSections>
     <layoutSections>
@@ -433,8 +457,6 @@
         <fields>Top_Target__c</fields>
         <fields>Rank__c</fields>
         <fields>Target_Last_Visit__c</fields>
-        <fields>OWNER.FIRST_NAME</fields>
-        <fields>OWNER.LAST_NAME</fields>
         <fields>UPDATEDBY_USER</fields>
         <fields>CREATEDBY_USER</fields>
         <relatedList>Target__c.Target_Provider__c</relatedList>
@@ -450,8 +472,6 @@
         <fields>Zoned_Location_Address__c</fields>
         <fields>Zone_Name__c</fields>
         <fields>LastVisitDate__c</fields>
-        <fields>OWNER.FIRST_NAME</fields>
-        <fields>OWNER.LAST_NAME</fields>
         <fields>UPDATEDBY_USER</fields>
         <fields>CREATEDBY_USER</fields>
         <relatedList>ZonedLocation__c.Provider__c</relatedList>

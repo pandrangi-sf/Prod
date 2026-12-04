@@ -1322,6 +1322,11 @@
     </fieldPermissions>
     <fieldPermissions>
         <editable>true</editable>
+        <field>Fact_VisitActivityService__c.Provider__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
         <field>Fact_VisitActivityService__c.Record_Type__c</field>
         <readable>true</readable>
     </fieldPermissions>
@@ -1353,6 +1358,21 @@
     <fieldPermissions>
         <editable>true</editable>
         <field>Fact_VisitActivityService__c.Visit_Report_Number__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Fact_VisitActivityService__c.Visit_Report__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Fact_VisitActivityService__c.Visit_Subject__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Fact_VisitActivityService__c.Visit_Type__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

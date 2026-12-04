@@ -538,6 +538,17 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Affiliation Group (AL)</displayNameOverride>
+            <field>Affiliation_Group_AL__c</field>
+            <table>Contact</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Affiliation_Group_Combined__c</field>
+            <table>Contact</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
             <field>Credentials__c</field>
             <table>Contact</table>
         </columns>
@@ -722,9 +733,6 @@
             <table>Contact</table>
         </columns>
         <masterLabel>Contacts</masterLabel>
-    </sections>
-    <sections>
-        <masterLabel>Activities</masterLabel>
     </sections>
     <sections>
         <columns>

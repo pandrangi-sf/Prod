@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Visit_Report__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <inlineHelpText>The Visit Report this row belongs to. Same record as Visit Report Number; set by the Vital Reports ETL so reports can link to it.</inlineHelpText>
+    <label>Visit Report</label>
+    <referenceTo>Visit_Report__c</referenceTo>
+    <relationshipLabel>Fact Visit Activity Services</relationshipLabel>
+    <relationshipName>Fact_Visit_Activity_Services</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

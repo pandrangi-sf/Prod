@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Affiliation_Group_AL_Required</fullName>
+    <active>true</active>
+    <description>Alabama providers: requires Affiliation_Group_AL__c on create or when Affiliation, the AL Group or Region changes; unrelated edits to legacy rows are not blocked. Added 2026-11-19 (Alabama-only Group field, Phase 1).</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Region__c, &quot;Alabama&quot;),
+    ISBLANK(TEXT(Affiliation_Group_AL__c)),
+    OR(ISNEW(), ISCHANGED(Affiliation__c), ISCHANGED(Affiliation_Group_AL__c), ISCHANGED(Region__c))
+)</errorConditionFormula>
+    <errorDisplayField>Affiliation_Group_AL__c</errorDisplayField>
+    <errorMessage>Affiliation Group is required.</errorMessage>
+</ValidationRule>

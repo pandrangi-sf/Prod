@@ -4,10 +4,10 @@
     <columns>NAME</columns>
     <columns>LAST_ACTIVITY</columns>
     <columns>Practice__c</columns>
-    <columns>MailingStreet__c</columns>
-    <columns>MailingCity__c</columns>
-    <columns>MailingState__c</columns>
-    <columns>MailingPostalCode__c</columns>
+    <columns>Address__Street__s</columns>
+    <columns>Address__City__s</columns>
+    <columns>Address__StateCode__s</columns>
+    <columns>Address__PostalCode__s</columns>
     <filterScope>Everything</filterScope>
     <filters>
         <field>LAST_ACTIVITY</field>

@@ -580,22 +580,22 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
-            <field>MailingCity__c</field>
+            <field>Address__City__s</field>
             <table>Account.Locations__r</table>
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
-            <field>MailingPostalCode__c</field>
+            <field>Address__PostalCode__s</field>
             <table>Account.Locations__r</table>
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
-            <field>MailingState__c</field>
+            <field>Address__StateCode__s</field>
             <table>Account.Locations__r</table>
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
-            <field>MailingStreet__c</field>
+            <field>Address__Street__s</field>
             <table>Account.Locations__r</table>
         </columns>
         <columns>

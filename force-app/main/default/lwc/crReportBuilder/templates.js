@@ -469,6 +469,25 @@ export const TEMPLATES = [
         chartType: 'bar', startStep: 'filters'
     },
     {
+        value: 'unzoned_targets_by_territory',
+        label: 'Targets WithOut Zone Location by Territory',
+        reportName: 'Targets WithOut Zone Location by Territory',
+        dataset: {
+            datasetKey: 'Fact_UnzonedTarget_AdHoc',
+            mode: 'live',
+            objectApiName: 'Fact_UnzonedTarget__c',
+            primaryObject: 'Fact_UnzonedTarget__c',
+            relatedObjects: [],
+            fieldPaths: UNZONED_TARGET_FIELD_PATHS,
+            fieldLabels: UNZONED_TARGET_FIELD_LABELS
+        },
+        filters: [{ field: 'Region__c', operator: '=', value: 'Florida' }],
+        groupings: [{ field: 'Territory_Name__c' }],
+        aggregations: [{ function: 'COUNT' }],
+        formulas: [], buckets: [],
+        chartType: 'bar', startStep: 'filters'
+    },
+    {
         value: 'zoned_location_gaps',
         label: 'Zoned Locations Without Targets',
         reportName: 'Zoned Locations Without Targets',

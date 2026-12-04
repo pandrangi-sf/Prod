@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Affiliation_Group_AL_Controller_Changed</fullName>
+    <active>true</active>
+    <description>Alabama providers: when Affiliation changes on an existing record, Affiliation_Group_AL__c must change in the same save (a restricted dependent picklist is not re-checked when only its controller changes). Added 2026-11-19.</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Region__c, &quot;Alabama&quot;),
+    NOT(ISNEW()),
+    ISCHANGED(Affiliation__c),
+    NOT(ISCHANGED(Affiliation_Group_AL__c))
+)</errorConditionFormula>
+    <errorDisplayField>Affiliation_Group_AL__c</errorDisplayField>
+    <errorMessage>Affiliation changed, so choose a matching Affiliation Group too.</errorMessage>
+</ValidationRule>

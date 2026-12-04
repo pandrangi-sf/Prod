@@ -67,7 +67,7 @@
         <inputAssignments>
             <field>ShippingPostalCode</field>
             <value>
-                <elementReference>$Record.PrimaryLocation__r.MailingPostalCode__c</elementReference>
+                <elementReference>$Record.PrimaryLocation__r.Address__PostalCode__s</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>

@@ -17,17 +17,29 @@
                 </div>
             </template>
 
-            <!-- A missing NPI is shown as information; a genuine failure in red. -->
+            <!-- A missing NPI is information (gray box). Any failure is an error: white
+                 box with a red left edge and red icon, so the text stays easy to read. -->
             <template lwc:if={error}>
                 <div class="slds-var-p-horizontal_medium slds-var-p-bottom_medium">
                     <div class={errorClass} role="status">
                         <div class="slds-media__figure">
-                            <lightning-icon icon-name={errorIcon} size="small"></lightning-icon>
+                            <lightning-icon icon-name={errorIcon} variant={errorIconVariant} size="small"></lightning-icon>
                         </div>
                         <div class="slds-media__body">
                             <p>{error}</p>
                         </div>
                     </div>
+                    <!-- Kept outside the red box so it reads as an action, not part of the error. -->
+                    <template lwc:if={showRegistryLink}>
+                        <div class="slds-var-m-top_small">
+                            <a class="slds-button slds-button_neutral" href={registryPageUrl}
+                                target="_blank" rel="noopener noreferrer">
+                                <lightning-icon icon-name="utility:new_window" size="x-small"
+                                    class="slds-button__icon_left"></lightning-icon>
+                                View this provider on the NPI Registry
+                            </a>
+                        </div>
+                    </template>
                 </div>
             </template>
 

@@ -712,6 +712,17 @@
         </columns>
         <columns>
             <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Affiliation Group (AL)</displayNameOverride>
+            <field>Affiliation_Group_AL__c</field>
+            <table>Contact</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Affiliation_Group_Combined__c</field>
+            <table>Contact</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
             <field>Credentials__c</field>
             <table>Contact</table>
         </columns>
@@ -913,6 +924,42 @@
         <columns>
             <checkedByDefault>false</checkedByDefault>
             <field>PrimarySpecialty__c</field>
+            <table>Contact</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Primary Location : Alabama Sub-Region</displayNameOverride>
+            <field>PrimaryLocation__c.Alabama_Sub_Region__c</field>
+            <table>Contact</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Primary Location : Zone</displayNameOverride>
+            <field>PrimaryLocation__c.BH_Zone__c</field>
+            <table>Contact</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Primary Location : Address (City)</displayNameOverride>
+            <field>PrimaryLocation__c.Address__City__s</field>
+            <table>Contact</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Primary Location : Address (Street)</displayNameOverride>
+            <field>PrimaryLocation__c.Address__Street__s</field>
+            <table>Contact</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Primary Location : Address (State/Province)</displayNameOverride>
+            <field>PrimaryLocation__c.Address__StateCode__s</field>
+            <table>Contact</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <displayNameOverride>Primary Location : Address (ZIP/Postal Code)</displayNameOverride>
+            <field>PrimaryLocation__c.Address__PostalCode__s</field>
             <table>Contact</table>
         </columns>
         <masterLabel>Providers</masterLabel>

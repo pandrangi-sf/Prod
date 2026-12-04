@@ -31,6 +31,13 @@
 
             Contact c = new Contact();
             c.LastName = 'TestContact';
+            // Org validation rules require these on every new Contact.
+            c.FirstName = 'Test';
+            c.Affiliation__c = 'Unaffiliated';
+            c.Affiliation_Group__c = 'Independent';
+            c.Provider_Type__c = 'Ambulatory Facility';
+            c.Credentials__c = 'APRN';
+            c.Gender__c = 'Female';
             insert c;
 
             c.title = currentUser.title;

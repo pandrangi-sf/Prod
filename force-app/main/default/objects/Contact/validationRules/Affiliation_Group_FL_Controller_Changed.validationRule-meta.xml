@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Affiliation_Group_FL_Controller_Changed</fullName>
+    <active>false</active>
+    <description>Outside Alabama (Phase 2): if Affiliation changes on an existing record that has a Group, the Group must change in the same save (the dependency is not re-checked then). Blank Group: see the required rule. Replaces the matrix check. 2026-11-19.</description>
+    <errorConditionFormula>AND(
+    NOT(ISPICKVAL(Region__c, &quot;Alabama&quot;)),
+    NOT(ISNEW()),
+    ISCHANGED(Affiliation__c),
+    NOT(ISCHANGED(Affiliation_Group__c)),
+    NOT(ISBLANK(TEXT(Affiliation_Group__c)))
+)</errorConditionFormula>
+    <errorDisplayField>Affiliation_Group__c</errorDisplayField>
+    <errorMessage>Affiliation changed, so choose a matching Affiliation Group too.</errorMessage>
+</ValidationRule>

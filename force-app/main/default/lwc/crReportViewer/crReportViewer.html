@@ -329,9 +329,11 @@
                             <span>{rowCountLabel}</span>
                             <div class="row-count-bar__actions">
                                 <lightning-button-group>
-                                    <lightning-button label="Excel" icon-name="utility:download"
-                                        onclick={handleExportExcel} disabled={exportBusy}
-                                        title="Download the current rows as an Excel .xlsx file"></lightning-button>
+                                    <template if:true={canExportExcel}>
+                                        <lightning-button label="Excel" icon-name="utility:download"
+                                            onclick={handleExportExcel} disabled={exportBusy}
+                                            title="Download the current rows as an Excel .xlsx file"></lightning-button>
+                                    </template>
                                     <lightning-button label="PDF" icon-name="utility:pdf_ext"
                                         onclick={handleExportPdf} disabled={exportBusy}
                                         title="Download the current rows as a PDF"></lightning-button>

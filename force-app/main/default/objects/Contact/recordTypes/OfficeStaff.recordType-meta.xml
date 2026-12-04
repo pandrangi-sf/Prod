@@ -2,6 +2,7 @@
 <RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>OfficeStaff</fullName>
     <active>false</active>
+    <compactLayoutAssignment>OH_Provider_Compact_Layout</compactLayoutAssignment>
     <description>Record type to be used for office staff contacts (ex: Secretaries, Referral Coordinators, Medical Assistants and Practice Managers).</description>
     <label>Office Staff</label>
     <picklistValues>
@@ -176,6 +177,13 @@
         </values>
     </picklistValues>
     <picklistValues>
+        <picklist>Affiliation_Group_AL__c</picklist>
+        <values>
+            <fullName>Independent</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
         <picklist>Affiliation_Group__c</picklist>
         <values>
             <fullName>Advent Health</fullName>
@@ -198,39 +206,11 @@
             <default>false</default>
         </values>
         <values>
-            <fullName>OH Contracted</fullName>
-            <default>false</default>
-        </values>
-        <values>
             <fullName>OH Employed</fullName>
             <default>false</default>
         </values>
         <values>
-            <fullName>OH Owned Facility</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>OH Partnered Facility</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>OHN Affiliate - PPA</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>OHN Affiliate - PPA %28PP%29</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>OHN Affiliate - SPA</fullName>
-            <default>false</default>
-        </values>
-        <values>
             <fullName>Steward Health Care</fullName>
-            <default>false</default>
-        </values>
-        <values>
-            <fullName>The Villages Regional</fullName>
             <default>false</default>
         </values>
         <values>
